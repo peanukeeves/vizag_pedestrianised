@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Collect for a fixed time inside a GitHub Actions job, and keep the data in git.
+
+Runs the same collector as collector.py, on a fresh database in the runner's temp
+folder. Every few minutes the new rows are written as gzipped CSV shards into a
+checkout of the `data` branch and pushed, so a crash or cancelled run loses at most
+that many minutes. See .github/workflows/collect.yml.
+
+    python ci_collect.py --minutes 325 --until 2026-12-18T00:00:00+05:30 --out data-branch
+"""
+import argparse
+import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from vizbus import config, db, static
+from vizbus.collector import Collector, ist
+from vizbus.export import ShardWriter
+from vizbus.geo import Corridor
+
+UTC = timezone.utc
+FAIL_FAST_AFTER_S = 600  # no successful bus poll after this long: the feeds are unreachable
+
+
+def git(repo, *args):
+    return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True)
+
+
+def publish(repo, branch, message, log):
+    """Commit whatever changed in the data checkout and push it, retrying if
+    another push got in first. Unpushed commits are retried at the next export."""
+    git(repo, "add", "-A")
+    if git(repo, "diff", "--cached", "--quiet").returncode == 0:
+        return True
+    r = git(repo, "commit", "-q", "-m", message)
+    if r.returncode:
+        log(f"git commit failed: {r.stderr.strip()[:300]}")
+        return False
+    for attempt in range(5):
+        r = git(repo, "push", "-q", "origin", f"HEAD:{branch}")
+        if r.returncode == 0:
+            return True
+        log(f"git push failed (try {attempt + 1}): {r.stderr.strip()[:300]}")
+        git(repo, "pull", "--rebase", "-q", "origin", branch)
+        time.sleep(3 * (attempt + 1))
+    return False
+
+
+def poll_counts(conn):
+    rows = conn.execute("SELECT source, SUM(ok), COUNT(*) FROM polls GROUP BY source").fetchall()
+    return {r[0]: {"ok": r[1] or 0, "tries": r[2]} for r in rows}
+
+
+def write_status(out, writer, conn, started, deadline, last_push_ok):
+    env = os.environ
+    run_url = None
+    if env.get("GITHUB_RUN_ID") and env.get("GITHUB_REPOSITORY"):
+        run_url = f"{env.get('GITHUB_SERVER_URL', 'https://github.com')}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
+    now = datetime.now(UTC)
+    status = {
+        "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_ist": ist(int(now.timestamp())),
+        "run": {"url": run_url, "started_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "stops_utc": deadline.strftime("%Y-%m-%dT%H:%M:%SZ")},
+        "rows_this_run": writer.total,
+        "polls_this_run": poll_counts(conn),
+        "previous_push_ok": last_push_ok,
+    }
+    (Path(out) / "status.json").write_text(json.dumps(status, indent=1) + "\n", encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--minutes", type=float, default=325, help="how long to collect")
+    ap.add_argument("--until", help="never collect past this moment (ISO 8601 with offset); "
+                                    "if it has already passed, exit at once")
+    ap.add_argument("--out", required=True, help="checkout of the data branch")
+    ap.add_argument("--branch", default="data")
+    ap.add_argument("--export-every", type=float, default=10, help="minutes between commits")
+    ap.add_argument("--db", help="scratch database (default: a temp file)")
+    ap.add_argument("--no-push", action="store_true", help="write shards but do not commit or push")
+    a = ap.parse_args()
+    log = lambda m: print(m, flush=True)
+
+    started = datetime.now(UTC)
+    deadline = started + timedelta(minutes=a.minutes)
+    if a.until:
+        until = datetime.fromisoformat(a.until)
+        if until.tzinfo is None:
+            sys.exit("--until needs a UTC offset, e.g. 2026-12-18T00:00:00+05:30")
+        if started >= until:
+            log(f"The collection window ended at {a.until}. Nothing to do.")
+            return
+        deadline = min(deadline, until.astimezone(UTC))
+    out = Path(a.out)
+    if not (out / ".git").exists() and not a.no_push:
+        sys.exit(f"{out} is not a git checkout of the data branch")
+
+    db_path = Path(a.db) if a.db else Path(tempfile.mkdtemp(prefix="vizbus-")) / "run.sqlite"
+    if db_path.exists():
+        db_path.unlink()
+    conn = db.connect(db_path)
+    for attempt in range(3):  # the timetable download can hiccup; the rest cannot work without it
+        try:
+            static.build(conn, None, False, log)
+            break
+        except BaseException as e:  # SystemExit from a failed download too
+            log(f"setup failed (try {attempt + 1}): {e}")
+            if attempt == 2:
+                sys.exit(1)
+            time.sleep(20)
+    corridor = Corridor.load(config.CORRIDOR_PATH, config.CORRIDOR_BUFFER_M)
+    collector = Collector(conn, corridor, log=log)
+    writer = ShardWriter(conn, out)
+
+    stop = {"now": False}
+    for sig in (signal.SIGINT, signal.SIGTERM):  # a cancelled job still saves what it has
+        signal.signal(sig, lambda *_: stop.update(now=True))
+
+    log(f"Collecting until {deadline:%Y-%m-%d %H:%M:%S} UTC ({ist(int(deadline.timestamp()))} IST), "
+        f"committing every {a.export_every:g} min")
+    next_export = time.time() + a.export_every * 60
+    last_push_ok, failed_reason = True, None
+
+    def export(final=False):
+        nonlocal last_push_ok
+        wrote = writer.export()
+        if a.no_push:
+            write_status(out, writer, conn, started, deadline, None)
+            return
+        write_status(out, writer, conn, started, deadline, last_push_ok)
+        msg = f"{'Final d' if final else 'D'}ata to {ist(int(time.time()))} IST: " + \
+              (", ".join(f"{n} {t}" for t, n in wrote.items()) or "no new rows")
+        last_push_ok = publish(out, a.branch, msg, log)
+        log(f"{ist(int(time.time()))}  exported {sum(wrote.values())} rows; push {'ok' if last_push_ok else 'FAILED (will retry)'}")
+
+    while not stop["now"] and time.time() < deadline.timestamp():
+        pause = collector.step()
+        if time.time() >= next_export:
+            export()
+            next_export = time.time() + a.export_every * 60
+        ok = poll_counts(conn).get("vehicles.json", {}).get("ok", 0)
+        if not ok and time.time() - started.timestamp() > FAIL_FAST_AFTER_S:
+            failed_reason = ("no successful poll of vehicles.json in the first "
+                             f"{FAIL_FAST_AFTER_S / 60:g} minutes: maps.reclaim.city is not reachable from this runner")
+            break
+        end = min(deadline.timestamp(), time.time() + pause)
+        while not stop["now"] and time.time() < end:
+            time.sleep(min(1.0, end - time.time()))
+    export(final=True)
+    if failed_reason:
+        log(f"ERROR: {failed_reason}")
+        sys.exit(1)
+    log("Done." if not stop["now"] else "Stopped early (cancelled); data saved.")
+
+
+if __name__ == "__main__":
+    main()

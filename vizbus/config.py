@@ -1,0 +1,72 @@
+"""Settings for the Visakhapatnam bus collector and heat map.
+
+Everything you might want to tune lives here. Paths are relative to the
+project folder unless absolute.
+"""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+DB_PATH = DATA_DIR / "vizag_bus.sqlite"
+CORRIDOR_PATH = ROOT / "corridor.geojson"
+
+# --- Sources (all public, no key) -------------------------------------------
+# Docs: https://api.reclaim.city/docs/
+LIVE_VEHICLES_URL = "https://maps.reclaim.city/apsrtc/live/vehicles.json"
+VEHICLE_POSITIONS_URL = "https://maps.reclaim.city/apsrtc/rt/vehicle_positions.pb"
+TRIP_UPDATES_URL = "https://maps.reclaim.city/apsrtc/rt/trip_updates.pb"
+TRAFFIC_CITY_URL = "https://api.reclaim.city/traffic/v1/andhra-pradesh"
+TRAFFIC_SPEEDS_URL = "https://api.reclaim.city/traffic/v1/andhra-pradesh/speeds"
+# Same file as India_GTFS/andhra-pradesh/apsrtc.zip in reclaimchennai/India_GTFS
+GTFS_ZIP_URL = "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/andhra-pradesh/apsrtc.zip"
+GTFS_ZIP_MIRROR = "https://maps.reclaim.city/gtfs/apsrtc.zip"
+
+# The API owner asks clients to name themselves in the User-Agent.
+# Set VIZBUS_USER_AGENT to add your own contact details if you wish.
+USER_AGENT = os.environ.get("VIZBUS_USER_AGENT", "VizagBusHeatmap/1.0 (open-data research collector)")
+
+# --- Polling cadence (seconds) ----------------------------------------------
+# APSRTC buses report about once a minute; the files are cached 10 s upstream.
+# These intervals keep the load on a volunteer-run server modest.
+POLL_VEHICLES_S = 60          # live/vehicles.json: positions, speed, bus type
+POLL_TRIP_UPDATES_S = 180     # rt/trip_updates.pb: delay vs timetable
+POLL_VEHICLE_POSITIONS_S = 300  # rt/vehicle_positions.pb: GTFS trip match; fallback positions
+POLL_TRAFFIC_S = 300          # traffic API: stop-to-stop road speeds (last hour)
+REFRESH_SEGMENT_PROFILES_S = 6 * 3600  # 7-day typical-by-hour profiles
+
+# --- Area -------------------------------------------------------------------
+# Greater Visakhapatnam (min_lon, min_lat, max_lon, max_lat). Only buses inside
+# this box are stored.
+VIZAG_BBOX = (83.10, 17.60, 83.42, 17.86)
+
+# The study corridor: stop-to-stop roads between these stops (names as the
+# traffic API spells them). setup_static.py turns them into corridor.geojson,
+# which you can edit by hand (e.g. on geojson.io) to change the highlighted area.
+CORRIDOR_NAME = "Poorna Market – Old Post Office"
+CORRIDOR_STOP_NAMES = {
+    "POORNA MARKET", "PURNAMARKET-VSP", "TOWN KOTHAROAD", "TOWN KOTH RAOD",
+    "OLD HEAD POST OFFICE",
+}
+CORRIDOR_AXIS_NAMES = ("Poorna Market", "Old Post Office")  # direction is told along this
+CORRIDOR_BUFFER_M = 45       # how far from the road centre line counts as "on it"
+TERMINUS_RADIUS_M = 150       # fixes this close to a trip's first/last stop are layovers
+
+# Spatial heat grid cell size in degrees (~66 m north-south at this latitude).
+GRID_DEG = 0.0006
+
+# --- Stress index -----------------------------------------------------------
+# stress = 100 * (w_slow * slowdown + w_crawl * crawl_share + w_late * lateness)
+#   slowdown    = 1 - median speed / corridor free-flow speed   (0..1)
+#   crawl_share = share of fixes slower than CRAWL_KMPH         (0..1)
+#   lateness    = median delay / LATE_CAP_MIN, capped at 1      (0..1)
+STRESS_WEIGHTS = {"slowdown": 0.5, "crawl": 0.3, "late": 0.2}
+CRAWL_KMPH = 5.0
+LATE_CAP_MIN = 30.0
+MIN_OBS_PER_CELL = 3          # buckets with fewer fixes are shown as "too few"
+
+# India Standard Time offset (no DST).
+IST_OFFSET_S = 5 * 3600 + 30 * 60
+
+SERVER_HOST = "127.0.0.1"
+SERVER_PORT = 8765
