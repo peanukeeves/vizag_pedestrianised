@@ -13,7 +13,10 @@ const pad = h => String(h).padStart(2, '0');
 const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const istTime = ts => new Date(ts * 1000).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
-const ago = ts => { const s = Math.max(0, Date.now() / 1000 - ts); return s < 90 ? `${Math.round(s)} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : `${(s / 3600).toFixed(1)} h ago`; };
+// A published snapshot (snapshot.js sets window.SNAPSHOT) measures "ago" from when it was taken.
+const SNAP = window.SNAPSHOT || null;
+const nowSec = () => SNAP ? SNAP.ts : Date.now() / 1000;
+const ago = ts => { const s = Math.max(0, nowSec() - ts); return s < 90 ? `${Math.round(s)} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : `${(s / 3600).toFixed(1)} h ago`; };
 const short = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(0) + 'k' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
 const titleCase = s => (s || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 
@@ -331,8 +334,8 @@ async function loadCoverage() {
     const st = $('#status');
     if (!c.fixes) st.textContent = 'No data collected yet: start collector.py. The live map and the 7-day baseline work without it.';
     else {
-      const running = Date.now() / 1000 - c.last_fix < 900;
-      st.textContent = `${running ? 'Collecting' : 'Collector stopped?'}: last fix ${ago(c.last_fix)} · ${c.days} day(s) of data, ${istTime(c.first_fix)} to ${istTime(c.last_fix)} IST · ${c.buses} buses seen, ${c.corridor_fixes.toLocaleString()} fixes in the corridor`;
+      const running = nowSec() - c.last_fix < 900;
+      st.textContent = `${SNAP ? 'Snapshot' : running ? 'Collecting' : 'Collector stopped?'}: last fix ${ago(c.last_fix)} · ${c.days} day(s) of data, ${istTime(c.first_fix)} to ${istTime(c.last_fix)} IST · ${c.buses} buses seen, ${c.corridor_fixes.toLocaleString()} fixes in the corridor`;
     }
     const sel = $('#f-dates'), cur = sel.value;
     sel.replaceChildren(new Option('All collected', 'all'), new Option('Last 7 days', 'last7'));
@@ -350,6 +353,7 @@ const map = L.map('map', { scrollWheelZoom: false }).setView([17.7012, 83.2955],
 let tiles;
 function setTiles() {
   if (tiles) tiles.remove();
+  if (SNAP) return;   // a published snapshot may not load remote map tiles
   // OpenStreetMap tiles, greyed (or inverted in dark mode) by CSS so the data colours read.
   tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);

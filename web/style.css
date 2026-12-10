@@ -158,3 +158,6 @@ summary:hover{color:var(--muted)}
 .side td:last-child{white-space:normal;min-width:7em}
 .routes-tbl td{vertical-align:top}
 .routes-tbl td .cat,.routes-tbl td.cat{color:var(--muted)}
+.snapnote{margin:0;padding:10px max(4vw,16px);background:var(--select);color:var(--ink);font-size:13px;line-height:1.45;border-bottom:1px solid var(--line)}
+.snapnote+main{margin-top:0}
+select:disabled{opacity:.55;cursor:not-allowed}
