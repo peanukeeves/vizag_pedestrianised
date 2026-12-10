@@ -19,9 +19,9 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from vizbus import config, db, static
+from vizbus import config, db, sitedata, static
 from vizbus.collector import Collector, ist
-from vizbus.export import ShardWriter
+from vizbus.export import ShardWriter, load_shards
 from vizbus.geo import Corridor
 
 UTC = timezone.utc
@@ -50,6 +50,46 @@ def publish(repo, branch, message, log):
         git(repo, "pull", "--rebase", "-q", "origin", branch)
         time.sleep(3 * (attempt + 1))
     return False
+
+
+REFERENCE_TABLES = ("meta", "routes", "trips", "stops", "segments", "route_segments")
+
+
+class SiteBuilder:
+    """Keeps a second database holding every shard collected so far (all runs, not just this
+    one), and from it rebuilds the Pages site's JSON files and force-pushes them to the
+    site-data branch. Failures are logged and never stop the collection."""
+
+    def __init__(self, run_db, out, branch, push, log):
+        self.run_db, self.out, self.branch, self.push, self.log = Path(run_db), Path(out), branch, push, log
+        work = Path(tempfile.mkdtemp(prefix="vizbus-site-"))
+        self.conn = db.connect(work / "site.sqlite")
+        self.files = work / "site"
+
+    def update(self):
+        t0 = time.time()
+        try:
+            c = self.conn
+            c.execute("ATTACH DATABASE ? AS src", (str(self.run_db),))
+            try:
+                for t in REFERENCE_TABLES:   # timetable, roads and their 7-day profiles (refreshed by the collector)
+                    c.execute(f"DELETE FROM main.{t}")
+                    c.execute(f"INSERT INTO main.{t} SELECT * FROM src.{t}")
+                c.commit()
+            finally:
+                c.execute("DETACH DATABASE src")
+            if (self.out / "raw").is_dir():
+                load_shards(c, self.out, log=lambda m: None)
+            sizes = sitedata.build(c, self.files)
+            ok, err = True, ""
+            if self.push:
+                ok, err = sitedata.push_branch(self.out, self.files, self.branch, f"Site data to {ist(int(time.time()))} IST")
+            self.log(f"{ist(int(time.time()))}  site data: {sum(sizes.values()) / 1024:.0f} KB in {time.time() - t0:.1f} s; "
+                     f"push {'ok' if ok else 'FAILED: ' + err[:200]}")
+            return ok
+        except Exception as e:  # never let the site stop the collection
+            self.log(f"site data failed: {type(e).__name__}: {e}")
+            return False
 
 
 def poll_counts(conn):
@@ -82,6 +122,7 @@ def main():
                                     "if it has already passed, exit at once")
     ap.add_argument("--out", required=True, help="checkout of the data branch")
     ap.add_argument("--branch", default="data")
+    ap.add_argument("--site-branch", default="site-data", help="branch for the Pages site's JSON files")
     ap.add_argument("--export-every", type=float, default=10, help="minutes between commits")
     ap.add_argument("--db", help="scratch database (default: a temp file)")
     ap.add_argument("--no-push", action="store_true", help="write shards but do not commit or push")
@@ -118,6 +159,8 @@ def main():
     corridor = Corridor.load(config.CORRIDOR_PATH, config.CORRIDOR_BUFFER_M)
     collector = Collector(conn, corridor, log=log)
     writer = ShardWriter(conn, out)
+    site = SiteBuilder(db_path, out, a.site_branch, not a.no_push, log)
+    site.update()   # the site's data covers every earlier run from the first minute
 
     stop = {"now": False}
     for sig in (signal.SIGINT, signal.SIGTERM):  # a cancelled job still saves what it has
@@ -138,6 +181,7 @@ def main():
         msg = f"{'Final d' if final else 'D'}ata to {ist(int(time.time()))} IST: " + \
               (", ".join(f"{n} {t}" for t, n in wrote.items()) or "no new rows")
         last_push_ok = publish(out, a.branch, msg, log)
+        site.update()
         log(f"{ist(int(time.time()))}  exported {sum(wrote.values())} rows; push {'ok' if last_push_ok else 'FAILED (will retry)'}")
 
     while not stop["now"] and time.time() < deadline.timestamp():

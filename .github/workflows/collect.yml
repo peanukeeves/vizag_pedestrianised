@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write   # to push the data branch
+  contents: write   # to push the data branch, and the site-data branch the dashboard site reads
 
 jobs:
   collect:
@@ -38,6 +38,8 @@ jobs:
     steps:
       - name: Check out the code
         uses: actions/checkout@v4
+        with:
+          ref: main   # always the newest code, even for a run that waited in the queue
 
       - name: Check out the data branch
         uses: actions/checkout@v4

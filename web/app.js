@@ -334,7 +334,7 @@ async function loadCoverage() {
     const st = $('#status');
     if (!c.fixes) st.textContent = 'No data collected yet: start collector.py. The live map and the 7-day baseline work without it.';
     else {
-      const running = nowSec() - c.last_fix < 900;
+      const running = nowSec() - c.last_fix < (window.STALE_AFTER_S || 900);
       st.textContent = `${SNAP ? 'Snapshot' : running ? 'Collecting' : 'Collector stopped?'}: last fix ${ago(c.last_fix)} · ${c.days} day(s) of data, ${istTime(c.first_fix)} to ${istTime(c.last_fix)} IST · ${c.buses} buses seen, ${c.corridor_fixes.toLocaleString()} fixes in the corridor`;
     }
     const sel = $('#f-dates'), cur = sel.value;

@@ -10,6 +10,20 @@ which buses are most stressed in the corridor, by hour and by day.
 
 ![dashboard](docs/dashboard.png)
 
+## The dashboard website
+
+**https://peanukeeves.github.io/vizag_pedestrianised/**: share this link; anyone can open it, nothing to install.
+
+It refreshes on its own. Buses and road speeds update every 30 seconds, read by the browser straight
+from the APSRTC GTFS-Realtime feeds and the reclaim.city traffic API (both allow this). The heat tables
+use everything the GitHub Actions collector has gathered, rebuilt about every 10 minutes and pushed to the
+`site-data` branch. The date, day, hour, direction and bus-type filters and the CSV downloads need the
+local version below, which has a server.
+
+How it is published: `.github/workflows/pages.yml` runs `make_site.py` whenever the page changes and
+pushes the result to the `gh-pages` branch. **One-time setup:** in the repository's Settings → Pages,
+set *Source* to *Deploy from a branch*, branch `gh-pages`, folder `/ (root)`, and save.
+
 ## Quick start (one command)
 
 ```bash

@@ -1,0 +1,96 @@
+"""Data for the GitHub Pages dashboard.
+
+The Pages site has no server. Its live layers (buses, road speeds, delays) are read
+by the browser straight from the reclaim.city feeds, which allow it. Everything
+built from the collected data is written here as JSON files: the answers the local
+server's /api/ calls give with the default filters, plus two small lookups the
+browser needs to label live buses (route codes and each bus's type and depot).
+
+The collector (ci_collect.py) rebuilds these files at every export and force-pushes
+them to the `site-data` branch, one commit with no history, so the files stay small
+in git. The page reads them from raw.githubusercontent.com.
+"""
+import json
+import os
+import subprocess
+import time
+from pathlib import Path
+
+from . import config, stress
+from .geo import Corridor
+
+GROUPS = ("route", "service", "bus", "depot", "direction")
+DAY_ROWS_CAP = {"bus": 60}          # day-by-day views kept for the 60 most stressed buses only
+GRID_PAD_DEG = 0.012                # heat grid: the corridor and about 1.3 km around it
+
+
+def corridor_doc():
+    doc = json.loads(Path(config.CORRIDOR_PATH).read_text(encoding="utf-8"))
+    doc["buffer_m"] = config.CORRIDOR_BUFFER_M
+    return doc
+
+
+def lookup(conn):
+    """route_id -> [code, name], and bus registration -> [type, depot]."""
+    routes = {r[0]: [r[1], r[2]] for r in conn.execute("SELECT route_id, short_name, long_name FROM routes")}
+    fleet = {r[0]: [r[1], r[2]] for r in conn.execute(
+        "SELECT reg, service, depot, MAX(fix_ts) FROM bus_obs "
+        "WHERE reg IS NOT NULL AND service IS NOT NULL GROUP BY reg")}
+    return {"routes": routes, "fleet": fleet, "vizag_bbox": config.VIZAG_BBOX,
+            "terminus_radius_m": config.TERMINUS_RADIUS_M}
+
+
+def build(conn, out_dir):
+    """Write every file into out_dir. Returns {file name: bytes}."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    files = {
+        "coverage": stress.coverage(conn),
+        "corridor": corridor_doc(),
+        "baseline": stress.baseline(conn),
+        "lookup": lookup(conn),
+    }
+    groups, days = {}, {"all": stress.day_by_hour(conn, {})}
+    for g in GROUPS:
+        groups[g] = stress.group_by_hour(conn, {"group": g})
+        for r in groups[g]["rows"][:DAY_ROWS_CAP.get(g)]:
+            if r["key"] is not None:
+                days[f"{g}:{r['key']}"] = stress.day_by_hour(conn, {g: str(r["key"])})
+    files["groups"], files["days"] = groups, days
+    cor = Corridor.load(config.CORRIDOR_PATH, config.CORRIDOR_BUFFER_M)
+    if cor.bbox:
+        b = (cor.bbox[0] - GRID_PAD_DEG, cor.bbox[1] - GRID_PAD_DEG, cor.bbox[2] + GRID_PAD_DEG, cor.bbox[3] + GRID_PAD_DEG)
+        files["grid"] = stress.grid(conn, {"bbox": ",".join(f"{x:.5f}" for x in b)})
+    files["meta"] = {"built": int(time.time())}
+    sizes = {}
+    for name, doc in files.items():
+        p = out / f"{name}.json"
+        p.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+        sizes[p.name] = p.stat().st_size
+    return sizes
+
+
+def push_branch(repo, files_dir, branch, message):
+    """Commit files_dir as the whole content of `branch` (a single commit with no
+    parent) and force-push it, using repo's remote and credentials. The working
+    tree and current branch of repo are not touched."""
+    repo, files_dir = Path(repo).resolve(), Path(files_dir).resolve()
+    index = files_dir.parent / f".{files_dir.name}.index"
+    env = {**os.environ, "GIT_INDEX_FILE": str(index), "GIT_DIR": str(repo / ".git"), "GIT_WORK_TREE": str(files_dir)}
+    index.unlink(missing_ok=True)
+
+    def run(*args):
+        return subprocess.run(["git", *args], cwd=files_dir, env=env, capture_output=True, text=True)
+
+    r = run("add", "-A", ".")
+    if r.returncode:
+        return False, r.stderr.strip()
+    tree = run("write-tree")
+    if tree.returncode:
+        return False, tree.stderr.strip()
+    commit = run("commit-tree", tree.stdout.strip(), "-m", message)
+    if commit.returncode:
+        return False, commit.stderr.strip()
+    r = run("push", "-q", "--force", "origin", f"{commit.stdout.strip()}:refs/heads/{branch}")
+    index.unlink(missing_ok=True)
+    return r.returncode == 0, r.stderr.strip()

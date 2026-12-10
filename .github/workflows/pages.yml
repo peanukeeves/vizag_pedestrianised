@@ -1,0 +1,34 @@
+name: Publish the dashboard site
+
+# Builds the server-less dashboard (make_site.py) and pushes it to the gh-pages branch, which
+# GitHub Pages serves. It only needs to run when the page itself changes: the page reads live
+# buses and road speeds from the APSRTC feeds in the browser, and the collected data from the
+# site-data branch, which the collector refreshes about every 10 minutes.
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "make_site.py", "vizbus/sitedata.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-site
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # to push the gh-pages branch
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and push the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python make_site.py "$RUNNER_TEMP/site" --repo "$GITHUB_REPOSITORY" --push gh-pages

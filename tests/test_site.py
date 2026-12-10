@@ -1,0 +1,50 @@
+"""Pages site data. Run with:  python -m pytest tests"""
+import json
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from vizbus import db, sitedata  # noqa: E402
+from test_shards import bus_row, put  # noqa: E402
+
+
+def test_build_writes_every_file(tmp_path):
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(db.SCHEMA)
+    conn.execute("INSERT INTO routes(route_id, short_name, long_name) VALUES('a011-x', 'A011', 'Old Head Post Office – Waltair')")
+    for i in range(6):
+        put(conn, "bus_obs", bus_row(i, 1796900000 + 60 * i))
+    sizes = sitedata.build(conn, tmp_path)
+    assert set(sizes) == {f"{n}.json" for n in ("coverage", "corridor", "baseline", "lookup", "groups", "days", "grid", "meta")}
+    look = json.loads((tmp_path / "lookup.json").read_text())
+    assert look["routes"]["a011-x"] == ["A011", "Old Head Post Office – Waltair"]
+    assert look["fleet"]["AP31Z0003"] == ["CITY ORDINARY", "WALTAIR"]
+    groups = json.loads((tmp_path / "groups.json").read_text())
+    assert set(groups) == set(sitedata.GROUPS) and groups["route"]["rows"][0]["key"] == "A011"
+    days = json.loads((tmp_path / "days.json").read_text())
+    assert "all" in days and "route:A011" in days
+
+
+def test_push_branch_replaces_the_whole_branch(tmp_path):
+    run = lambda *a, cwd=tmp_path: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True)
+    run("init", "-q", "--bare", "remote.git")
+    run("init", "-q", "work")
+    work = tmp_path / "work"
+    for k, v in (("user.name", "t"), ("user.email", "t@example.com")):
+        run("config", k, v, cwd=work)
+    run("remote", "add", "origin", str(tmp_path / "remote.git"), cwd=work)
+    files = tmp_path / "site"
+    for content, name in (("one", "a.json"), ("two", "b.json")):
+        files.mkdir(exist_ok=True)
+        for f in files.iterdir():
+            f.unlink()
+        (files / name).write_text(content)
+        ok, err = sitedata.push_branch(work, files, "site-data", "test")
+        assert ok, err
+    listing = run("ls-tree", "--name-only", "site-data", cwd=tmp_path / "remote.git").stdout.split()
+    assert listing == ["b.json"]                      # the old file is gone: each push is the whole branch
+    assert run("rev-list", "--count", "site-data", cwd=tmp_path / "remote.git").stdout.strip() == "1"   # no history
