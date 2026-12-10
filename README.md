@@ -10,6 +10,18 @@ which buses are most stressed in the corridor, by hour and by day.
 
 ![dashboard](docs/dashboard.png)
 
+## Quick start (one command)
+
+```bash
+git clone https://github.com/peanukeeves/vizag_pedestrianised.git
+cd vizag_pedestrianised
+python start.py
+```
+
+`start.py` installs the dependency, downloads the latest collected data, builds the database,
+starts the dashboard and opens your browser. Run it again any time to refresh the data.
+Options: `--offline` (skip the download), `--no-browser`, `--port N`.
+
 ## What you get
 
 | | |
