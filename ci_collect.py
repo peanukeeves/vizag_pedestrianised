@@ -6,7 +6,7 @@ folder. Every few minutes the new rows are written as gzipped CSV shards into a
 checkout of the `data` branch and pushed, so a crash or cancelled run loses at most
 that many minutes. See .github/workflows/collect.yml.
 
-    python ci_collect.py --minutes 325 --until 2026-12-18T00:00:00+05:30 --out data-branch
+    python ci_collect.py --minutes 325 --until 2027-01-11T00:00:00+05:30 --out data-branch
 """
 import argparse
 import json
@@ -134,7 +134,7 @@ def main():
     if a.until:
         until = datetime.fromisoformat(a.until)
         if until.tzinfo is None:
-            sys.exit("--until needs a UTC offset, e.g. 2026-12-18T00:00:00+05:30")
+            sys.exit("--until needs a UTC offset, e.g. 2027-01-11T00:00:00+05:30")
         if started >= until:
             log(f"The collection window ended at {a.until}. Nothing to do.")
             return

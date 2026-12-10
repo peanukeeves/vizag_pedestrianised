@@ -5,7 +5,7 @@
 A collector, a database and a dashboard for the city buses on the Poorna Market –
 Old Post Office corridor in Visakhapatnam. It records every APSRTC bus in the city
 once a minute: where it is, how fast it moves, what kind of bus it is, which route
-it runs and how late it is. Leave it running for a week, and the heat maps show
+it runs and how late it is. Leave it running for a month, and the heat maps show
 which buses are most stressed in the corridor, by hour and by day.
 
 ![dashboard](docs/dashboard.png)
@@ -61,10 +61,10 @@ Actions minutes are free.
   queued every 5 hours. A run lasts 5 h 25 min, and a queued run waits for the current
   one to finish, so there is no gap. GitHub keeps one run waiting, so you will see some
   runs marked "cancelled": that is normal.
-- **It stops by itself** at 00:00 IST on Fri 18 Dec 2026: seven full days (Fri 11 – Thu 17 Dec).
+- **It stops by itself** at 00:00 IST on Mon 11 Jan 2027: a month of data (the evening of Thu 10 Dec 2026, when it began, then every day to Sun 10 Jan).
   To collect for longer, change `COLLECT_UNTIL` in the workflow.
-- **Every 10 minutes it commits** a few small gzipped CSV files (about 100 MB for the whole
-  week). A job that is cancelled or crashes loses at most 10 minutes.
+- **Every 10 minutes it commits** a few small gzipped CSV files (about 13 MB a day, so about
+  400 MB for the month). A job that is cancelled or crashes loses at most 10 minutes.
 - **To start or test it by hand:** Actions tab, "Collect Vizag bus data", Run workflow.
   Enter `5` for a 5-minute test.
 
@@ -104,7 +104,7 @@ sleeps leaves gaps, which show as empty cells.
 ```bash
 pip install -r requirements.txt
 python setup_static.py          # timetable, road segments, corridor.geojson (once)
-python collector.py --hours 168 # collects into data/vizag_bus.sqlite, stops after a week
+python collector.py --hours 744 # collects into data/vizag_bus.sqlite, stops after a month (31 days)
 python server.py                # in a second terminal; open http://127.0.0.1:8765
 ```
 

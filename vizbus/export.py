@@ -1,6 +1,6 @@
 """Shards: the collector's rows as small gzipped CSV files.
 
-A week of observations is far too big for one SQLite file in git (every commit
+A month of observations is far too big for one SQLite file in git (every commit
 would store a whole new copy), but as append-only text shards it is tens of MB and
 diffs cleanly. The GitHub Actions collector writes shards to the `data` branch;
 build_db.py loads them back into SQLite on your machine.

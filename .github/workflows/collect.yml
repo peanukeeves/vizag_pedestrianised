@@ -32,9 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      # Stop collecting at this moment (IST): seven full days, Fri 11 Dec to Thu 17 Dec 2026.
+      # Stop collecting at this moment (IST): a month, 10 Dec 2026 to 10 Jan 2027 (31 full days from Fri 11 Dec,
+      # plus the evening of Thu 10 Dec the collection began).
       # After it, runs finish in seconds. Change it to collect for longer.
-      COLLECT_UNTIL: "2026-12-18T00:00:00+05:30"
+      COLLECT_UNTIL: "2027-01-11T00:00:00+05:30"
     steps:
       - name: Check out the code
         uses: actions/checkout@v4

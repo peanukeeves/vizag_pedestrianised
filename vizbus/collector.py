@@ -245,7 +245,7 @@ class Collector:
                 self.due[name] = now + every
                 try:
                     fn()
-                except Exception as e:  # never let one bad response stop a week-long run
+                except Exception as e:  # never let one bad response stop a month-long run
                     self.log(f"{ist(int(time.time()))}  {name} error: {type(e).__name__}: {e}")
                     self.conn.rollback()
         return max(1.0, min(self.due.values()) - time.time())

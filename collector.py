@@ -2,7 +2,7 @@
 """Collect live APSRTC bus positions and road speeds for Visakhapatnam into SQLite.
 
     python collector.py                 # run until stopped (Ctrl+C)
-    python collector.py --hours 168     # one week, then stop
+    python collector.py --hours 744     # 31 days, then stop
     python collector.py --once          # one round of every source, for testing
     python collector.py --reclassify    # after editing corridor.geojson
 
@@ -21,7 +21,7 @@ from vizbus.geo import Corridor
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--db", default=str(config.DB_PATH))
-    ap.add_argument("--hours", type=float, help="stop after this many hours (168 = one week)")
+    ap.add_argument("--hours", type=float, help="stop after this many hours (744 = 31 days)")
     ap.add_argument("--once", action="store_true", help="poll every source once and exit")
     ap.add_argument("--reclassify", action="store_true",
                     help="re-tag stored fixes after editing corridor.geojson, then exit")
