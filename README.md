@@ -40,9 +40,9 @@ Options: `--offline` (skip the download), `--no-browser`, `--port N`.
 
 | | |
 |---|---|
-| **Live map** | Every bus in Visakhapatnam, coloured by route (or by speed: darker = slower), with corridor buses ringed and labelled when you zoom in. Road speeds over the last hour, darker = slower. A list of buses in the corridor now, slowest first. A red heat-grid layer from your collected data. |
+| **Live map** | Every bus in Visakhapatnam, coloured by route (or by speed: darker = slower), with corridor buses ringed and labelled when you zoom in. The routes through the corridor as solid lines along the roads in each route's colour, with their stops; point at a road to list every route on it. Click a bus, a line or a route in the tables to show that route on its own with every stop named in order. Road speeds over the last hour (off by default), darker = slower. A list of buses in the corridor now, slowest first. A red heat-grid layer from your collected data. |
 | **Which buses are most stressed** | Routes (or bus type, single bus, depot, direction) down the side, the 24 hours across. Coloured by stress index, speed, crawling share, delay or buses seen. Click a row to see it day by day. |
-| **Routes** | The timetabled routes that use the corridor, with trips a day and fixes collected. Each route keeps one colour on the map and in every table. |
+| **Routes** | The timetabled routes that use the corridor, with trips a day and fixes collected. Each route keeps one colour on the map and in every table; click one to show it on the map. |
 | **Day by day** | Dates down, hours across, for the whole corridor or the row you clicked. |
 | **7-day baseline** | The traffic API's own typical speed for each corridor road at each hour, over the last 7 days. It works from the first minute, before you have collected anything. |
 | **Database** | One SQLite file (`data/vizag_bus.sqlite`) that you can open in Python, DB Browser for SQLite, QGIS, Excel (via CSV) and other tools. |
@@ -129,7 +129,7 @@ a day. To save data, raise the `POLL_*` intervals in `vizbus/config.py`.
 | `maps.reclaim.city/apsrtc/rt/vehicle_positions.pb` | 5 min | GTFS-Realtime positions; stored instead of vehicles.json if that fails for over 3 minutes |
 | `api.reclaim.city/traffic/v1/andhra-pradesh/speeds` | 5 min | Median bus speed over the last hour on each stop-to-stop road in the city, its typical speed and free-flow speed |
 | `api.reclaim.city/traffic/v1/andhra-pradesh` | 5 min | City-wide median bus speed |
-| `India_GTFS/andhra-pradesh/apsrtc.zip` | once | Routes, trips and stops, so a live bus maps to its route |
+| `India_GTFS/andhra-pradesh/apsrtc.zip` | once | Routes, trips, stops and route shapes, so a live bus maps to its route and its line on the map |
 
 Only buses inside greater Visakhapatnam are stored (box in `vizbus/config.py`). Docs for
 every source: <https://api.reclaim.city/docs/>.

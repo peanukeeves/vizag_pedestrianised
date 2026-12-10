@@ -31,7 +31,8 @@ def main():
     a = ap.parse_args()
 
     conn = db.connect(a.db)
-    have_static = conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0] > 0
+    have_static = (conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0] > 0 and
+                   conn.execute("SELECT COUNT(*) FROM route_shapes").fetchone()[0] > 0)
     if not a.skip_static and not have_static:
         static.build(conn, a.gtfs)
     t0 = time.time()

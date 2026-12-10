@@ -52,7 +52,8 @@ def publish(repo, branch, message, log):
     return False
 
 
-REFERENCE_TABLES = ("meta", "routes", "trips", "stops", "segments", "route_segments")
+REFERENCE_TABLES = ("meta", "routes", "trips", "stops", "segments", "route_segments", "route_shapes",
+                    "trip_shapes")
 
 
 class SiteBuilder:

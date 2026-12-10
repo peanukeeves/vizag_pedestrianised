@@ -59,6 +59,21 @@ CREATE TABLE IF NOT EXISTS route_segments(
   PRIMARY KEY(route_id, segment_id)
 ) WITHOUT ROWID;
 
+-- Route lines for the map: one row per GTFS shape (a route in one direction).
+CREATE TABLE IF NOT EXISTS route_shapes(
+  shape_id TEXT PRIMARY KEY,      -- GTFS shape_id, or ~<route_id>~<first>~<last> when it has none
+  route_id TEXT,
+  line TEXT,                      -- encoded polylines (precision 5), space-separated, clipped to the city
+  stop_ids TEXT,                  -- the stops in order, space-separated (those in Visakhapatnam)
+  trips_per_day INTEGER,
+  corridor INTEGER                -- 1 if it runs through the corridor
+);
+
+CREATE TABLE IF NOT EXISTS trip_shapes(
+  trip_id TEXT PRIMARY KEY,
+  shape_id TEXT
+) WITHOUT ROWID;
+
 -- Collected observations (collector.py) ------------------------------------
 CREATE TABLE IF NOT EXISTS polls(
   id INTEGER PRIMARY KEY,

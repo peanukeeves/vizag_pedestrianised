@@ -41,7 +41,7 @@ def main():
                 time.sleep(0.5)
         files = {}
         for name, path in [("coverage", "/api/coverage"), ("corridor", "/api/corridor"), ("baseline", "/api/baseline"),
-                           ("live", "/api/live"), ("live_roads", "/api/live/roads")]:
+                           ("live", "/api/live"), ("live_roads", "/api/live/roads"), ("routes_geo", "/api/routes/geo")]:
             files[name] = get(path)
         b = config.VIZAG_BBOX
         files["grid"] = get("/api/heat/grid?bbox=" + ",".join(str(x) for x in b))

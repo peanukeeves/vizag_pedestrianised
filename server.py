@@ -19,7 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from vizbus import config, db, feeds, stress
+from vizbus import config, db, feeds, sitedata, stress
 from vizbus.geo import Corridor, in_bbox
 
 WEB = config.ROOT / "web"
@@ -55,7 +55,7 @@ def lookups():
         c = conn()
         trips = {r[0]: r[1] for r in c.execute("SELECT trip_id, route_id FROM trips")}
         routes = {r[0]: (r[1], r[2]) for r in c.execute("SELECT route_id, short_name, long_name FROM routes")}
-        return trips, routes
+        return trips, routes, sitedata.trip_shapes(c)
     return cached("lookups", 600, load)
 
 
@@ -64,7 +64,7 @@ def live():
     def load():
         _, _, doc = feeds.fetch_json(config.LIVE_VEHICLES_URL)
         feed_ts, buses = feeds.parse_live_vehicles(doc)
-        trips, routes = lookups()
+        trips, routes, shapes = lookups()
         cor = corridor()
         delays = {}
         try:
@@ -89,6 +89,7 @@ def live():
             inside, towards = cor.classify(b["lat"], b["lon"], b.get("plat") if has_prev else None,
                                            b.get("plon") if has_prev else None)
             out.append({"id": b["id"], "reg": b.get("veh"), "route": code or duty, "route_name": name,
+                        "route_id": rid, "shape": shapes.get(trip_id),
                         "service": b.get("type"), "depot": b.get("depot"), "lat": b["lat"], "lon": b["lon"],
                         "speed": b.get("spd") if has_prev else None, "fix": b["t"],
                         "delay_min": round(delays[b["id"]] / 60, 1) if b["id"] in delays else None,
@@ -167,6 +168,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, corridor_doc())
             if path == "/api/live":
                 return self.send(200, live())
+            if path == "/api/routes/geo":
+                return self.send(200, cached("routes_geo", 3600, lambda: sitedata.routes_geo(conn())))
             if path == "/api/live/roads":
                 return self.send(200, live_roads())
             if path == "/api/baseline":

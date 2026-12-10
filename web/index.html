@@ -44,7 +44,8 @@
     <div class="controls">
       <div class="toggles" role="group" aria-label="Map layers">
         <label><input type="checkbox" id="l-bus" checked> Buses</label>
-        <label><input type="checkbox" id="l-roads" checked> Road speeds, last hour</label>
+        <label><input type="checkbox" id="l-routes" checked> Bus routes</label>
+        <label><input type="checkbox" id="l-roads"> Road speeds, last hour</label>
         <label><input type="checkbox" id="l-grid"> Heat grid (collected)</label>
       </div>
       <div class="seg"><span id="bc-lab">Colour buses by</span>
@@ -56,7 +57,9 @@
     </div>
   </div>
   <div class="livegrid">
-    <div class="mapwrap"><div id="map" aria-label="Map of Visakhapatnam buses"></div><div class="maplegend" id="map-legend"></div></div>
+    <div class="mapwrap"><div id="map" aria-label="Map of Visakhapatnam buses"></div>
+      <div class="routecard" id="route-card" hidden aria-live="polite"></div>
+      <div class="maplegend" id="map-legend"></div></div>
     <aside class="side">
       <h3>In the corridor now</h3>
       <p class="note" id="side-note">Speeds are distance between GPS fixes over time, stops included.</p>

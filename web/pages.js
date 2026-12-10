@@ -204,7 +204,8 @@
       const kmph = v.pos.spd != null ? Math.round(v.pos.spd * 36) / 10 : null;
       const inside = corridor.contains(v.pos.lat, v.pos.lon);
       const d = delays.map.get(id);
-      buses.push({ id, reg, route: code, route_name: name, service, depot, lat: v.pos.lat, lon: v.pos.lon, speed: kmph, fix: t,
+      buses.push({ id, reg, route: code, route_name: name, route_id: v.trip?.route_id || null,
+        shape: (lk.trip_shapes || {})[tripId] || null, service, depot, lat: v.pos.lat, lon: v.pos.lon, speed: kmph, fix: t,
         delay_min: d != null ? Math.round(d / 6) / 10 : null, in_corridor: inside,
         towards: inside ? corridor.towards(v.pos.lat, v.pos.lon, prev, v.pos.brg, kmph) : null });
     }
@@ -235,6 +236,7 @@
     try {
       if (p === '/api/live') return reply(await live());
       if (p === '/api/live/roads') return reply(await roads());
+      if (p === '/api/routes/geo') return reply(await data('routes_geo'));
       if (p === '/api/heat/groups') return reply((await data('groups'))[q.get('group') || 'route']);
       if (p === '/api/heat/days') {
         const days = await data('days'), k = SEL.find(x => q.get(x));

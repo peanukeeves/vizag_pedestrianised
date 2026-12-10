@@ -7,7 +7,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
-from . import config, feeds
+from . import config, feeds, shapes
 from .geo import in_bbox
 
 
@@ -156,6 +156,20 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
         conn.execute("DELETE FROM route_segments")
         conn.executemany("INSERT INTO route_segments VALUES(?,?,?)",
                          [(r, s, n) for (r, s), n in rs.items()])
+
+        stored_stops = {r[0] for r in conn.execute("SELECT stop_id FROM stops")}
+        corr_pairs = {tuple(s.split(":", 1)[-1].split("|")[:2]) for s in corr_ids}
+        wanted = {t.get("shape_id") for t in trips.values() if t.get("shape_id")}
+        log(f"Reading {len(wanted)} route shapes ...")
+        shape_pts = shapes.read_shapes(_rows(zf, "shapes.txt"), wanted)
+        shape_rows, trip_rows = shapes.build_rows(trips, trip_stops, shape_pts, stored_stops,
+                                                  corr_pairs, bbox)
+        del shape_pts
+        conn.execute("DELETE FROM route_shapes")
+        conn.executemany("INSERT INTO route_shapes VALUES(?,?,?,?,?,?)", shape_rows)
+        conn.execute("DELETE FROM trip_shapes")
+        conn.executemany("INSERT INTO trip_shapes VALUES(?,?)", trip_rows)
+        log(f"  {len(shape_rows)} route lines")
 
         conn.execute("DELETE FROM routes")
         used_routes = {t["route_id"] for t in trips.values()}

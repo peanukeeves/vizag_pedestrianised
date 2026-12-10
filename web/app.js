@@ -312,7 +312,9 @@ function renderRoutes() {
   }
   const rows = [...groups.values()].sort((a, b) => b.trips - a.trips);
   for (const g of rows) {
-    const tr = el('tr');
+    const tr = el('tr'); tr.tabIndex = 0; tr.title = `Show route ${g.code} on the map`;
+    const pick = () => { showRoute({ code: g.code }, { fit: true }); $('#live').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    tr.onclick = pick; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
     const c0 = el('td'); c0.append(badge(g.code, 'span'));
     const nm = el('td', 'name');
     g.variants.forEach((v, i) => { if (i) nm.append(el('br')); nm.append(v.name || '–'); if (g.variants.length > 1) nm.append(el('span', 'cat', ` · ${v.trips}/day`)); });
@@ -322,7 +324,7 @@ function renderRoutes() {
   }
   if (!rows.length) { const tr = el('tr'), td = el('td', 'empty', 'Run setup_static.py to load the timetable.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
   $('#routes-note').textContent = `${rows.length} routes from the APSRTC timetable, busiest first; a route with more than one pair of end points lists each. ` +
-    'Each route keeps the same colour on the map and in every table. Buses whose duty code is not in the timetable get a colour too, but are not listed here.';
+    'Each route keeps the same colour on the map and in every table; click a route to show it on the map with all its stops. Buses whose duty code is not in the timetable get a colour too, but are not listed here.';
 }
 
 // ---------- coverage ----------
@@ -359,8 +361,10 @@ function setTiles() {
     { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
 }
 setTiles();
-const layers = { corridor: L.layerGroup().addTo(map), roads: L.layerGroup().addTo(map), grid: L.layerGroup(), bus: L.layerGroup().addTo(map) };
-map.createPane('gridPane').style.zIndex = 390;
+// Drawing order, bottom to top: heat grid, corridor, road speeds, route lines, the chosen route, buses.
+for (const [name, z] of [['gridPane', 390], ['corPane', 391], ['roadPane', 392], ['routePane', 395], ['selPane', 398]]) map.createPane(name).style.zIndex = z;
+const layers = { corridor: L.layerGroup().addTo(map), roads: L.layerGroup(), grid: L.layerGroup(), routes: L.layerGroup().addTo(map),
+  sel: L.layerGroup().addTo(map), bus: L.layerGroup().addTo(map) };
 
 const MAP_INK = '#131b26', MAP_BG = '#ffffff', MAP_AXIS = '#9aa1ab';
 state.busColour = 'route';
@@ -369,8 +373,8 @@ async function loadCorridor() {
   try {
     const g = await getJSON('/api/corridor');
     layers.corridor.clearLayers();
-    L.geoJSON(g, { style: { color: MAP_INK, weight: 22, opacity: .10, lineCap: 'round' }, interactive: false }).addTo(layers.corridor);
-    L.geoJSON(g, { style: { color: MAP_INK, weight: 1.5, opacity: .7, dashArray: '4 4' }, interactive: false }).addTo(layers.corridor);
+    L.geoJSON(g, { pane: 'corPane', style: { color: MAP_INK, weight: 22, opacity: .10, lineCap: 'round' }, interactive: false }).addTo(layers.corridor);
+    L.geoJSON(g, { pane: 'corPane', style: { color: MAP_INK, weight: 1.5, opacity: .7, dashArray: '4 4' }, interactive: false }).addTo(layers.corridor);
     if (g.axis) for (const k of ['from', 'to']) L.marker([g.axis[k][1], g.axis[k][0]], { icon: L.divIcon({ className: '', html: '', iconSize: [0, 0] }) })
       .bindTooltip(g.axis[k + '_name'], { permanent: true, direction: k === 'from' ? 'right' : 'left', offset: [k === 'from' ? 8 : -8, 0] }).addTo(layers.corridor);
   } catch (e) { /* corridor not set up yet */ }
@@ -401,6 +405,14 @@ function mapLegend() {
     }
     box.append(row);
   }
+  if (map.hasLayer(layers.routes) && state.geo) {
+    const row = el('div', 'legend');
+    row.append(el('span', null, 'Bus routes through the corridor:'));
+    const ln = el('span', 'sw'), li = el('i', 'bar'); li.style.background = MAP_AXIS; ln.append(li, "solid line in each route's colour");
+    const st = el('span', 'sw'), si = el('i', 'dot'); Object.assign(si.style, { background: MAP_BG, border: `2px solid ${MAP_INK}` }); st.append(si, 'bus stop (zoom in)');
+    row.append(ln, st, el('span', null, 'Point at a line to see every route on that road; click a line, a bus or a route in the tables to show that route with all its stops.'));
+    box.append(row);
+  }
   if (map.hasLayer(layers.roads)) {
     const row = el('div', 'legend'); row.append(el('span', null, 'Road speed, last hour, darker = slower:')); speedSwatches(row, 'bar'); box.append(row);
   }
@@ -420,17 +432,31 @@ function popupFor(b) {
   return d;
 }
 
+// A bus dot: big with a dark ring in the corridor; the bus whose route is shown is ringed larger; others fade while a route is shown.
+function busStyle(b) {
+  const byRoute = state.busColour === 'route', r = state.selRoute;
+  const fill = byRoute ? (routeColor(b.route) || MAP_AXIS) : b.speed != null ? mapColor('speed', b.speed, M.speed.edges) : MAP_AXIS;
+  const dim = r && !onSelRoute(b), me = r?.bus && r.bus.reg === b.reg;
+  return { radius: me ? 10 : b.in_corridor ? 8 : byRoute ? 4.5 : 5, weight: me ? 3.5 : b.in_corridor ? 2.5 : 1.5,
+    color: me || b.in_corridor ? MAP_INK : MAP_BG, fillColor: fill, fillOpacity: dim ? .3 : b.in_corridor || !byRoute ? 1 : .85, opacity: dim ? .4 : 1 };
+}
+function restyleBuses() {
+  layers.bus.eachLayer(mk => { if (mk._bus) { mk.setStyle(busStyle(mk._bus)); if (state.selRoute?.bus?.reg === mk._bus.reg) mk.bringToFront(); } });
+}
 function drawBuses() {
   const d = state.live; if (!d) return;
-  layers.bus.clearLayers();
-  const byRoute = state.busColour === 'route', labels = map.getZoom() >= 16;
+  state.redrawing = true; layers.bus.clearLayers(); state.redrawing = false;
+  const labels = map.getZoom() >= 16;
   // Buses elsewhere first, so the corridor buses sit on top.
   const order = d.buses.slice().sort((a, b) => a.in_corridor - b.in_corridor);
+  let reopen = null;
   for (const b of order) {
-    const fill = byRoute ? (routeColor(b.route) || MAP_AXIS) : b.speed != null ? mapColor('speed', b.speed, M.speed.edges) : MAP_AXIS;
-    const mk = L.circleMarker([b.lat, b.lon], { radius: b.in_corridor ? 8 : byRoute ? 4.5 : 5, weight: b.in_corridor ? 2.5 : 1.5,
-      color: b.in_corridor ? MAP_INK : MAP_BG, fillColor: fill, fillOpacity: b.in_corridor || !byRoute ? 1 : .85 });
+    const mk = L.circleMarker([b.lat, b.lon], { ...busStyle(b), bubblingMouseEvents: false });
+    mk._bus = b;
     mk.bindPopup(() => popupFor(b));
+    mk.on('click', () => showRoute(busRoute(b), { bus: b }));
+    mk.on('popupopen', () => { state.popupReg = b.reg; }).on('popupclose', () => { if (!state.redrawing) state.popupReg = null; });
+    if (b.reg && b.reg === state.popupReg) reopen = mk;
     if (labels && b.in_corridor && b.route) {
       const c = routeColor(b.route);
       mk.bindTooltip(b.route, { permanent: true, direction: 'top', offset: [0, -9], className: 'buslab' });
@@ -438,6 +464,8 @@ function drawBuses() {
     }
     mk.addTo(layers.bus);
   }
+  restyleBuses();
+  if (reopen) reopen.openPopup();
   mapLegend();
 }
 
@@ -454,12 +482,12 @@ async function loadLive() {
       const r0 = el('td'); r0.dataset.l = 'Route'; r0.append(badge(b.route, 'span')); tr.append(r0);
       [['Type', titleCase(b.service)], ['km/h', b.speed ?? '–'], ['Late', b.delay_min != null ? b.delay_min + ' min' : '–'], ['Heading', b.towards || '–']]
         .forEach(([l, v], i) => { const td = el('td', i === 1 || i === 2 ? 'num' : null, String(v)); td.dataset.l = l; tr.append(td); });
-      const go = () => map.setView([b.lat, b.lon], 17);
+      const go = () => { showRoute(busRoute(b), { bus: b }); map.setView([b.lat, b.lon], 16); };
       tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
       tb.append(tr);
     }
     if (!inC.length) { const tr = el('tr'), td = el('td', null, 'No bus in the corridor right now.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
-    $('#side-note').textContent = `${d.buses.length} buses in Visakhapatnam; feed ${ago(d.feed_ts)}. Speeds are distance between GPS fixes over time, stops included. Click a row to find the bus.`;
+    $('#side-note').textContent = `${d.buses.length} buses in Visakhapatnam; feed ${ago(d.feed_ts)}. Speeds are distance between GPS fixes over time, stops included. Click a row to find the bus and show its route.`;
   } catch (e) { $('#side-note').textContent = 'Live feed unavailable: ' + e.message; }
 }
 
@@ -471,7 +499,7 @@ async function loadRoads() {
     for (const f of d.features) {
       const p = f.properties;
       if (state.corridorSegs.has(p.id)) corr.push(p);
-      L.geoJSON(f, { style: { color: mapColor('speed', p.speed_kmph_now, M.speed.edges), weight: 4, opacity: .9 } })
+      L.geoJSON(f, { pane: 'roadPane', style: { color: mapColor('speed', p.speed_kmph_now, M.speed.edges), weight: 4, opacity: .9 } })
         .bindTooltip(() => `${titleCase(p.from_stop)} → ${titleCase(p.to_stop)}: ${p.speed_kmph_now} km/h over the last hour (${p.buses_last_hour} buses); typical ${p.speed_kmph_typical ?? '–'} km/h`, { sticky: true })
         .addTo(layers.roads);
     }
@@ -504,11 +532,184 @@ async function loadGrid() {
   mapLegend();
 }
 
+
+// ---------- bus routes: lines along the roads, with their stops ----------
+// Route lines come from the timetable's shapes (GTFS shapes.txt), clipped to the city and stored as encoded polylines.
+function decodeLine(s) {
+  const out = []; let i = 0, lat = 0, lon = 0;
+  while (i < s.length) {
+    for (let k = 0; k < 2; k++) {
+      let sh = 0, r = 0, b;
+      do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32);
+      const d = r & 1 ? ~(r >> 1) : r >> 1;
+      if (k) lon += d; else lat += d;
+    }
+    out.push([lat / 1e5, lon / 1e5]);
+  }
+  return out;
+}
+async function loadGeo() {
+  try {
+    const g = await getJSON('/api/routes/geo');
+    const shapes = new Map(), byCode = new Map();
+    for (const [sid, s] of Object.entries(g.shapes)) {
+      const [code, name] = g.routes[s.route_id] || [null, null];
+      if (!code) continue;
+      const stops = s.stops.filter(id => g.stops[id]);
+      // A trip without a shape in the timetable is drawn stop to stop, dashed.
+      const lines = s.line.length ? s.line.map(decodeLine) : [stops.map(id => [g.stops[id][1], g.stops[id][2]])];
+      const sh = { sid, code, name, route_id: s.route_id, lines, exact: s.line.length > 0, stops, tpd: s.trips_per_day || 0, corridor: !!s.corridor };
+      shapes.set(sid, sh);
+      if (!byCode.has(code)) byCode.set(code, []);
+      byCode.get(code).push(sh);
+    }
+    for (const l of byCode.values()) l.sort((a, b) => b.tpd - a.tpd);
+    state.geo = { shapes, byCode, stops: g.stops };
+    drawRoutes(); mapLegend();
+  } catch (e) { /* route lines need setup_static.py (or the site data) */ }
+}
+const stopName = id => titleCase(state.geo.stops[id]?.[0] || id);
+
+// Which route a live bus is on: its trip's own line when the timetable knows the trip, else every line of its route number.
+const busRoute = b => ({ code: b.route, sid: b.shape && state.geo?.shapes.has(b.shape) ? b.shape : null });
+const onSelRoute = b => b.route === state.selRoute.code;
+function selShapes(r) {
+  if (!state.geo || !r) return [];
+  if (r.sid) return [state.geo.shapes.get(r.sid)];
+  return state.geo.byCode.get(r.code) || [];
+}
+
+// Every corridor route on the road under the pointer: lines overlap where routes share a road, so list them all.
+function routesNear(pt, px = 8) {
+  const found = new Map();
+  for (const sh of state.routeDrawn || []) {
+    if (found.has(sh.code)) continue;
+    hit: for (const line of sh.lines) {
+      let a = map.latLngToContainerPoint(line[0]);
+      for (let i = 1; i < line.length; i++) {
+        const b = map.latLngToContainerPoint(line[i]);
+        if (L.LineUtil.pointToSegmentDistance(pt, a, b) <= px) { found.set(sh.code, sh); break hit; }
+        a = b;
+      }
+    }
+  }
+  return [...found.values()].sort((a, b) => (routeIndex.get(a.code) ?? 1e6) - (routeIndex.get(b.code) ?? 1e6));
+}
+const hoverTip = L.tooltip({ sticky: true, direction: 'top', offset: [0, -6], className: 'routetip' });
+function routeTip(e) {
+  const near = routesNear(e.containerPoint);
+  if (!near.length) { map.closeTooltip(hoverTip); return; }
+  const d = el('div');
+  d.append(el('div', 'tt', near.length === 1 ? 'Route on this road' : `${near.length} routes on this road`));
+  for (const sh of near.slice(0, 12)) { const r = el('div'); r.append(badge(sh.code, 'span'), ' ', sh.name || ''); d.append(r); }
+  if (near.length > 12) d.append(el('div', null, `and ${near.length - 12} more`));
+  hoverTip.setLatLng(e.latlng).setContent(d);
+  if (!map.hasLayer(hoverTip)) hoverTip.addTo(map);
+}
+
+function drawRoutes() {
+  if (!state.geo) return;
+  layers.routes.clearLayers();
+  const drawn = [...state.geo.shapes.values()].filter(s => s.corridor);
+  // Busiest routes on top where lines share a road.
+  drawn.sort((a, b) => (routeIndex.get(b.code) ?? 1e6) - (routeIndex.get(a.code) ?? 1e6));
+  state.routeDrawn = drawn;
+  const faded = selShapes(state.selRoute).length > 0;
+  for (const sh of drawn) {
+    const c = routeColor(sh.code);
+    for (const line of sh.lines) {
+      L.polyline(line, { pane: 'routePane', color: MAP_BG, weight: 7, opacity: faded ? .35 : .9, interactive: false }).addTo(layers.routes);
+      const pl = L.polyline(line, { pane: 'routePane', color: c, weight: 4, opacity: faded ? .3 : 1, dashArray: sh.exact ? null : '6 6',
+        lineJoin: 'round', bubblingMouseEvents: false });
+      pl.on('mousemove', routeTip).on('mouseout', () => map.closeTooltip(hoverTip));
+      pl.on('click', e => { const near = routesNear(e.containerPoint); showRoute({ code: (near[0] || sh).code }); });
+      pl.addTo(layers.routes);
+    }
+  }
+  // Stops of these routes, once each, when zoomed in far enough to tell them apart.
+  if (map.getZoom() < 14 || faded) return;
+  const seen = new Map();
+  for (const sh of drawn) for (const id of sh.stops) { if (!seen.has(id)) seen.set(id, new Set()); seen.get(id).add(sh.code); }
+  for (const [id, codes] of seen) {
+    const s = state.geo.stops[id];
+    L.circleMarker([s[1], s[2]], { pane: 'routePane', radius: 4, weight: 2, color: MAP_INK, fillColor: MAP_BG, fillOpacity: 1, bubblingMouseEvents: false })
+      .bindTooltip(() => { const d = el('div'); d.append(el('div', 'tt', stopName(id))); const r = el('div', 'rbs'); [...codes].forEach(c => r.append(badge(c, 'span'))); d.append(r); return d; }, { direction: 'top', offset: [0, -4], className: 'routetip' })
+      .addTo(layers.routes);
+  }
+}
+
+// One route shown on its own: its line(s) on top, every stop marked and named, other routes and buses faded.
+function drawSelRoute() {
+  layers.sel.clearLayers();
+  const r = state.selRoute, list = selShapes(r);
+  if (!list.length) return;
+  const c = routeColor(r.code), labels = map.getZoom() >= 14;
+  for (const sh of list) for (const line of sh.lines) {
+    L.polyline(line, { pane: 'selPane', color: MAP_BG, weight: 10, opacity: 1, interactive: false }).addTo(layers.sel);
+    L.polyline(line, { pane: 'selPane', color: c, weight: 6, opacity: 1, dashArray: sh.exact ? null : '8 6', lineJoin: 'round', interactive: false }).addTo(layers.sel);
+  }
+  const ends = new Set(list.flatMap(sh => [sh.stops[0], sh.stops[sh.stops.length - 1]]));
+  const one = list.length === 1 ? list[0] : null, done = new Set();
+  for (const sh of list) sh.stops.forEach((id, i) => {
+    if (done.has(id)) return; done.add(id);
+    const s = state.geo.stops[id], end = ends.has(id);
+    const label = (one ? `${i + 1}. ` : '') + stopName(id);
+    L.circleMarker([s[1], s[2]], { pane: 'selPane', radius: end ? 7 : 5.5, weight: end ? 3.5 : 3, color: end ? MAP_INK : c, fillColor: MAP_BG, fillOpacity: 1, bubblingMouseEvents: false })
+      .bindTooltip(label, { permanent: labels, direction: 'right', offset: [8, 0], className: 'stoplab' + (end ? ' end' : '') })
+      .addTo(layers.sel);
+  });
+}
+
+function routeCard() {
+  const box = $('#route-card'), r = state.selRoute;
+  box.replaceChildren();
+  if (!r) { box.hidden = true; return; }
+  box.hidden = false;
+  const list = selShapes(r);
+  const head = el('div', 'rc-head'), title = el('div', 'rc-title');
+  title.append(badge(r.code, 'span'), ' ', el('b', null, list[0]?.name || r.bus?.route_name || 'Not in the timetable'));
+  const zoom = el('button', 'clear', 'Zoom to route'); zoom.type = 'button'; zoom.onclick = () => fitRoute(list);
+  const close = el('button', 'clear', 'Hide route'); close.type = 'button'; close.onclick = () => showRoute(null);
+  const acts = el('div', 'rc-acts'); if (list.length) acts.append(zoom); acts.append(close);
+  head.append(title, acts); box.append(head);
+  if (!list.length) {
+    box.append(el('p', 'note', `The timetable has no line for ${r.code}, so its route cannot be drawn.`));
+    return;
+  }
+  if (r.bus) box.append(el('p', 'note', list.length === 1
+    ? `This bus is running towards ${stopName(list[0].stops[list[0].stops.length - 1])}. Its line and every stop in Visakhapatnam are on the map, numbered in order.`
+    : 'The live feed does not say which trip this bus is on, so both directions of its route are shown.'));
+  // One row of stops per variant (different end points or direction), busiest first; the reverse direction is not repeated.
+  const shown = [], ol = el('div', 'rc-stops');
+  for (const sh of list) {
+    const key = sh.stops.join(' '), rev = sh.stops.slice().reverse().join(' ');
+    if (shown.includes(key) || shown.includes(rev) || !sh.stops.length) continue;
+    shown.push(key);
+    const row = el('p');
+    row.append(el('span', 'rc-n', `${sh.stops.length} stops${list.length > 1 ? `, ${sh.tpd} trips a day` : ''}:`), ' ', sh.stops.map(stopName).join(' → '));
+    ol.append(row);
+  }
+  box.append(ol);
+}
+
+function fitRoute(list) {
+  const pts = list.flatMap(sh => sh.lines.flat());
+  if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 16 });
+}
+
+function showRoute(r, opts = {}) {
+  state.selRoute = r && r.code ? { code: r.code, sid: r.sid || null, bus: opts.bus || null } : null;
+  drawSelRoute(); drawRoutes(); restyleBuses(); routeCard(); mapLegend();
+  if (opts.fit && state.selRoute) fitRoute(selShapes(state.selRoute));
+}
+
 const toggle = (id, layer, after) => $(id).addEventListener('change', e => { e.target.checked ? layer.addTo(map) : layer.remove(); after && after(); });
-toggle('#l-bus', layers.bus, mapLegend); toggle('#l-roads', layers.roads, mapLegend); toggle('#l-grid', layers.grid, loadGrid);
+toggle('#l-bus', layers.bus, mapLegend); toggle('#l-routes', layers.routes, mapLegend); toggle('#l-roads', layers.roads, mapLegend); toggle('#l-grid', layers.grid, loadGrid);
 map.on('moveend', () => loadGrid());
 let lastZoomLabels = null;
-map.on('zoomend', () => { const z = map.getZoom() >= 16; if (z !== lastZoomLabels) { lastZoomLabels = z; drawBuses(); } });
+map.on('zoomend', () => { const z = map.getZoom() >= 16; if (z !== lastZoomLabels) { lastZoomLabels = z; drawBuses(); } drawRoutes(); drawSelRoute(); });
+map.on('click', () => { if (state.selRoute) showRoute(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.selRoute) showRoute(null); });
 $('#bus-colour').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   for (const x of $('#bus-colour').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
@@ -530,7 +731,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { se
 (async () => {
   mapLegend(); loadCorridor();
   await Promise.all([loadCoverage(), loadBaseline()]);
-  loadLive(); loadRoads(); reloadData(); loadRouteFixes();
+  loadGeo().then(loadLive); loadRoads(); reloadData(); loadRouteFixes();
   setInterval(loadLive, 30000);
   setInterval(loadRoads, 60000);
   setInterval(() => { loadCoverage(); reloadData(); loadBaseline(); loadRouteFixes(); }, 300000);

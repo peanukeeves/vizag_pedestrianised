@@ -18,11 +18,20 @@ def test_build_writes_every_file(tmp_path):
     conn.execute("INSERT INTO routes(route_id, short_name, long_name) VALUES('a011-x', 'A011', 'Old Head Post Office – Waltair')")
     for i in range(6):
         put(conn, "bus_obs", bus_row(i, 1796900000 + 60 * i))
+    conn.execute("INSERT INTO stops VALUES('s1', 'Old Head Post Office', 17.6955, 83.293, 'gtfs')")
+    conn.execute("INSERT INTO stops VALUES('s2', 'Jagadamba', 17.7109, 83.3021, 'gtfs')")
+    conn.execute("INSERT INTO route_shapes VALUES('sh1', 'a011-x', '_p~iF~ps|U_ulLnnqC', 's1 s2', 80, 1)")
+    conn.execute("INSERT INTO trip_shapes VALUES('A011_4_WALTAIR', 'sh1')")
     sizes = sitedata.build(conn, tmp_path)
-    assert set(sizes) == {f"{n}.json" for n in ("coverage", "corridor", "baseline", "lookup", "groups", "days", "grid", "meta")}
+    assert set(sizes) == {f"{n}.json" for n in ("coverage", "corridor", "baseline", "lookup", "routes_geo", "groups", "days", "grid", "meta")}
     look = json.loads((tmp_path / "lookup.json").read_text())
     assert look["routes"]["a011-x"] == ["A011", "Old Head Post Office – Waltair"]
     assert look["fleet"]["AP31Z0003"] == ["CITY ORDINARY", "WALTAIR"]
+    assert look["trip_shapes"] == {"A011_4_WALTAIR": "sh1"}
+    geo = json.loads((tmp_path / "routes_geo.json").read_text())
+    assert geo["shapes"]["sh1"] == {"route_id": "a011-x", "line": ["_p~iF~ps|U_ulLnnqC"], "stops": ["s1", "s2"],
+                                    "trips_per_day": 80, "corridor": 1}
+    assert geo["stops"] == {"s1": ["Old Head Post Office", 17.6955, 83.293], "s2": ["Jagadamba", 17.7109, 83.3021]}
     groups = json.loads((tmp_path / "groups.json").read_text())
     assert set(groups) == set(sitedata.GROUPS) and groups["route"]["rows"][0]["key"] == "A011"
     days = json.loads((tmp_path / "days.json").read_text())

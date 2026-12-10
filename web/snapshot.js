@@ -17,7 +17,7 @@
         const d = k ? days[`${k}:${q.get(k)}`] : days.all;
         return d ? reply(d) : reply({ error: 'This snapshot has no day-by-day view for that row' }, 404);
       }
-      const name = { '/api/coverage': 'coverage', '/api/corridor': 'corridor', '/api/baseline': 'baseline', '/api/live': 'live', '/api/live/roads': 'live_roads', '/api/heat/grid': 'grid' }[p];
+      const name = { '/api/coverage': 'coverage', '/api/corridor': 'corridor', '/api/baseline': 'baseline', '/api/live': 'live', '/api/live/roads': 'live_roads', '/api/routes/geo': 'routes_geo', '/api/heat/grid': 'grid' }[p];
       return name ? reply(await load(name)) : reply({ error: 'not in this snapshot' }, 404);
     } catch (e) { return reply({ error: 'snapshot data not available' }, 503); }
   };

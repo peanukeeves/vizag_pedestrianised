@@ -3,8 +3,9 @@
 The Pages site has no server. Its live layers (buses, road speeds, delays) are read
 by the browser straight from the reclaim.city feeds, which allow it. Everything
 built from the collected data is written here as JSON files: the answers the local
-server's /api/ calls give with the default filters, plus two small lookups the
-browser needs to label live buses (route codes and each bus's type and depot).
+server's /api/ calls give with the default filters, a lookup the browser needs to
+label live buses (route codes, each bus's type and depot, each trip's route line)
+and the route lines with their stops.
 
 The collector (ci_collect.py) rebuilds these files at every export and force-pushes
 them to the `site-data` branch, one commit with no history, so the files stay small
@@ -12,6 +13,7 @@ in git. The page reads them from raw.githubusercontent.com.
 """
 import json
 import os
+import sqlite3
 import subprocess
 import time
 from pathlib import Path
@@ -36,8 +38,41 @@ def lookup(conn):
     fleet = {r[0]: [r[1], r[2]] for r in conn.execute(
         "SELECT reg, service, depot, MAX(fix_ts) FROM bus_obs "
         "WHERE reg IS NOT NULL AND service IS NOT NULL GROUP BY reg")}
-    return {"routes": routes, "fleet": fleet, "vizag_bbox": config.VIZAG_BBOX,
+    return {"routes": routes, "fleet": fleet, "trip_shapes": trip_shapes(conn), "vizag_bbox": config.VIZAG_BBOX,
             "terminus_radius_m": config.TERMINUS_RADIUS_M}
+
+
+def trip_shapes(conn):
+    """GTFS trip_id -> shape_id, so a live bus can be matched to its route line."""
+    try:
+        return {r[0]: r[1] for r in conn.execute("SELECT trip_id, shape_id FROM trip_shapes")}
+    except sqlite3.OperationalError:     # database built before route lines existed
+        return {}
+
+
+def routes_geo(conn):
+    """Every route line in Visakhapatnam with its stops in order.
+
+    shapes: {shape_id: {route_id, line: [encoded polyline, ...], stops: [stop_id, ...],
+    trips_per_day, corridor}}; stops: {stop_id: [name, lat, lon]};
+    routes: {route_id: [code, name]}."""
+    try:
+        rows = conn.execute("SELECT shape_id, route_id, line, stop_ids, trips_per_day, corridor "
+                            "FROM route_shapes").fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    shapes, used = {}, set()
+    for sid, rid, line, stop_ids, tpd, corr in rows:
+        ids = (stop_ids or "").split()
+        used.update(ids)
+        shapes[sid] = {"route_id": rid, "line": (line or "").split(), "stops": ids,
+                       "trips_per_day": tpd, "corridor": corr}
+    stops = {}
+    for sid, name, lat, lon in conn.execute("SELECT stop_id, name, lat, lon FROM stops"):
+        if sid in used:
+            stops[sid] = [name, round(lat, 5), round(lon, 5)]
+    routes = {r[0]: [r[1], r[2]] for r in conn.execute("SELECT route_id, short_name, long_name FROM routes")}
+    return {"shapes": shapes, "stops": stops, "routes": routes}
 
 
 def build(conn, out_dir):
@@ -49,6 +84,7 @@ def build(conn, out_dir):
         "corridor": corridor_doc(),
         "baseline": stress.baseline(conn),
         "lookup": lookup(conn),
+        "routes_geo": routes_geo(conn),
     }
     groups, days = {}, {"all": stress.day_by_hour(conn, {})}
     for g in GROUPS:
