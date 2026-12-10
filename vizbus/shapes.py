@@ -104,13 +104,46 @@ def read_shapes(zf_rows, wanted):
     return {sid: [(la, lo) for _, la, lo in sorted(v)] for sid, v in pts.items()}
 
 
-def build_rows(trips, trip_stops, shape_pts, stop_ids, corridor_pairs, bbox):
+def road_line(ids, stop_xy, seg_geoms):
+    """The road a trip follows, as runs of (lat, lon): each consecutive stop pair is
+    the traffic API's road geometry for that pair. A pair it lacks is bridged by a
+    straight line when both stops are in the city, else the run is broken.
+    Returns (runs, pairs_found, pairs_total)."""
+    runs, cur, found, total = [], [], 0, 0
+    for a, b in zip(ids, ids[1:]):
+        g = seg_geoms.get((a, b))
+        if g:
+            pts = [(lat, lon) for lon, lat in g]
+            found += 1
+        elif a in stop_xy and b in stop_xy:
+            pts = [stop_xy[a], stop_xy[b]]
+        else:
+            pts = None
+        if a in stop_xy or b in stop_xy or g:
+            total += 1
+        if pts is None:
+            if len(cur) > 1:
+                runs.append(cur)
+            cur = []
+            continue
+        cur.extend(pts[1:] if cur and cur[-1] == pts[0] else pts)
+    if len(cur) > 1:
+        runs.append(cur)
+    return runs, found, total
+
+
+def build_rows(trips, trip_stops, shape_pts, stop_ids, corridor_pairs, bbox, stop_xy=None, seg_geoms=None):
     """Rows for route_shapes and trip_shapes.
 
     trips: {trip_id: GTFS trips.txt row}; trip_stops: {trip_id: [stop_id, ...]};
     stop_ids: stops stored in the database; corridor_pairs: {(a, b)} stop pairs
-    on the corridor. A trip with no shape gets a straight-line pattern through
-    its stops, keyed '~<route_id>~<first>~<last>'."""
+    on the corridor; stop_xy: {stop_id: (lat, lon)}; seg_geoms: {(a, b): [[lon, lat], ...]}
+    the road between two stops. The line follows seg_geoms where it has them (the
+    timetable's own shapes are only a point every few hundred metres and cut across
+    blocks), else the timetable shape, else a straight line through the stops.
+    A trip with no shape gets a pattern keyed '~<route_id>~<first>~<last>'."""
+    stop_xy = stop_xy or {}
+    seg_geoms = seg_geoms or {}
     groups = {}
     for tid, t in trips.items():
         sid = t.get("shape_id") or ""
@@ -124,7 +157,10 @@ def build_rows(trips, trip_stops, shape_pts, stop_ids, corridor_pairs, bbox):
     shape_rows, trip_rows = [], []
     for sid, g in groups.items():
         stops = [s for s in g["stops"] if s in stop_ids]
-        if sid in shape_pts:
+        runs, found, total = road_line(g["stops"], stop_xy, seg_geoms)
+        if found:
+            runs = [simplify(r, 3) for r in runs]
+        elif sid in shape_pts:
             runs = [simplify(r) for r in clip(shape_pts[sid], bbox)]
         else:
             runs = []

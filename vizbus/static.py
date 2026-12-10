@@ -162,8 +162,12 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
         wanted = {t.get("shape_id") for t in trips.values() if t.get("shape_id")}
         log(f"Reading {len(wanted)} route shapes ...")
         shape_pts = shapes.read_shapes(_rows(zf, "shapes.txt"), wanted)
+        seg_geoms = {}
+        for r in seg_rows:
+            seg_geoms[(r[1], r[2])] = json.loads(r[6])
+        stop_xy = {r[0]: (r[1], r[2]) for r in conn.execute("SELECT stop_id, lat, lon FROM stops")}
         shape_rows, trip_rows = shapes.build_rows(trips, trip_stops, shape_pts, stored_stops,
-                                                  corr_pairs, bbox)
+                                                  corr_pairs, bbox, stop_xy, seg_geoms)
         del shape_pts
         conn.execute("DELETE FROM route_shapes")
         conn.executemany("INSERT INTO route_shapes VALUES(?,?,?,?,?,?)", shape_rows)

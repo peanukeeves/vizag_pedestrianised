@@ -39,3 +39,14 @@ def test_build_rows_groups_trips_by_shape():
     # No shape in the timetable: drawn stop to stop, keyed by route and end points.
     assert by["~r1~c~a"][1:] == ("r1", "", "c b a", 1, 0)
     assert dict(trip_rows) == {"T1": "s9", "T2": "s9", "T3": "~r1~c~a"}
+
+
+def test_route_line_follows_road_segments_and_bridges_gaps():
+    stop_xy = {"a": (17.70, 83.30), "b": (17.71, 83.30), "c": (17.72, 83.31), "x": (30.0, 70.0)}
+    geoms = {("a", "b"): [[83.30, 17.70], [83.301, 17.705], [83.30, 17.71]]}      # lon, lat: a bend the shape misses
+    runs, found, total = shapes.road_line(["a", "b", "c", "x"], stop_xy, geoms)
+    assert found == 1 and total == 2
+    assert runs == [[(17.70, 83.30), (17.705, 83.301), (17.71, 83.30), (17.72, 83.31)]]   # b->c bridged straight
+    rows, _ = shapes.build_rows({"T": {"route_id": "r", "shape_id": "s"}}, {"T": ["a", "b", "c", "x"]},
+                                {"s": [(17.70, 83.30), (17.72, 83.31)]}, {"a", "b", "c"}, set(), BBOX, stop_xy, geoms)
+    assert len(shapes.decode(rows[0][2])) == 4          # the road bend is kept, not the sparse timetable shape

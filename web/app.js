@@ -362,7 +362,7 @@ function setTiles() {
 }
 setTiles();
 // Drawing order, bottom to top: heat grid, corridor, road speeds, route lines, the chosen route, buses.
-for (const [name, z] of [['gridPane', 390], ['corPane', 391], ['roadPane', 392], ['routePane', 395], ['selPane', 398]]) map.createPane(name).style.zIndex = z;
+for (const [name, z] of [['gridPane', 390], ['corPane', 391], ['roadPane', 392], ['haloPane', 394], ['routePane', 395], ['selHaloPane', 397], ['selPane', 398]]) map.createPane(name).style.zIndex = z;
 const layers = { corridor: L.layerGroup().addTo(map), roads: L.layerGroup(), grid: L.layerGroup(), routes: L.layerGroup().addTo(map),
   sel: L.layerGroup().addTo(map), bus: L.layerGroup().addTo(map) };
 
@@ -615,10 +615,12 @@ function drawRoutes() {
   drawn.sort((a, b) => (routeIndex.get(b.code) ?? 1e6) - (routeIndex.get(a.code) ?? 1e6));
   state.routeDrawn = drawn;
   const faded = selShapes(state.selRoute).length > 0;
+  // All the white outlines go underneath every colour line, so one route's outline never covers another route.
+  for (const sh of drawn) for (const line of sh.lines)
+    L.polyline(line, { pane: 'haloPane', color: MAP_BG, weight: 7, opacity: faded ? .35 : .9, interactive: false, lineJoin: 'round' }).addTo(layers.routes);
   for (const sh of drawn) {
     const c = routeColor(sh.code);
     for (const line of sh.lines) {
-      L.polyline(line, { pane: 'routePane', color: MAP_BG, weight: 7, opacity: faded ? .35 : .9, interactive: false }).addTo(layers.routes);
       const pl = L.polyline(line, { pane: 'routePane', color: c, weight: 4, opacity: faded ? .3 : 1, dashArray: sh.exact ? null : '6 6',
         lineJoin: 'round', bubblingMouseEvents: false });
       pl.on('mousemove', routeTip).on('mouseout', () => map.closeTooltip(hoverTip));
@@ -645,7 +647,7 @@ function drawSelRoute() {
   if (!list.length) return;
   const c = routeColor(r.code), labels = map.getZoom() >= 14;
   for (const sh of list) for (const line of sh.lines) {
-    L.polyline(line, { pane: 'selPane', color: MAP_BG, weight: 10, opacity: 1, interactive: false }).addTo(layers.sel);
+    L.polyline(line, { pane: 'selHaloPane', color: MAP_BG, weight: 10, opacity: 1, interactive: false, lineJoin: 'round' }).addTo(layers.sel);
     L.polyline(line, { pane: 'selPane', color: c, weight: 6, opacity: 1, dashArray: sh.exact ? null : '8 6', lineJoin: 'round', interactive: false }).addTo(layers.sel);
   }
   const ends = new Set(list.flatMap(sh => [sh.stops[0], sh.stops[sh.stops.length - 1]]));
