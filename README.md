@@ -26,8 +26,9 @@ Options: `--offline` (skip the download), `--no-browser`, `--port N`.
 
 | | |
 |---|---|
-| **Live map** | Every bus in Visakhapatnam, coloured by speed, with corridor buses ringed. Road speeds over the last hour. A list of buses in the corridor now, slowest first. A heat-grid layer from your collected data. |
+| **Live map** | Every bus in Visakhapatnam, coloured by route (or by speed: darker = slower), with corridor buses ringed and labelled when you zoom in. Road speeds over the last hour, darker = slower. A list of buses in the corridor now, slowest first. A red heat-grid layer from your collected data. |
 | **Which buses are most stressed** | Routes (or bus type, single bus, depot, direction) down the side, the 24 hours across. Coloured by stress index, speed, crawling share, delay or buses seen. Click a row to see it day by day. |
+| **Routes** | The timetabled routes that use the corridor, with trips a day and fixes collected. Each route keeps one colour on the map and in every table. |
 | **Day by day** | Dates down, hours across, for the whole corridor or the row you clicked. |
 | **7-day baseline** | The traffic API's own typical speed for each corridor road at each hour, over the last 7 days. It works from the first minute, before you have collected anything. |
 | **Database** | One SQLite file (`data/vizag_bus.sqlite`) that you can open in Python, DB Browser for SQLite, QGIS, Excel (via CSV) and other tools. |

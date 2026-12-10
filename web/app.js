@@ -26,8 +26,9 @@ async function getJSON(url) {
 
 // ---------- colour (validated ramps; see README) ----------
 const RAMP = {
-  heat: { light: ['#f99c56', '#eb7532', '#d65016', '#b5360e', '#8e2915', '#681c12'],
-          dark: ['#952f1b', '#bc3d17', '#dd571f', '#f37b3f', '#fda468', '#ffcb99'] },
+  // One red ramp for stress and slowness; light to dark = worse in light mode, dark to bright on the dark surface.
+  heat: { light: ['#ef958e', '#ea6b62', '#de3c37', '#be2323', '#971a1d', '#6f191a'],
+          dark: ['#942222', '#ba2b28', '#de463f', '#ed756c', '#f69b94', '#fcc0bb'] },
   count: { light: ['#84b9f3', '#519ced', '#2370cd', '#1757ac', '#0e3d7e'],
            dark: ['#1757ac', '#2370cd', '#338ced', '#6aabf1', '#b6d5f8'] },
 };
@@ -53,14 +54,54 @@ function binOf(m, v, edges) {
   if (i < 0) i = edges.length;
   return M[m].ramp === 'heat' && !M[m].worseHigh ? edges.length - i : i;
 }
-const colorOf = (m, v, edges) => RAMP[M[m].ramp][isDark() ? 'dark' : 'light'][binOf(m, v, edges)];
+const colorOf = (m, v, edges, mode) => RAMP[M[m].ramp][mode || (isDark() ? 'dark' : 'light')][binOf(m, v, edges)];
+// The map is always drawn on a light base, so map marks always use the light steps: darker = slower / worse.
+const mapColor = (m, v, edges) => colorOf(m, v, edges, 'light');
+
+// ---------- route colours: one stable colour per route, everywhere ----------
+// Hues are spread by the golden angle over 80°-330° (reds and oranges are kept for stress and slowness), with three
+// lightness steps, so the busiest corridor routes (first in the order) are the furthest apart.
+function oklchHex(L, C, h) {
+  for (let c = C; c >= 0; c -= 0.004) {
+    const a = c * Math.cos(h * Math.PI / 180), b = c * Math.sin(h * Math.PI / 180);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, q = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+    const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * q];
+    if (rgb.every(v => v >= -1e-4 && v <= 1.0001)) return '#' + rgb.map(v => { v = Math.min(1, Math.max(0, v)); v = v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055; return Math.round(v * 255).toString(16).padStart(2, '0'); }).join('');
+  }
+  return '#888888';
+}
+const ROUTE_L = [0.58, 0.46, 0.70], ROUTE_C = [0.15, 0.14, 0.13];
+const routeIndex = new Map();   // filled from the timetable, busiest corridor routes first
+const routeCache = new Map();
+function routeColor(code) {
+  if (!code) return null;
+  if (routeCache.has(code)) return routeCache.get(code);
+  let i = routeIndex.get(code);
+  if (i == null) { let h = 0; for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0; i = 60 + (h % 997); }
+  const c = oklchHex(ROUTE_L[i % 3], ROUTE_C[i % 3], 80 + (i * 137.508) % 250);
+  routeCache.set(code, c);
+  return c;
+}
+function setRouteOrder(codes) {
+  routeIndex.clear(); routeCache.clear();
+  for (const c of codes) if (!routeIndex.has(c)) routeIndex.set(c, routeIndex.size);
+}
+const lum = hex => { const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const badgeInk = hex => (1.05 / (lum(hex) + 0.05) >= 4.5 ? '#ffffff' : '#131b26');
+function badge(code, tag = 'b') {
+  const b = el(tag, 'rb' + (code ? '' : ' none'), code || 'no route');
+  const c = routeColor(code);
+  if (c) { b.style.background = c; b.style.color = badgeInk(c); }
+  return b;
+}
 
 function legend(box, m, edges, opts = {}) {
   box.replaceChildren();
-  const ramp = RAMP[M[m].ramp][isDark() ? 'dark' : 'light'];
-  box.append(el('span', null, opts.title || M[m].label + (M[m].ramp === 'heat' ? ', light to dark = more stressed:' : ':')));
+  const ramp = RAMP[opts.ramp || M[m].ramp][opts.mode || (isDark() ? 'dark' : 'light')];
+  const worse = isDark() && !opts.mode ? 'brighter' : 'darker';
+  box.append(el('span', null, opts.title || M[m].label + (M[m].ramp === 'heat' ? `, ${worse} = more stressed:` : ':')));
   const u = M[m].unit, n = edges.length;
-  ramp.forEach((c, ci) => {
+  ramp.slice(0, n + 1).forEach((c, ci) => {
     const i = M[m].ramp === 'heat' && !M[m].worseHigh ? n - ci : ci;
     const txt = i === 0 ? `under ${edges[0]}${u}` : i === n ? `${edges[n - 1]}${u} or more` : `${edges[i - 1]}–${edges[i]}${u}`;
     const sw = el('span', 'sw'); const sq = el('i', opts.dot ? 'dot' : null); sq.style.background = c; sw.append(sq, txt); box.append(sw);
@@ -125,7 +166,7 @@ function renderMatrix(box, rows, opt) {
   const m = opt.metric;
   rows.forEach((r, ri) => {
     const lab = el('div', 'rl' + (opt.selected === r.key ? ' sel' : ''));
-    lab.append(el('b', null, r.title), el('small', null, r.sub || ''));
+    lab.append(r.badge !== undefined ? badge(r.badge) : el('b', null, r.title), el('small', null, r.sub || ''));
     lab.title = r.title + (r.sub ? ' · ' + r.sub : '');
     if (opt.onRow) { lab.tabIndex = 0; lab.setAttribute('role', 'button'); lab.onclick = () => opt.onRow(r); lab.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opt.onRow(r); } }; }
     box.append(lab);
@@ -181,7 +222,7 @@ async function loadBoard() {
       const [code, ...rest] = String(r.label).split(' · ');
       const isRoute = state.group === 'route';
       return { key: r.key, title: isRoute ? code : titleCase(r.label), sub: isRoute ? rest.join(' · ') + (r.service ? ` · ${titleCase(r.service)}` : '') : '',
-               cells: r.cells, total: r.total, totSub: `${r.total.fixes}` };
+               badge: isRoute ? (r.key || null) : undefined, cells: r.cells, total: r.total, totSub: `${r.total.fixes}` };
     });
     rows = sortRows(rows, m);
     const all = rows.length;
@@ -240,11 +281,45 @@ async function loadBaseline() {
       empty: 'Run setup_static.py to load the corridor roads.',
       tip: (m, s, title, sub) => [el('div', 'v', `${s.speed} km/h typical`), el('div', null, title), el('div', 'm', sub),
         el('div', 'm', s.congestion != null ? `${Math.round(s.congestion * 100)}% below this road's free-flow speed` : '')] });
-    legend($('#base-legend'), 'speed', edges, { title: 'Typical bus speed, darker = slower:', hatch: false });
-    const ul = $('#routes'); ul.replaceChildren();
-    for (const r of d.routes) { const li = el('li'); li.append(el('b', null, r.code), `${r.name} · ${r.trips} trips/day`); li.title = r.category; ul.append(li); }
+    legend($('#base-legend'), 'speed', edges, { title: `Typical bus speed, ${isDark() ? 'brighter' : 'darker'} = slower:`, hatch: false });
+    state.routes = d.routes;
+    setRouteOrder(d.routes.map(r => r.code));
+    renderRoutes();
     state.corridorSegs = new Set(d.segments.map(s => s.id));
   } catch (e) { $('#base').replaceChildren(el('div', 'empty', 'Could not load: ' + e.message)); }
+}
+
+// ---------- routes table ----------
+async function loadRouteFixes() {
+  try {
+    const d = await getJSON('/api/heat/groups?group=route');
+    state.routeFixes = new Map(d.rows.map(r => [r.key, r.total.fixes]));
+    renderRoutes();
+  } catch (e) { /* no collected data yet */ }
+}
+// One row per route number; its timetable variants (different end points) are listed together.
+function renderRoutes() {
+  const tb = $('#routes tbody'); tb.replaceChildren();
+  const fx = state.routeFixes || new Map();
+  const groups = new Map();
+  for (const r of state.routes || []) {
+    const g = groups.get(r.code) || { code: r.code, trips: 0, variants: [], cats: new Set() };
+    g.trips += r.trips; g.variants.push(r); if (r.category) g.cats.add(titleCase(r.category));
+    groups.set(r.code, g);
+  }
+  const rows = [...groups.values()].sort((a, b) => b.trips - a.trips);
+  for (const g of rows) {
+    const tr = el('tr');
+    const c0 = el('td'); c0.append(badge(g.code, 'span'));
+    const nm = el('td', 'name');
+    g.variants.forEach((v, i) => { if (i) nm.append(el('br')); nm.append(v.name || '–'); if (g.variants.length > 1) nm.append(el('span', 'cat', ` · ${v.trips}/day`)); });
+    tr.append(c0, nm, el('td', 'cat', [...g.cats].join(', ') || '–'),
+      el('td', 'num', String(g.trips)), el('td', 'num', fx.has(g.code) ? fx.get(g.code).toLocaleString() : '–'));
+    tb.append(tr);
+  }
+  if (!rows.length) { const tr = el('tr'), td = el('td', 'empty', 'Run setup_static.py to load the timetable.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
+  $('#routes-note').textContent = `${rows.length} routes from the APSRTC timetable, busiest first; a route with more than one pair of end points lists each. ` +
+    'Each route keeps the same colour on the map and in every table. Buses whose duty code is not in the timetable get a colour too, but are not listed here.';
 }
 
 // ---------- coverage ----------
@@ -283,49 +358,100 @@ setTiles();
 const layers = { corridor: L.layerGroup().addTo(map), roads: L.layerGroup().addTo(map), grid: L.layerGroup(), bus: L.layerGroup().addTo(map) };
 map.createPane('gridPane').style.zIndex = 390;
 
+const MAP_INK = '#131b26', MAP_BG = '#ffffff', MAP_AXIS = '#9aa1ab';
+state.busColour = 'route';
+
 async function loadCorridor() {
   try {
     const g = await getJSON('/api/corridor');
     layers.corridor.clearLayers();
-    L.geoJSON(g, { style: { color: css('--ink'), weight: 22, opacity: .10, lineCap: 'round' }, interactive: false }).addTo(layers.corridor);
-    L.geoJSON(g, { style: { color: css('--ink'), weight: 1.5, opacity: .7, dashArray: '4 4' }, interactive: false }).addTo(layers.corridor);
+    L.geoJSON(g, { style: { color: MAP_INK, weight: 22, opacity: .10, lineCap: 'round' }, interactive: false }).addTo(layers.corridor);
+    L.geoJSON(g, { style: { color: MAP_INK, weight: 1.5, opacity: .7, dashArray: '4 4' }, interactive: false }).addTo(layers.corridor);
     if (g.axis) for (const k of ['from', 'to']) L.marker([g.axis[k][1], g.axis[k][0]], { icon: L.divIcon({ className: '', html: '', iconSize: [0, 0] }) })
       .bindTooltip(g.axis[k + '_name'], { permanent: true, direction: k === 'from' ? 'right' : 'left', offset: [k === 'from' ? 8 : -8, 0] }).addTo(layers.corridor);
   } catch (e) { /* corridor not set up yet */ }
 }
 
+// The map legend sits under the map: one row for the buses, one for the roads, one for the heat grid when shown.
 function mapLegend() {
-  legend($('#map-legend'), 'speed', M.speed.edges, { title: 'Bus speed (dots, roads):', hatch: false, dot: true,
-    extra: [['dot', { background: 'transparent', border: `2px solid ${css('--ink')}` }, 'ring: in the corridor'], ['dot', { background: css('--axis') }, 'no speed yet']] });
+  const box = $('#map-legend'); box.replaceChildren();
+  const ramp = RAMP.heat.light, e = M.speed.edges, n = e.length;
+  const speedSwatches = (row, shape) => ramp.forEach((c, ci) => {
+    const i = n - ci, txt = i === 0 ? `under ${e[0]} km/h` : i === n ? `${e[n - 1]} km/h or more` : `${e[i - 1]}–${e[i]} km/h`;
+    const sw = el('span', 'sw'); const sq = el('i', shape); sq.style.background = c; sw.append(sq, txt); row.append(sw);
+  });
+  if (map.hasLayer(layers.bus)) {
+    const row = el('div', 'legend');
+    if (state.busColour === 'route') {
+      row.append(el('span', null, 'Buses, coloured by route:'));
+      const inC = (state.live?.buses || []).filter(b => b.in_corridor);
+      const codes = [...new Set(inC.map(b => b.route).filter(Boolean))].sort((a, b) => (routeIndex.get(a) ?? 1e6) - (routeIndex.get(b) ?? 1e6));
+      for (const c of codes) row.append(badge(c, 'span'));
+      row.append(el('span', null, codes.length ? 'in the corridor now (large dots, black ring); smaller dots are buses elsewhere' : 'no bus in the corridor right now; dots show buses elsewhere'));
+    } else {
+      row.append(el('span', null, 'Bus speed, darker = slower:'));
+      speedSwatches(row, 'dot');
+      const ring = el('span', 'sw'), ri = el('i', 'dot'); Object.assign(ri.style, { background: 'transparent', border: `2px solid ${css('--ink')}` }); ring.append(ri, 'ring: in the corridor');
+      const ns = el('span', 'sw'), ni = el('i', 'dot'); ni.style.background = MAP_AXIS; ns.append(ni, 'no speed yet');
+      row.append(ring, ns);
+    }
+    box.append(row);
+  }
+  if (map.hasLayer(layers.roads)) {
+    const row = el('div', 'legend'); row.append(el('span', null, 'Road speed, last hour, darker = slower:')); speedSwatches(row, 'bar'); box.append(row);
+  }
+  if (map.hasLayer(layers.grid) && state.gridEdges) {
+    const row = el('div', 'legend');
+    legend(row, state.metric, state.gridEdges, { title: `Heat grid, ${M[state.metric].label.toLowerCase()}, darker = worse:`, hatch: false, mode: 'light', ramp: 'heat' });
+    box.append(row);
+  }
 }
 
 function popupFor(b) {
   const d = el('div');
-  d.append(el('b', null, `${b.route}${b.route_name ? ' · ' + b.route_name : ''}`), el('br'),
-    `${titleCase(b.service)} · ${b.reg} · ${titleCase(b.depot)} depot`, el('br'),
+  const h = el('div'); h.append(badge(b.route, 'span'), ' ', el('b', null, b.route_name || 'Not in the timetable')); d.append(h);
+  d.append(`${titleCase(b.service)} · ${b.reg} · ${titleCase(b.depot)} depot`, el('br'),
     `Speed ${b.speed != null ? b.speed + ' km/h' : 'not known yet'} · ${b.delay_min != null ? b.delay_min + ' min late' : 'delay not known'}`, el('br'),
     `GPS fix ${ago(b.fix)}${b.in_corridor ? ' · in the corridor' + (b.towards ? ', heading to ' + b.towards : '') : ''}`);
   return d;
 }
 
+function drawBuses() {
+  const d = state.live; if (!d) return;
+  layers.bus.clearLayers();
+  const byRoute = state.busColour === 'route', labels = map.getZoom() >= 16;
+  // Buses elsewhere first, so the corridor buses sit on top.
+  const order = d.buses.slice().sort((a, b) => a.in_corridor - b.in_corridor);
+  for (const b of order) {
+    const fill = byRoute ? (routeColor(b.route) || MAP_AXIS) : b.speed != null ? mapColor('speed', b.speed, M.speed.edges) : MAP_AXIS;
+    const mk = L.circleMarker([b.lat, b.lon], { radius: b.in_corridor ? 8 : byRoute ? 4.5 : 5, weight: b.in_corridor ? 2.5 : 1.5,
+      color: b.in_corridor ? MAP_INK : MAP_BG, fillColor: fill, fillOpacity: b.in_corridor || !byRoute ? 1 : .85 });
+    mk.bindPopup(() => popupFor(b));
+    if (labels && b.in_corridor && b.route) {
+      const c = routeColor(b.route);
+      mk.bindTooltip(b.route, { permanent: true, direction: 'top', offset: [0, -9], className: 'buslab' });
+      mk.on('tooltipopen', e => { const t = e.tooltip.getElement(); if (t) { t.style.background = c; t.style.color = badgeInk(c); } });
+    }
+    mk.addTo(layers.bus);
+  }
+  mapLegend();
+}
+
 async function loadLive() {
   try {
     const d = await getJSON('/api/live');
-    layers.bus.clearLayers();
-    const ink = css('--ink'), bg = css('--bg'), axis = css('--axis');
-    for (const b of d.buses) {
-      const mk = L.circleMarker([b.lat, b.lon], { radius: b.in_corridor ? 8 : 5, weight: 2, color: b.in_corridor ? ink : bg,
-        fillColor: b.speed != null ? colorOf('speed', b.speed, M.speed.edges) : axis, fillOpacity: 1 });
-      mk.bindPopup(() => popupFor(b)); mk.addTo(layers.bus);
-    }
+    state.live = d;
+    drawBuses();
     const inC = d.buses.filter(b => b.in_corridor).sort((a, b) => (a.speed ?? 1e9) - (b.speed ?? 1e9));
     $('#k-now').textContent = inC.length;
     const tb = $('#side-table tbody'); tb.replaceChildren();
     for (const b of inC) {
-      const tr = el('tr'); tr.title = b.route_name || '';
-      [['Route', b.route], ['Type', titleCase(b.service)], ['km/h', b.speed ?? '–'], ['Late', b.delay_min != null ? b.delay_min + ' min' : '–'], ['Heading', b.towards || '–']]
-        .forEach(([l, v], i) => { const td = el('td', i === 2 || i === 3 ? 'num' : null, String(v)); td.dataset.l = l; tr.append(td); });
-      tr.onclick = () => map.setView([b.lat, b.lon], 17);
+      const tr = el('tr'); tr.title = b.route_name || ''; tr.tabIndex = 0;
+      const r0 = el('td'); r0.dataset.l = 'Route'; r0.append(badge(b.route, 'span')); tr.append(r0);
+      [['Type', titleCase(b.service)], ['km/h', b.speed ?? '–'], ['Late', b.delay_min != null ? b.delay_min + ' min' : '–'], ['Heading', b.towards || '–']]
+        .forEach(([l, v], i) => { const td = el('td', i === 1 || i === 2 ? 'num' : null, String(v)); td.dataset.l = l; tr.append(td); });
+      const go = () => map.setView([b.lat, b.lon], 17);
+      tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
       tb.append(tr);
     }
     if (!inC.length) { const tr = el('tr'), td = el('td', null, 'No bus in the corridor right now.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
@@ -341,38 +467,49 @@ async function loadRoads() {
     for (const f of d.features) {
       const p = f.properties;
       if (state.corridorSegs.has(p.id)) corr.push(p);
-      L.geoJSON(f, { style: { color: colorOf('speed', p.speed_kmph_now, M.speed.edges), weight: 4, opacity: .9 } })
+      L.geoJSON(f, { style: { color: mapColor('speed', p.speed_kmph_now, M.speed.edges), weight: 4, opacity: .9 } })
         .bindTooltip(() => `${titleCase(p.from_stop)} → ${titleCase(p.to_stop)}: ${p.speed_kmph_now} km/h over the last hour (${p.buses_last_hour} buses); typical ${p.speed_kmph_typical ?? '–'} km/h`, { sticky: true })
         .addTo(layers.roads);
     }
     if (corr.length) {
       const tot = corr.reduce((a, p) => a + p.buses_last_hour, 0);
       const w = corr.reduce((a, p) => a + p.speed_kmph_now * p.buses_last_hour, 0) / (tot || 1);
-      $('#k-speed').textContent = `${w.toFixed(0)} km/h`;
+      const k = $('#k-speed'); k.replaceChildren(w.toFixed(0), el('small', null, 'km/h'));
     }
   } catch (e) { /* roads layer is optional */ }
 }
 
+// The heat grid is always red, whatever the metric: darker = worse.
 async function loadGrid() {
-  if (!map.hasLayer(layers.grid)) return;
+  if (!map.hasLayer(layers.grid)) { mapLegend(); return; }
   try {
     const b = map.getBounds();
     const d = await getJSON('/api/heat/grid?' + params({ bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(x => x.toFixed(5)).join(',') }));
     layers.grid.clearLayers();
     const m = state.metric;
     const edges = edgesFor(m, d.cells.map(c => m === 'buses' ? c.buses : c[m]));
+    state.gridEdges = edges;
+    const red = v => RAMP.heat.light[binOf(m, v, edges)];
     for (const c of d.cells) {
       const v = m === 'buses' ? c.buses : c[m]; if (v == null) continue;
-      L.rectangle(c.bounds, { pane: 'gridPane', weight: 0, fillColor: colorOf(m, v, edges), fillOpacity: .78 })
+      L.rectangle(c.bounds, { pane: 'gridPane', weight: 0, fillColor: red(v), fillOpacity: .8 })
         .bindTooltip(() => `${fmt(m, v)} ${M[m].label.toLowerCase()}<br>mean speed ${c.speed} km/h · crawling ${c.crawl}% · ${c.fixes} fixes, ${c.buses} buses`, { sticky: true })
         .addTo(layers.grid);
     }
   } catch (e) { /* no data yet */ }
+  mapLegend();
 }
 
 const toggle = (id, layer, after) => $(id).addEventListener('change', e => { e.target.checked ? layer.addTo(map) : layer.remove(); after && after(); });
-toggle('#l-bus', layers.bus); toggle('#l-roads', layers.roads); toggle('#l-grid', layers.grid, loadGrid);
+toggle('#l-bus', layers.bus, mapLegend); toggle('#l-roads', layers.roads, mapLegend); toggle('#l-grid', layers.grid, loadGrid);
 map.on('moveend', () => loadGrid());
+let lastZoomLabels = null;
+map.on('zoomend', () => { const z = map.getZoom() >= 16; if (z !== lastZoomLabels) { lastZoomLabels = z; drawBuses(); } });
+$('#bus-colour').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of $('#bus-colour').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+  state.busColour = b.dataset.c; drawBuses();
+});
 
 // ---------- wiring ----------
 function reloadData() { loadBoard(); loadDays(); loadGrid(); }
@@ -389,9 +526,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { se
 (async () => {
   mapLegend(); loadCorridor();
   await Promise.all([loadCoverage(), loadBaseline()]);
-  loadLive(); loadRoads(); reloadData();
+  loadLive(); loadRoads(); reloadData(); loadRouteFixes();
   setInterval(loadLive, 30000);
   setInterval(loadRoads, 60000);
-  setInterval(() => { loadCoverage(); reloadData(); loadBaseline(); }, 300000);
+  setInterval(() => { loadCoverage(); reloadData(); loadBaseline(); loadRouteFixes(); }, 300000);
 })();
 }
