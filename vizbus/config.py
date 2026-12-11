@@ -16,6 +16,7 @@ CORRIDOR_PATH = ROOT / "corridor.geojson"
 LIVE_VEHICLES_URL = "https://maps.reclaim.city/apsrtc/live/vehicles.json"
 VEHICLE_POSITIONS_URL = "https://maps.reclaim.city/apsrtc/rt/vehicle_positions.pb"
 TRIP_UPDATES_URL = "https://maps.reclaim.city/apsrtc/rt/trip_updates.pb"
+UPSTREAM_STATUS_URL = "https://maps.reclaim.city/apsrtc/rt/status.json"   # reclaim.city's own feed health
 TRAFFIC_CITY_URL = "https://api.reclaim.city/traffic/v1/andhra-pradesh"
 TRAFFIC_SPEEDS_URL = "https://api.reclaim.city/traffic/v1/andhra-pradesh/speeds"
 # Same file as India_GTFS/andhra-pradesh/apsrtc.zip in reclaimchennai/India_GTFS
@@ -32,6 +33,8 @@ USER_AGENT = os.environ.get("VIZBUS_USER_AGENT", "VizagBusHeatmap/1.0 (open-data
 POLL_VEHICLES_S = 60          # live/vehicles.json: positions, speed, bus type
 POLL_TRIP_UPDATES_S = 180     # rt/trip_updates.pb: delay vs timetable
 POLL_VEHICLE_POSITIONS_S = 300  # rt/vehicle_positions.pb: GTFS trip match; fallback positions
+POLL_UPSTREAM_S = 60           # rt/status.json: is reclaim.city's source feed itself still updating?
+STALL_AFTER_S = 300           # no new data from APSRTC for this long counts as a stall
 POLL_TRAFFIC_S = 300          # traffic API: stop-to-stop road speeds (last hour)
 REFRESH_SEGMENT_PROFILES_S = 6 * 3600  # 7-day typical-by-hour profiles
 

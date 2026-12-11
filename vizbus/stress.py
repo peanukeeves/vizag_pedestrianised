@@ -261,6 +261,25 @@ def coverage(conn):
                           "WHERE ts > (SELECT MAX(ts) FROM polls) - 3600 GROUP BY source"):
         polls[r["source"]] = {"ok": r["ok"], "tries": r["n"], "last": r["last"]}
     started = conn.execute("SELECT value FROM meta WHERE key='collection_started'").fetchone()
+    stalls = upstream_stalls(conn)
     return {"first_fix": one["a"], "last_fix": one["b"], "fixes": one["n"], "corridor_fixes": one["c"] or 0,
             "buses": one["buses"], "days": one["days"], "dates": dates, "services": services,
-            "polls_last_hour": polls, "collection_started": int(started[0]) if started else None}
+            "polls_last_hour": polls, "collection_started": int(started[0]) if started else None, "stalls": stalls}
+
+
+def upstream_stalls(conn, keep=20):
+    """Periods when reclaim.city's source feed stopped updating, newest last, from the collector's
+    'upstream.status' polls. since = when the source last had new data; until = the first check after
+    it recovered (None while it is still stalled)."""
+    out, cur = [], None
+    for r in conn.execute("SELECT ts, ok, feed_ts FROM polls WHERE source='upstream.status' ORDER BY ts"):
+        if not r["ok"]:
+            if cur is None:
+                cur = {"since": r["feed_ts"] or r["ts"], "until": None}
+        elif cur is not None:
+            cur["until"] = r["ts"]
+            out.append(cur)
+            cur = None
+    if cur is not None:
+        out.append(cur)
+    return out[-keep:]

@@ -18,6 +18,8 @@ const SNAP = window.SNAPSHOT || null;
 const nowSec = () => SNAP ? SNAP.ts : Date.now() / 1000;
 const ago = ts => { const s = Math.max(0, nowSec() - ts); return s < 90 ? `${Math.round(s)} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : `${(s / 3600).toFixed(1)} h ago`; };
 const short = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(0) + 'k' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
+const istClock = ts => new Date(ts * 1000).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+const mins = s => s < 5400 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`;
 const titleCase = s => (s || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 
 async function getJSON(url) {
@@ -327,6 +329,42 @@ function renderRoutes() {
     'Each route keeps the same colour on the map and in every table; click a route to show it on the map with all its stops. Buses whose duty code is not in the timetable get a colour too, but are not listed here.';
 }
 
+// ---------- upstream feed health ----------
+// reclaim.city publishes how old its own input from APSRTC is. When that stalls, every number built on the
+// feed goes quiet: say so, instead of letting it look like the dashboard or the collector broke.
+const UPSTREAM_URL = 'https://maps.reclaim.city/apsrtc/rt/status.json', STALL_S = 300;
+async function checkUpstream() {
+  if (SNAP) return;
+  const box = $('#upstream');
+  try {
+    const r = await fetch(UPSTREAM_URL, { cache: 'no-cache' });
+    if (!r.ok) return;
+    const d = await r.json();
+    const age = d.input_age_s;
+    if (d.ok === false || (age != null && age > STALL_S)) {
+      const since = d.input_time ? ` since ${istClock(d.input_time)} IST` : '';
+      box.textContent = `No new bus positions from APSRTC${since} (${age != null ? mins(age) + ' ago' : 'unknown'}). ` +
+        'The source feed has stopped, so buses on the map are old and nothing new can be collected until it resumes.';
+      box.hidden = false;
+    } else box.hidden = true;
+  } catch (e) { /* health page unreachable: say nothing rather than raise a false alarm */ }
+}
+// Past stalls, recorded by the collector, so a hole in the heat maps is explained.
+function renderStalls(list) {
+  const p = $('#stalls');
+  if (!list.length) { p.hidden = true; return; }
+  const day = ts => new Date(ts * 1000 + 19800000).toISOString().slice(0, 10);
+  const fmtRange = s => {
+    const end = s.until || nowSec();
+    return `${istTime(s.since)}–${day(s.since) === day(end) ? istClock(end) : istTime(end)} (${mins(end - s.since)}${s.until ? '' : ', still stalled'})`;
+  };
+  const recent = list.slice(-3).reverse();
+  const total = list.reduce((a, s) => a + ((s.until || nowSec()) - s.since), 0);
+  p.textContent = `Gaps in the data, when the source feed stopped updating (IST): ${recent.map(fmtRange).join('; ')}` +
+    (list.length > recent.length ? `; ${list.length - recent.length} earlier` : '') + `. Total ${mins(total)}.`;
+  p.hidden = false;
+}
+
 // ---------- coverage ----------
 async function loadCoverage() {
   try {
@@ -344,6 +382,7 @@ async function loadCoverage() {
       const state = SNAP ? 'Snapshot' : !stale ? 'Collecting' : polling ? 'Collector running, but the bus feed has stalled' : 'Collector stopped?';
       st.textContent = `${state}: last fix ${ago(c.last_fix)} · ${c.days} day(s) of data, ${istTime(c.first_fix)} to ${istTime(c.last_fix)} IST · ${c.buses} buses seen, ${c.corridor_fixes.toLocaleString()} fixes in the corridor`;
     }
+    renderStalls(c.stalls || []);
     const sel = $('#f-dates'), cur = sel.value;
     sel.replaceChildren(new Option('All collected', 'all'), new Option('Last 7 days', 'last7'));
     for (const d of (c.dates || []).slice().reverse()) { const dt = new Date(d + 'T00:00:00Z'); sel.append(new Option(`${WD[dt.getUTCDay()]} ${dt.getUTCDate()} ${MON[dt.getUTCMonth()]}`, d)); }
@@ -741,8 +780,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { se
 (async () => {
   mapLegend(); loadCorridor();
   await Promise.all([loadCoverage(), loadBaseline()]);
-  loadGeo().then(loadLive); loadRoads(); reloadData(); loadRouteFixes();
+  loadGeo().then(loadLive); loadRoads(); reloadData(); loadRouteFixes(); checkUpstream();
   setInterval(loadLive, 30000);
+  setInterval(checkUpstream, 30000);
   setInterval(loadRoads, 60000);
   setInterval(() => { loadCoverage(); reloadData(); loadBaseline(); loadRouteFixes(); }, 300000);
 })();

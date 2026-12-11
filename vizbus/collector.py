@@ -31,9 +31,10 @@ class Collector:
             self.log("WARNING: no timetable loaded; run setup_static.py first (routes will show as codes only)")
         self.delays = {}          # vehicle_id -> (delay_s, next_stop_id, fetched_ts)
         self.last_fix = {}        # vehicle_id -> (lat, lon, fix_ts)
-        self.due = {"vehicles": 0, "trip_updates": 0, "vehicle_positions": 0, "traffic": 0}
+        self.due = {"vehicles": 0, "trip_updates": 0, "vehicle_positions": 0, "traffic": 0, "upstream": 0}
         self.vehicles_ok_ts = 0
         self.last_feed_ts = {}
+        self.upstream_ok = True
 
     # -- helpers -------------------------------------------------------------
     def _poll_log(self, source, ok, http=None, nbytes=None, feed_ts=None, rows=None, error=None):
@@ -126,6 +127,29 @@ class Collector:
         age = now - feed_ts if feed_ts else None
         self.log(f"{ist(now)}  buses in Vizag {n:4d}  new fixes {new:4d}  in corridor now {corr:3d}"
                  f"  (feed age {age}s)")
+
+    def poll_upstream(self):
+        """Is the source feed itself updating? reclaim.city publishes how old its input from APSRTC is.
+        Logged as a poll (source 'upstream.status'): ok=0 means stalled, feed_ts is when the source last
+        updated. A quiet collector with ok=0 here is the feed's fault, not the collector's."""
+        now = int(time.time())
+        try:
+            status, nbytes, doc = feeds.fetch_json(config.UPSTREAM_STATUS_URL)
+        except Exception as e:
+            self._poll_log("upstream.status", True, getattr(e, "status", None), error=f"health page unavailable: {str(e)[:200]}")
+            return
+        input_ts, age = doc.get("input_time"), doc.get("input_age_s")
+        stalled = (not doc.get("ok", True)) or (age is not None and age > config.STALL_AFTER_S)
+        note = None
+        if stalled:
+            note = f"stalled: source {age} s old, newest GPS fix {doc.get('newest_fix_age_s')} s old"
+            if self.upstream_ok:
+                self.log(f"{ist(now)}  UPSTREAM STALLED: reclaim.city has had no new APSRTC data for {age} s")
+        elif not self.upstream_ok:
+            self.log(f"{ist(now)}  upstream feed is updating again")
+        self.upstream_ok = not stalled
+        self._poll_log("upstream.status", not stalled, status, nbytes, input_ts, doc.get("vehicles"), note)
+        self.conn.commit()
 
     def poll_trip_updates(self):
         now = int(time.time())
@@ -237,7 +261,8 @@ class Collector:
         plan = [("vehicles", config.POLL_VEHICLES_S, self.poll_vehicles),
                 ("trip_updates", config.POLL_TRIP_UPDATES_S, self.poll_trip_updates),
                 ("vehicle_positions", config.POLL_VEHICLE_POSITIONS_S, self.poll_vehicle_positions),
-                ("traffic", config.POLL_TRAFFIC_S, self.poll_traffic)]
+                ("traffic", config.POLL_TRAFFIC_S, self.poll_traffic),
+                ("upstream", config.POLL_UPSTREAM_S, self.poll_upstream)]
         # Trip updates first so the delays are fresh when positions are stored.
         plan.sort(key=lambda p: p[0] != "trip_updates")
         for name, every, fn in plan:
