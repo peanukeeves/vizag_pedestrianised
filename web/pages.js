@@ -99,9 +99,15 @@
     return { feed };
   }
   async function readFeed(url, want) {
-    const r = await real(url, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return pb(new Uint8Array(await r.arrayBuffer())).feed(want);
+    // A feed that hangs is reported after 25 s rather than leaving the page waiting.
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+    try {
+      const r = await real(url, { cache: 'no-cache', signal: ctl.signal });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return pb(new Uint8Array(await r.arrayBuffer())).feed(want);
+    } catch (e) {
+      throw new Error(e.name === 'AbortError' ? 'the APSRTC feed did not answer within 25 s' : e.message);
+    } finally { clearTimeout(timer); }
   }
 
   // ---------- the corridor, as in vizbus/geo.py ----------
@@ -241,6 +247,7 @@
       if (p === '/api/heat/days') {
         const days = await data('days'), k = SEL.find(x => q.get(x));
         const d = k ? days[`${k}:${q.get(k)}`] : days.all;
+        if (!d && k === 'route') return reply({ columns: [...Array(24).keys()], rows: [], fixes: 0 });   // every route with fixes is kept: none yet
         return d ? reply(d) : reply({ error: 'no day-by-day view for that row on this site (only the most stressed rows are kept)' }, 404);
       }
       const name = { '/api/coverage': 'coverage', '/api/corridor': 'corridor', '/api/baseline': 'baseline', '/api/heat/grid': 'grid' }[p];
@@ -253,7 +260,7 @@
     for (const id of ['csv-groups', 'csv-days']) { const e = document.getElementById(id); if (e) e.hidden = true; }
     const n = document.createElement('p');
     n.className = 'snapnote';
-    n.textContent = 'Live: buses and road speeds refresh every 30 seconds straight from the APSRTC feeds. The heat tables use everything collected so far and refresh about every 10 minutes. The date, day, hour, direction and bus type filters and the CSV downloads need the local version (python start.py).';
+    n.textContent = 'Live: buses and road speeds refresh every 30 seconds straight from the APSRTC feeds. The heat tables use everything collected so far and refresh about every 10 minutes. The Route filter works here; the date, day, hour, direction and bus type filters and the CSV downloads need the local version (python start.py).';
     document.getElementById('filters').after(n);
   });
 })();

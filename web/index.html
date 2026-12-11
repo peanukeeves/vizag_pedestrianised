@@ -20,6 +20,7 @@
       <p id="stalls" class="status gaps" hidden></p>
     </div>
     <div class="kpis" id="kpis">
+      <div class="kpi" title="Routes with a bus in the Poorna Market – Old Post Office corridor right now"><span class="k-lab">Active routes in the corridor</span><span class="k-val" id="k-routes">–</span></div>
       <div class="kpi" title="Buses in the Poorna Market – Old Post Office corridor right now"><span class="k-lab">Number of active buses</span><span class="k-val" id="k-now">–</span></div>
       <div class="kpi" title="Average bus speed on the corridor roads over the last hour, weighted by buses"><span class="k-lab">Average corridor speed</span><span class="k-val" id="k-speed">–</span></div>
       <div class="kpi" title="GPS fixes stored in the database"><span class="k-lab">GPS fixes collected</span><span class="k-val" id="k-data">–</span></div>
@@ -28,6 +29,7 @@
 </header>
 
 <form class="filters" id="filters" onsubmit="return false">
+  <label>Route <select id="f-route"><option value="all">All routes</option></select></label>
   <label>Dates <select id="f-dates"><option value="all">All collected</option></select></label>
   <label>Days <select id="f-days"><option value="all">Every day</option><option value="weekdays">Weekdays</option><option value="weekend">Weekend</option></select></label>
   <label>Hours <span class="pair"><select id="f-h1"></select><span>to</span><select id="f-h2"></select></span></label>
@@ -42,11 +44,11 @@
 <main>
 <section class="band" id="live">
   <div class="head">
-    <h2>Live: where the buses are and how fast they move</h2>
+    <h2>Live: bus routes running now</h2>
     <div class="controls">
       <div class="toggles" role="group" aria-label="Map layers">
-        <label><input type="checkbox" id="l-bus" checked> Buses</label>
         <label><input type="checkbox" id="l-routes" checked> Bus routes</label>
+        <label><input type="checkbox" id="l-bus" checked> Buses on them</label>
         <label><input type="checkbox" id="l-roads"> Road speeds, last hour</label>
         <label><input type="checkbox" id="l-grid"> Heat grid (collected)</label>
       </div>
@@ -63,20 +65,35 @@
       <div class="routecard" id="route-card" hidden aria-live="polite"></div>
       <div class="maplegend" id="map-legend"></div></div>
     <aside class="side">
-      <h3>In the corridor now</h3>
-      <p class="note" id="side-note">Speeds are distance between GPS fixes over time, stops included.</p>
-      <table class="mini stack" id="side-table"><thead><tr><th>Route</th><th>Type</th><th class="num">km/h</th><th class="num">Late</th><th>Heading</th></tr></thead><tbody></tbody></table>
+      <div class="side-head"><h3>Routes running now</h3>
+        <div class="tabs scope" role="group" aria-label="Which routes">
+          <button type="button" data-s="corridor" aria-pressed="true">Corridor</button>
+          <button type="button" data-s="all" aria-pressed="false">All</button>
+        </div></div>
+      <p class="note" id="side-note">Loading the live feed…</p>
+      <table class="mini stack" id="side-table"><thead><tr><th>Route</th><th class="num">Buses</th><th class="num">Live stress</th></tr></thead><tbody></tbody></table>
     </aside>
   </div>
 </section>
 
+<section class="band" id="fleet-sec">
+  <div class="head"><h2>Every bus running now, sorted into routes</h2>
+    <div class="tabs scope" role="group" aria-label="Which routes">
+      <button type="button" data-s="corridor" aria-pressed="true">Routes through the corridor</button>
+      <button type="button" data-s="all" aria-pressed="false">All routes in Visakhapatnam</button>
+    </div></div>
+  <p class="note" id="fleet-note"></p>
+  <div class="scroll"><table class="tbl fleet stack" id="fleet">
+    <thead><tr><th>Bus ID</th><th>Type</th><th>Depot</th><th class="num">km/h</th><th class="num">Late</th><th>Running towards</th><th>Where</th><th class="num">GPS fix</th></tr></thead>
+  </table></div>
+</section>
+
 <section class="band" id="board-sec">
   <div class="head">
-    <h2 id="board-title">Which buses are most stressed in the corridor, by hour</h2>
+    <h2 id="board-title">Which routes are most stressed in the corridor, by hour</h2>
     <div class="tabs" role="tablist" id="group-tabs">
       <button type="button" data-g="route" aria-pressed="true">Route</button>
       <button type="button" data-g="service">Bus type</button>
-      <button type="button" data-g="bus">Bus</button>
       <button type="button" data-g="depot">Depot</button>
       <button type="button" data-g="direction">Direction</button>
     </div>
@@ -105,7 +122,7 @@
   <div class="head"><h2>Timetabled routes that use the corridor</h2></div>
   <p class="note" id="routes-note">From the APSRTC timetable. Each route keeps the same colour on the map and in every table.</p>
   <div class="scroll"><table class="tbl routes-tbl" id="routes">
-    <thead><tr><th>Route</th><th>From – to</th><th>Service</th><th class="num">Trips a day through the corridor</th><th class="num">Fixes collected</th></tr></thead>
+    <thead><tr><th>Route</th><th>From – to</th><th>Service</th><th class="num">Buses now</th><th class="num">Live stress</th><th class="num">Stress, all collected</th><th class="num">Trips a day through the corridor</th><th class="num">Fixes collected</th></tr></thead>
     <tbody></tbody>
   </table></div>
 </section>
@@ -118,6 +135,7 @@
   Slowdown is 1 − median speed ÷ the corridor's free-flow speed (<span id="ff">–</span>).
   Crawling share is the share of fixes slower than 5 km/h. Lateness is the median delay against the timetable ÷ 30 minutes, capped at 1.
   If no delay is known, the other two weights are scaled to sum to 1. Fixes within 150 m of a trip's first or last stop are left out, so layovers at Old Post Office do not count as congestion. Cells with fewer than 3 fixes are hatched.</p>
+  <p><b>Live stress</b> for a route uses the same formula over the last 15 minutes of speed readings from all of that route's buses running now, anywhere in Visakhapatnam (the route card also gives the corridor part alone), against the same free-flow speed. Readings within 150 m of the route's end stops are left out. It is worked out in your browser from the live feed, so it firms up the longer the page is open; a hatched swatch means fewer than 3 readings. A bus counts as running on a route when the live feed puts it on one of that route's trips and it has reported in the last 15 minutes.</p>
   <p>Sources: APSRTC live bus positions, GTFS-Realtime feeds, traffic API and APSRTC timetable (India_GTFS), all from reclaim.city (<a href="https://api.reclaim.city/docs/">api.reclaim.city/docs</a>). Map © OpenStreetMap contributors. Times are IST.</p>
 </footer>
 <div class="tip" id="tip" role="tooltip" hidden></div>

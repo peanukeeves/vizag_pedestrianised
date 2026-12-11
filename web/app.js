@@ -116,7 +116,7 @@ function legend(box, m, edges, opts = {}) {
 }
 
 // ---------- state & filters ----------
-const state = { metric: 'stress', group: 'route', sel: null, coverage: null, corridorSegs: new Set(), showAll: false };
+const state = { metric: 'stress', group: 'route', sel: null, coverage: null, corridorSegs: new Set(), showAll: false, scope: 'corridor', freeFlow: null };
 for (const id of ['#f-h1', '#f-h2']) for (let h = 0; h < 24; h++) $(id).append(new Option(`${pad(h)}:00`, h));
 $('#f-h2').value = 23;
 
@@ -231,16 +231,25 @@ async function loadBoard() {
     });
     rows = sortRows(rows, m);
     const all = rows.length;
-    if (!state.showAll) rows = rows.slice(0, 25);
+    if (!state.showAll) {
+      // The chosen route always stays on the board, even when it is not among the 25 most stressed.
+      const keep = state.sel?.group === state.group ? rows.find(r => r.key === state.sel.key) : null;
+      rows = rows.slice(0, 25);
+      if (keep && !rows.includes(keep)) rows.push(keep);
+    }
     const edges = edgesFor(m, rows.flatMap(r => Object.values(r.cells).map(c => m === 'buses' ? c.buses : c[m])));
     renderMatrix(box, rows, { metric: m, edges, rowHead: { route: 'Route', service: 'Bus type', bus: 'Bus', depot: 'Depot', direction: 'Heading towards' }[state.group],
       totHead: 'All day · fixes', selected: state.sel?.group === state.group ? state.sel.key : null,
       empty: 'No fixes in the corridor for these filters yet. Leave collector.py running; rows appear as buses pass through.',
-      onRow: r => { state.sel = { group: state.group, key: r.key, label: r.title + (r.sub ? ' · ' + r.sub.split(' · ')[0] : '') }; loadBoard(); loadDays(); } });
+      onRow: r => {
+        if (state.group === 'route') { if (r.key) showRoute({ code: r.key }, { fit: true }); return; }
+        state.sel = { group: state.group, key: r.key, label: r.title + (r.sub ? ' · ' + r.sub.split(' · ')[0] : '') }; loadBoard(); loadDays();
+      } });
     legend($('#board-legend'), m, edges);
     tableView($('#board-table'), rows, $('#group-tabs [aria-pressed=true]').textContent);
     $('#ff').textContent = `${d.free_flow} km/h, ${d.free_flow_basis}`;
-    const note = $('#board-note'); note.replaceChildren(`${d.fixes.toLocaleString()} fixes in the corridor match these filters. Worst first, by ${M[m].label.toLowerCase()}. Click a row to see it day by day.`);
+    const note = $('#board-note'); note.replaceChildren(`${d.fixes.toLocaleString()} fixes in the corridor match these filters. Worst first, by ${M[m].label.toLowerCase()}. ` +
+      (state.group === 'route' ? 'Click a route to show it on the map and day by day below.' : 'Click a row to see it day by day.'));
     if (all > 25) { const b = el('button', 'clear', state.showAll ? 'Show the top 25' : `Show all ${all}`); b.type = 'button'; b.style.marginLeft = '8px'; b.onclick = () => { state.showAll = !state.showAll; loadBoard(); }; note.append(b); }
     $('#csv-groups').href = '/api/export/groups.csv?' + params({ group: state.group });
   } catch (e) { box.replaceChildren(el('div', 'empty', 'Could not load: ' + e.message)); }
@@ -251,7 +260,7 @@ async function loadBoard() {
 async function loadDays() {
   const box = $('#days'); box.style.opacity = .5;
   const extra = state.sel ? { [SEL_PARAM[state.sel.group]]: state.sel.key } : {};
-  $('#days-title').textContent = state.sel ? `Day by day: ${state.sel.label}` : 'Day by day, hour by hour: the whole corridor';
+  $('#days-title').textContent = state.sel ? `Day by day: ${state.sel.group === 'route' ? 'route ' : ''}${state.sel.label}` : 'Day by day, hour by hour: the whole corridor';
   $('#clear-sel').hidden = !state.sel;
   try {
     const d = await getJSON('/api/heat/days?' + params(extra));
@@ -261,14 +270,15 @@ async function loadDays() {
       return { key: r.key, title: `${WD[dt.getUTCDay()]} ${dt.getUTCDate()} ${MON[dt.getUTCMonth()]}`, sub: `${r.total.fixes} fixes, ${r.total.buses} buses`, cells: r.cells, total: r.total };
     });
     const edges = edgesFor(m, rows.flatMap(r => Object.values(r.cells).map(c => m === 'buses' ? c.buses : c[m])));
-    renderMatrix(box, rows, { metric: m, edges, rowHead: 'Date (IST)', labelW: 180, empty: 'No days collected yet for these filters.' });
+    renderMatrix(box, rows, { metric: m, edges, rowHead: 'Date (IST)', labelW: 180,
+      empty: state.sel?.group === 'route' ? `No fixes from route ${state.sel.key} in the corridor collected yet.` : 'No days collected yet for these filters.' });
     legend($('#days-legend'), m, edges);
     $('#days-note').textContent = rows.length ? `${rows.length} day(s). Each row is one date; read across for the hours, down for the same hour on other days.` : '';
     $('#csv-days').href = '/api/export/days.csv?' + params(extra);
   } catch (e) { box.replaceChildren(el('div', 'empty', 'Could not load: ' + e.message)); }
   box.style.opacity = 1;
 }
-$('#clear-sel').onclick = () => { state.sel = null; loadBoard(); loadDays(); };
+$('#clear-sel').onclick = () => { if (state.sel?.group === 'route') showRoute(null); else { state.sel = null; loadBoard(); loadDays(); } };
 
 // ---------- baseline ----------
 async function loadBaseline() {
@@ -289,7 +299,7 @@ async function loadBaseline() {
     legend($('#base-legend'), 'speed', edges, { title: `Typical bus speed, ${isDark() ? 'brighter' : 'darker'} = slower:`, hatch: false });
     state.routes = d.routes;
     setRouteOrder(d.routes.map(r => r.code));
-    renderRoutes();
+    renderRoutes(); syncRouteOptions();
     state.corridorSegs = new Set(d.segments.map(s => s.id));
   } catch (e) { $('#base').replaceChildren(el('div', 'empty', 'Could not load: ' + e.message)); }
 }
@@ -299,6 +309,8 @@ async function loadRouteFixes() {
   try {
     const d = await getJSON('/api/heat/groups?group=route');
     state.routeFixes = new Map(d.rows.map(r => [r.key, r.total.fixes]));
+    state.routeTotals = new Map(d.rows.map(r => [r.key, r.total]));
+    if (d.free_flow) { state.freeFlow = d.free_flow; buildLiveRoutes(); renderLiveRoutes(); routeCard(); }
     renderRoutes();
   } catch (e) { /* no collected data yet */ }
 }
@@ -320,13 +332,19 @@ function renderRoutes() {
     const c0 = el('td'); c0.append(badge(g.code, 'span'));
     const nm = el('td', 'name');
     g.variants.forEach((v, i) => { if (i) nm.append(el('br')); nm.append(v.name || '–'); if (g.variants.length > 1) nm.append(el('span', 'cat', ` · ${v.trips}/day`)); });
+    if (state.selRoute?.code === g.code) tr.classList.add('on');
     tr.append(c0, nm, el('td', 'cat', [...g.cats].join(', ') || '–'),
-      el('td', 'num', String(g.trips)), el('td', 'num', fx.has(g.code) ? fx.get(g.code).toLocaleString() : '–'));
+      el('td', 'num', String(state.liveByCode?.get(g.code)?.buses.length ?? 0)));
+    const ls = el('td', 'num'); ls.append(stressChip(state.liveByCode?.get(g.code)?.live, { none: '–' }));
+    const tot = state.routeTotals?.get(g.code), cs = el('td', 'num');
+    cs.append(tot && tot.stress != null ? stressChip({ stress: Math.round(tot.stress), enough: tot.enough, n: tot.fixes }) : '–');
+    tr.append(ls, cs, el('td', 'num', String(g.trips)), el('td', 'num', fx.has(g.code) ? fx.get(g.code).toLocaleString() : '–'));
     tb.append(tr);
   }
-  if (!rows.length) { const tr = el('tr'), td = el('td', 'empty', 'Run setup_static.py to load the timetable.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
+  if (!rows.length) { const tr = el('tr'), td = el('td', 'empty', 'Run setup_static.py to load the timetable.'); td.colSpan = 8; tr.append(td); tb.append(tr); }
   $('#routes-note').textContent = `${rows.length} routes from the APSRTC timetable, busiest first; a route with more than one pair of end points lists each. ` +
-    'Each route keeps the same colour on the map and in every table; click a route to show it on the map with all its stops. Buses whose duty code is not in the timetable get a colour too, but are not listed here.';
+    'Live stress is from the last 15 minutes of each route\'s buses across the city; the collected stress is from every fix in the corridor so far. ' +
+    'Each route keeps the same colour on the map and in every table; click a route to show it on the map with all its stops.';
 }
 
 // ---------- upstream feed health ----------
@@ -436,11 +454,11 @@ function mapLegend() {
   if (map.hasLayer(layers.bus)) {
     const row = el('div', 'legend');
     if (state.busColour === 'route') {
-      row.append(el('span', null, 'Buses, coloured by route:'));
+      row.append(el('span', null, 'Buses, in their route\'s colour:'));
       const inC = (state.live?.buses || []).filter(b => b.in_corridor);
       const codes = [...new Set(inC.map(b => b.route).filter(Boolean))].sort((a, b) => (routeIndex.get(a) ?? 1e6) - (routeIndex.get(b) ?? 1e6));
       for (const c of codes) row.append(badge(c, 'span'));
-      row.append(el('span', null, codes.length ? 'in the corridor now (large dots, black ring); smaller dots are buses elsewhere' : 'no bus in the corridor right now; dots show buses elsewhere'));
+      row.append(el('span', null, codes.length ? 'in the corridor now (large dots, black ring); smaller dots are buses elsewhere. Click a bus or a line for its route.' : 'no bus in the corridor right now; dots show buses elsewhere'));
     } else {
       row.append(el('span', null, 'Bus speed, darker = slower:'));
       speedSwatches(row, 'dot');
@@ -463,18 +481,9 @@ function mapLegend() {
   }
   if (map.hasLayer(layers.grid) && state.gridEdges) {
     const row = el('div', 'legend');
-    legend(row, state.metric, state.gridEdges, { title: `Heat grid, ${M[state.metric].label.toLowerCase()}, darker = worse:`, hatch: false, mode: 'light', ramp: 'heat' });
+    legend(row, state.metric, state.gridEdges, { title: `Heat grid${state.gridRoute ? `, route ${state.gridRoute} only` : ', all routes'}, ${M[state.metric].label.toLowerCase()}, darker = worse:`, hatch: false, mode: 'light', ramp: 'heat' });
     box.append(row);
   }
-}
-
-function popupFor(b) {
-  const d = el('div');
-  const h = el('div'); h.append(badge(b.route, 'span'), ' ', el('b', null, b.route_name || 'Not in the timetable')); d.append(h);
-  d.append(`${titleCase(b.service)} · ${b.reg} · ${titleCase(b.depot)} depot`, el('br'),
-    `Speed ${b.speed != null ? b.speed + ' km/h' : 'not known yet'} · ${b.delay_min != null ? b.delay_min + ' min late' : 'delay not known'}`, el('br'),
-    `GPS fix ${ago(b.fix)}${b.in_corridor ? ' · in the corridor' + (b.towards ? ', heading to ' + b.towards : '') : ''}`);
-  return d;
 }
 
 // A bus dot: big with a dark ring in the corridor; the bus whose route is shown is ringed larger; others fade while a route is shown.
@@ -490,52 +499,202 @@ function restyleBuses() {
 }
 function drawBuses() {
   const d = state.live; if (!d) return;
-  state.redrawing = true; layers.bus.clearLayers(); state.redrawing = false;
-  const labels = map.getZoom() >= 16;
-  // Buses elsewhere first, so the corridor buses sit on top.
-  const order = d.buses.slice().sort((a, b) => a.in_corridor - b.in_corridor);
-  let reopen = null;
+  layers.bus.clearLayers();
+  // Buses elsewhere first, so the corridor buses sit on top. Buses quiet for 15 minutes are not drawn.
+  const order = d.buses.filter(b => b.fix >= state.liveNewest - LIVE_WINDOW_S).sort((a, b) => a.in_corridor - b.in_corridor);
   for (const b of order) {
     const mk = L.circleMarker([b.lat, b.lon], { ...busStyle(b), bubblingMouseEvents: false });
     mk._bus = b;
-    mk.bindPopup(() => popupFor(b));
+    mk.bindTooltip(() => { const t = el('div'); const h = el('div'); h.append(badge(b.route, 'span'), ' ', el('b', null, b.reg || b.id)); t.append(h);
+      t.append(el('div', null, `${b.speed != null ? b.speed + ' km/h' : 'speed not known'}${busTowards(b) ? ' · to ' + busTowards(b) : ''}`), el('div', 'm', 'Click to show its route')); return t; },
+      { direction: 'top', offset: [0, -6], className: 'routetip' });
     mk.on('click', () => showRoute(busRoute(b), { bus: b }));
-    mk.on('popupopen', () => { state.popupReg = b.reg; }).on('popupclose', () => { if (!state.redrawing) state.popupReg = null; });
-    if (b.reg && b.reg === state.popupReg) reopen = mk;
-    if (labels && b.in_corridor && b.route) {
-      const c = routeColor(b.route);
-      mk.bindTooltip(b.route, { permanent: true, direction: 'top', offset: [0, -9], className: 'buslab' });
-      mk.on('tooltipopen', e => { const t = e.tooltip.getElement(); if (t) { t.style.background = c; t.style.color = badgeInk(c); } });
-    }
     mk.addTo(layers.bus);
   }
   restyleBuses();
-  if (reopen) reopen.openPopup();
   mapLegend();
+}
+
+// ---------- live, by route ----------
+// Every bus in the live feed is sorted into its route. A route's live stress uses the same formula as the heat maps
+// (see the footer), over the last 15 minutes of fixes from all of that route's buses, wherever they are in the city;
+// fixes near the route's end stops are left out (layovers), as the collector does.
+const LIVE_WINDOW_S = 900, SW = { slowdown: .5, crawl: .3, late: .2 }, CRAWL_KMPH = 5, LATE_CAP_MIN = 30, MIN_N = 3, TERM_M = 150;
+const NO_ROUTE = '—';
+const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+function stressOf(fixes, ff) {
+  const f = fixes.filter(x => x.speed != null);
+  const sp = f.map(x => x.speed), dl = f.map(x => x.delay).filter(v => v != null);
+  const med = median(sp), crawl = sp.length ? sp.filter(v => v < CRAWL_KMPH).length / sp.length : null, dmed = median(dl);
+  const parts = {};
+  if (med != null && ff) parts.slowdown = Math.min(1, Math.max(0, 1 - med / ff));
+  if (crawl != null) parts.crawl = crawl;
+  if (dmed != null) parts.late = Math.min(1, Math.max(0, dmed) / LATE_CAP_MIN);
+  const ws = Object.keys(parts).reduce((a, k) => a + SW[k], 0);
+  return { n: sp.length, speed: med == null ? null : Math.round(med * 10) / 10, crawl: crawl == null ? null : Math.round(crawl * 100),
+    delay: dmed == null ? null : Math.round(dmed * 10) / 10, enough: sp.length >= MIN_N,
+    stress: ws ? Math.round(100 * Object.entries(parts).reduce((a, [k, v]) => a + SW[k] * v, 0) / ws) : null };
+}
+const metres = (a, b) => { const k = Math.cos(a[0] * Math.PI / 180); return Math.hypot((a[1] - b[1]) * 111320 * k, (a[0] - b[0]) * 110540); };
+
+// Fixes seen in this tab, per bus, for the last 15 minutes.
+const hist = new Map();
+function remember(buses) {
+  const newest = Math.max(0, ...buses.map(b => b.fix || 0));
+  for (const b of buses) {
+    if (!b.fix) continue;
+    const k = b.reg || b.id, h = hist.get(k) || [];
+    if (!h.length || b.fix > h[h.length - 1].t) h.push({ t: b.fix, code: b.route || NO_ROUTE, speed: b.speed, delay: b.delay_min, inC: b.in_corridor, at: [b.lat, b.lon] });
+    hist.set(k, h);
+  }
+  for (const [k, h] of hist) { while (h.length && h[0].t < newest - LIVE_WINDOW_S) h.shift(); if (!h.length) hist.delete(k); }
+  return newest;
+}
+
+// A route number's end stops (every variant), and its names: the busiest variant first.
+const endsCache = new Map();
+function routeEnds(code) {
+  if (endsCache.has(code)) return endsCache.get(code);
+  const pts = [];
+  for (const sh of state.geo?.byCode.get(code) || []) for (const id of [sh.stops[0], sh.stops[sh.stops.length - 1]]) {
+    const s = id && state.geo.stops[id]; if (s) pts.push([s[1], s[2]]);
+  }
+  if (state.geo) endsCache.set(code, pts);
+  return pts;
+}
+const splitName = n => { const p = String(n || '').split(/\s+[–-]\s+/); return p.length >= 2 ? [p[0], p.slice(1).join(' – ')] : [n || null, null]; };
+function routeInfo(code, bus) {
+  const tpd = new Map();
+  for (const sh of state.geo?.byCode.get(code) || []) if (sh.name) tpd.set(sh.name, (tpd.get(sh.name) || 0) + sh.tpd);
+  for (const r of state.routes || []) if (r.code === code && r.name && !tpd.has(r.name)) tpd.set(r.name, r.trips || 0);
+  if (!tpd.size && bus?.route_name) tpd.set(bus.route_name, 0);
+  const names = [...tpd.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]);
+  const [origin, terminal] = splitName(names[0]);
+  return { names, origin, terminal, timetabled: names.length > 0 };
+}
+const busTowards = b => {
+  const sh = b.shape && state.geo?.shapes.get(b.shape);
+  return sh && sh.stops.length ? stopName(sh.stops[sh.stops.length - 1]) : b.towards || null;
+};
+
+function buildLiveRoutes() {
+  const d = state.live; if (!d) return;
+  const newest = state.liveNewest, ff = state.freeFlow || 17;
+  const corrCodes = new Set((state.routes || []).map(r => r.code));
+  const by = new Map();
+  for (const b of d.buses) {
+    if (!b.fix || b.fix < newest - LIVE_WINDOW_S) continue;   // quiet for 15 minutes: not running now
+    const code = b.route || NO_ROUTE;
+    if (!by.has(code)) by.set(code, { code, buses: [], inC: 0 });
+    const g = by.get(code); g.buses.push(b); if (b.in_corridor) g.inC++;
+  }
+  const fixesBy = new Map();
+  for (const h of hist.values()) for (const f of h) { if (!fixesBy.has(f.code)) fixesBy.set(f.code, []); fixesBy.get(f.code).push(f); }
+  for (const g of by.values()) {
+    const ends = g.code === NO_ROUTE ? [] : routeEnds(g.code);
+    const fx = (fixesBy.get(g.code) || []).filter(f => !ends.some(e => metres(f.at, e) <= TERM_M));
+    g.live = stressOf(fx, ff);
+    g.liveCorr = stressOf(fx.filter(f => f.inC), ff);
+    g.info = g.code === NO_ROUTE ? { names: [], origin: null, terminal: null, timetabled: false } : routeInfo(g.code, g.buses.find(b => b.route_name));
+    g.corridor = g.inC > 0 || corrCodes.has(g.code);
+    g.buses.sort((a, b) => b.in_corridor - a.in_corridor || String(a.reg).localeCompare(String(b.reg)));
+  }
+  const rank = g => g.live.stress == null ? -1 : g.live.stress;
+  state.liveRoutes = [...by.values()].sort((a, b) => (a.code === NO_ROUTE) - (b.code === NO_ROUTE) || (b.live.enough - a.live.enough) || rank(b) - rank(a) || b.buses.length - a.buses.length);
+  state.liveByCode = by;
+}
+
+// A stress figure with its red swatch; hatched when it rests on fewer than 3 readings.
+function stressChip(s, opts = {}) {
+  const w = el('span', 'sx');
+  if (!s || s.stress == null) { w.append(el('span', 'm', opts.none || 'no speed yet')); return w; }
+  const i = el('i'); i.style.background = colorOf('stress', s.stress, M.stress.edges); if (!s.enough) i.classList.add('thin');
+  w.append(i, el('b', null, String(s.stress)));
+  if (opts.parts) w.append(el('span', 'm', ` ${s.speed ?? '–'} km/h median · ${s.crawl ?? '–'}% crawling${s.delay != null ? ` · ${s.delay} min late` : ''} · ${s.n} reading${s.n === 1 ? '' : 's'}${s.enough ? '' : ', too few to rely on'}`));
+  w.title = `Live stress ${s.stress}: from ${s.n} speed reading(s) over the last 15 minutes`;
+  return w;
+}
+const routeLine = (g, cls = 'od') => {
+  const s = el('span', cls);
+  if (g.info.origin && g.info.terminal) s.append(titleCase(g.info.origin), el('span', 'arr', ' → '), titleCase(g.info.terminal));
+  else s.append(g.code === NO_ROUTE ? 'No route in the feed' : g.info.origin ? titleCase(g.info.origin) : 'Duty code, not in the timetable');
+  return s;
+};
+const inScope = g => state.scope === 'all' || g.corridor;
+
+function renderLiveRoutes() {
+  const list = (state.liveRoutes || []).filter(inScope);
+  const tb = $('#side-table tbody'); tb.replaceChildren();
+  for (const g of list) {
+    const tr = el('tr'); tr.tabIndex = 0; tr.title = `Show route ${g.code} on the map`;
+    if (state.selRoute?.code === g.code) tr.classList.add('on');
+    const c0 = el('td', 'rt'); c0.dataset.l = 'Route'; c0.append(badge(g.code === NO_ROUTE ? null : g.code, 'span'), routeLine(g));
+    const c1 = el('td', 'num', String(g.buses.length)); c1.dataset.l = 'Buses';
+    if (g.inC) c1.append(el('small', null, `${g.inC} in corridor`));
+    const c2 = el('td', 'num'); c2.dataset.l = 'Live stress'; c2.append(stressChip(g.live));
+    tr.append(c0, c1, c2);
+    if (g.code !== NO_ROUTE) {
+      const go = () => showRoute({ code: g.code }, { fit: true });
+      tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    }
+    tb.append(tr);
+  }
+  if (!list.length) { const tr = el('tr'), td = el('td', null, state.live ? 'No bus on these routes right now.' : 'Waiting for the live feed…'); td.colSpan = 3; tr.append(td); tb.append(tr); }
+  renderFleet();
+}
+
+function renderFleet() {
+  const t = $('#fleet'); if (!t) return;
+  [...t.tBodies].forEach(b => b.remove());
+  const list = (state.liveRoutes || []).filter(inScope);
+  for (const g of list) {
+    const tb = el('tbody', 'grp'), h = el('tr', 'gh');
+    const td = el('td'); td.colSpan = 8;
+    const sum = el('span', 'gsum', `${g.buses.length} bus${g.buses.length === 1 ? '' : 'es'}${g.inC ? `, ${g.inC} in the corridor` : ''} · live stress `);
+    sum.append(stressChip(g.live));
+    td.append(badge(g.code === NO_ROUTE ? null : g.code, 'span'), routeLine(g), sum);
+    h.append(td);
+    if (g.code !== NO_ROUTE) {
+      h.tabIndex = 0; h.title = `Show route ${g.code} on the map`;
+      const go = () => { showRoute({ code: g.code }, { fit: true }); $('#live').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      h.onclick = go; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    }
+    tb.append(h);
+    for (const b of g.buses) {
+      const tr = el('tr', 'bus'); tr.tabIndex = 0; tr.title = `Find bus ${b.reg || b.id} on the map`;
+      if (state.selRoute?.bus?.reg === b.reg) tr.classList.add('on');
+      [['Bus ID', b.reg || b.id], ['Type', titleCase(b.service) || '–'], ['Depot', titleCase(b.depot) || '–'], ['km/h', b.speed ?? '–'],
+       ['Late', b.delay_min != null ? b.delay_min + ' min' : '–'], ['Running towards', busTowards(b) || '–'],
+       ['Where', b.in_corridor ? 'In the corridor' : 'Elsewhere in the city'], ['GPS fix', ago(b.fix)]]
+        .forEach(([l, v], i) => { const c = el('td', i === 3 || i === 4 || i === 7 ? 'num' : i === 0 ? 'id' : null, String(v)); c.dataset.l = l; tr.append(c); });
+      const go = () => { showRoute(busRoute(b), { bus: b }); map.setView([b.lat, b.lon], 16); $('#live').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+      tb.append(tr);
+    }
+    t.append(tb);
+  }
+  if (!list.length) { const tb = el('tbody'), tr = el('tr'), td = el('td', 'empty', state.live ? 'No bus on these routes right now.' : 'Waiting for the live feed…'); td.colSpan = 8; tr.append(td); tb.append(tr); t.append(tb); }
+  const nb = list.reduce((a, g) => a + g.buses.length, 0);
+  $('#fleet-note').textContent = `${nb} buses on ${list.filter(g => g.code !== NO_ROUTE).length} routes${state.scope === 'all' ? ' across Visakhapatnam' : ' that run through the corridor (timetabled, or with a bus in it now)'}, most stressed route first. ` +
+    'The bus ID is the registration number the feed reports. Click a route to show it on the map, or a bus to find it.';
 }
 
 async function loadLive() {
   try {
     const d = await getJSON('/api/live');
     state.live = d;
+    state.liveNewest = remember(d.buses);
+    buildLiveRoutes();
     drawBuses();
-    const inC = d.buses.filter(b => b.in_corridor).sort((a, b) => (a.speed ?? 1e9) - (b.speed ?? 1e9));
+    const inC = d.buses.filter(b => b.in_corridor && b.fix >= state.liveNewest - LIVE_WINDOW_S);
     $('#k-now').textContent = inC.length;
-    const tb = $('#side-table tbody'); tb.replaceChildren();
-    for (const b of inC) {
-      const tr = el('tr'); tr.title = b.route_name || ''; tr.tabIndex = 0;
-      const r0 = el('td'); r0.dataset.l = 'Route'; r0.append(badge(b.route, 'span')); tr.append(r0);
-      [['Type', titleCase(b.service)], ['km/h', b.speed ?? '–'], ['Late', b.delay_min != null ? b.delay_min + ' min' : '–'], ['Heading', b.towards || '–']]
-        .forEach(([l, v], i) => { const td = el('td', i === 1 || i === 2 ? 'num' : null, String(v)); td.dataset.l = l; tr.append(td); });
-      const go = () => { showRoute(busRoute(b), { bus: b }); map.setView([b.lat, b.lon], 16); };
-      tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
-      tb.append(tr);
-    }
-    if (!inC.length) { const tr = el('tr'), td = el('td', null, 'No bus in the corridor right now.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
-    const newest = Math.max(0, ...d.buses.map(b => b.fix || 0));
-    const stalled = !SNAP && d.buses.length && nowSec() - newest > 600
-      ? ` The newest GPS fix is ${ago(newest)}: the bus feed itself has stalled, so these positions are old.` : '';
-    $('#side-note').textContent = `${d.buses.length} buses in Visakhapatnam; feed ${ago(d.feed_ts)}.${stalled} Speeds are distance between GPS fixes over time, stops included. Click a row to find the bus and show its route.`;
+    $('#k-routes').textContent = new Set(inC.map(b => b.route).filter(Boolean)).size;
+    renderLiveRoutes(); renderRoutes(); routeCard(); syncRouteOptions();
+    const stalled = !SNAP && d.buses.length && nowSec() - state.liveNewest > 600
+      ? ` The newest GPS fix is ${ago(state.liveNewest)}: the bus feed itself has stalled, so these positions are old.` : '';
+    const n = (state.liveRoutes || []).filter(g => g.code !== NO_ROUTE).length;
+    $('#side-note').textContent = `${n} routes with ${d.buses.length} buses running in Visakhapatnam; feed ${ago(d.feed_ts)}.${stalled} ` +
+      'Live stress uses the last 15 minutes of readings from each route\'s buses; it firms up the longer this page is open. Click a route to show it.';
   } catch (e) { $('#side-note').textContent = 'Live feed unavailable: ' + e.message; }
 }
 
@@ -564,7 +723,9 @@ async function loadGrid() {
   if (!map.hasLayer(layers.grid)) { mapLegend(); return; }
   try {
     const b = map.getBounds();
-    const d = await getJSON('/api/heat/grid?' + params({ bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(x => x.toFixed(5)).join(',') }));
+    const route = !window.PAGES && state.selRoute?.code ? state.selRoute.code : null;
+    const d = await getJSON('/api/heat/grid?' + params({ bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(x => x.toFixed(5)).join(','), route }));
+    state.gridRoute = route;
     layers.grid.clearLayers();
     const m = state.metric;
     const edges = edgesFor(m, d.cells.map(c => m === 'buses' ? c.buses : c[m]));
@@ -613,6 +774,7 @@ async function loadGeo() {
     }
     for (const l of byCode.values()) l.sort((a, b) => b.tpd - a.tpd);
     state.geo = { shapes, byCode, stops: g.stops };
+    endsCache.clear();
     drawRoutes(); mapLegend();
   } catch (e) { /* route lines need setup_static.py (or the site data) */ }
 }
@@ -710,35 +872,65 @@ function drawSelRoute() {
   });
 }
 
+// The route card, in this order: the route (number, origin, terminal), its buses running now, its live stress;
+// then the bus IDs, what has been collected for it, and its stops.
 function routeCard() {
   const box = $('#route-card'), r = state.selRoute;
   box.replaceChildren();
   if (!r) { box.hidden = true; return; }
   box.hidden = false;
   const list = selShapes(r);
+  const g = state.liveByCode?.get(r.code) || { code: r.code, buses: [], inC: 0, live: null, liveCorr: null, info: routeInfo(r.code, r.bus) };
   const head = el('div', 'rc-head'), title = el('div', 'rc-title');
-  title.append(badge(r.code, 'span'), ' ', el('b', null, list[0]?.name || r.bus?.route_name || 'Not in the timetable'));
-  const zoom = el('button', 'clear', 'Zoom to route'); zoom.type = 'button'; zoom.onclick = () => fitRoute(list);
+  title.append(badge(r.code, 'span'), el('b', null, `Route ${r.code}`));
+  const zoom = el('button', 'clear', 'Zoom to route'); zoom.type = 'button'; zoom.onclick = () => fitRoute(selShapes(state.selRoute));
   const close = el('button', 'clear', 'Hide route'); close.type = 'button'; close.onclick = () => showRoute(null);
   const acts = el('div', 'rc-acts'); if (list.length) acts.append(zoom); acts.append(close);
   head.append(title, acts); box.append(head);
-  if (!list.length) {
-    box.append(el('p', 'note', `The timetable has no line for ${r.code}, so its route cannot be drawn.`));
-    return;
+
+  const dl = el('dl', 'rc-grid');
+  const row = (k, ...v) => { const dd = el('dd'); dd.append(...v); dl.append(el('dt', null, k), dd); };
+  const od = el('span'); od.append(routeLine(g, 'od big'));
+  if (g.info.names.length > 1) od.append(el('small', 'm', ` Also runs ${g.info.names.slice(1).map(n => { const [o, t] = splitName(n); return t ? `${titleCase(o)} → ${titleCase(t)}` : titleCase(o); }).join('; ')}.`));
+  row('Route', od);
+  const nb = el('span'); nb.append(el('b', 'big', String(g.buses.length)), ` running now${g.inC ? `, ${g.inC} in the corridor` : ''}`);
+  row('Buses', nb);
+  const sx = el('span', 'stk'); sx.append(stressChip(g.live, { parts: true, none: state.live ? 'no speed readings from its buses yet' : 'waiting for the live feed' }));
+  if (g.liveCorr?.n) { const c = el('span', 'm'); c.append('In the corridor: ', stressChip(g.liveCorr)); sx.append(c); }
+  row('Live stress', sx);
+  box.append(dl);
+
+  if (g.buses.length) {
+    const ids = el('div', 'busids');
+    for (const b of g.buses) {
+      const k = el('button', 'busid' + (r.bus?.reg === b.reg ? ' me' : '') + (b.in_corridor ? ' inc' : ''), b.reg || b.id); k.type = 'button';
+      k.title = `${b.speed != null ? b.speed + ' km/h' : 'speed not known'}${busTowards(b) ? ', to ' + busTowards(b) : ''}${b.in_corridor ? ', in the corridor' : ''} · GPS fix ${ago(b.fix)}`;
+      k.onclick = e => { e.stopPropagation(); showRoute(busRoute(b), { bus: b }); map.setView([b.lat, b.lon], Math.max(map.getZoom(), 15)); };
+      ids.append(k);
+    }
+    const p = el('div', 'rc-sec'); p.append(el('span', 'rc-n', 'Bus IDs (bold = in the corridor):'), ids); box.append(p);
   }
-  if (r.bus) box.append(el('p', 'note', list.length === 1
-    ? `This bus is running towards ${stopName(list[0].stops[list[0].stops.length - 1])}. Its line and every stop in Visakhapatnam are on the map, numbered in order.`
-    : 'The live feed does not say which trip this bus is on, so both directions of its route are shown.'));
+  if (r.bus) box.append(el('p', 'note', `Bus ${r.bus.reg || r.bus.id}: ${r.bus.speed != null ? r.bus.speed + ' km/h' : 'speed not known'}` +
+    `${r.bus.delay_min != null ? `, ${r.bus.delay_min} min late` : ''}${busTowards(r.bus) ? `, running towards ${busTowards(r.bus)}` : ''}.` +
+    (list.length === 1 ? ' Its line and stops are on the map, numbered in order.' : list.length ? ' The feed does not say which trip it is on, so every line of the route is shown.' : '')));
+  const tot = state.routeTotals?.get(r.code);
+  if (tot) {
+    const p = el('p', 'note'); p.append(`Collected so far in the corridor: stress ${tot.stress != null ? Math.round(tot.stress) : '–'} from ${tot.fixes.toLocaleString()} fixes, median ${tot.speed ?? '–'} km/h. `);
+    const a = el('a', null, 'Day by day ↓'); a.href = '#days-sec'; p.append(a); box.append(p);
+  }
+  if (!list.length) { box.append(el('p', 'note', `The timetable has no line for ${r.code}, so its route cannot be drawn.`)); return; }
   // One row of stops per variant (different end points or direction), busiest first; the reverse direction is not repeated.
-  const shown = [], ol = el('div', 'rc-stops');
+  const shown = [], ol = el('details', 'rc-stops'); ol.append(el('summary', null, 'Stops'));
   for (const sh of list) {
     const key = sh.stops.join(' '), rev = sh.stops.slice().reverse().join(' ');
     if (shown.includes(key) || shown.includes(rev) || !sh.stops.length) continue;
     shown.push(key);
-    const row = el('p');
-    row.append(el('span', 'rc-n', `${sh.stops.length} stops${list.length > 1 ? `, ${sh.tpd} trips a day` : ''}:`), ' ', sh.stops.map(stopName).join(' → '));
-    ol.append(row);
+    const rw = el('p');
+    rw.append(el('span', 'rc-n', `${sh.stops.length} stops${list.length > 1 ? `, ${sh.tpd} trips a day` : ''}:`), ' ', sh.stops.map(stopName).join(' → '));
+    ol.append(rw);
   }
+  if (state.stopsOpen) ol.open = true;
+  ol.addEventListener('toggle', () => { state.stopsOpen = ol.open; });
   box.append(ol);
 }
 
@@ -747,17 +939,53 @@ function fitRoute(list) {
   if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 16 });
 }
 
+// Choosing a route anywhere (a line, a bus, a table row, the Route filter) shows it on the map and makes every
+// section below about that route; clearing it goes back to the whole corridor.
 function showRoute(r, opts = {}) {
-  state.selRoute = r && r.code ? { code: r.code, sid: r.sid || null, bus: opts.bus || null } : null;
+  state.selRoute = r && r.code && r.code !== NO_ROUTE ? { code: r.code, sid: r.sid || null, bus: opts.bus || null } : null;
   drawSelRoute(); drawRoutes(); restyleBuses(); routeCard(); mapLegend();
   if (opts.fit && state.selRoute) fitRoute(selShapes(state.selRoute));
+  const code = state.selRoute?.code || null;
+  renderLiveRoutes(); renderRoutes();
+  if (code === state.analysisRoute) return;
+  state.analysisRoute = code;
+  if (code) state.sel = { group: 'route', key: code, label: code };
+  else if (state.sel?.group === 'route') state.sel = null;
+  syncRouteOptions();
+  loadBoard(); loadDays(); if (map.hasLayer(layers.grid)) loadGrid();
 }
+
+// The Route filter: corridor routes first (busiest first), then other routes running now.
+let routeOptKey = '';
+function syncRouteOptions() {
+  const sel = $('#f-route'); if (!sel) return;
+  const corr = [], seen = new Set();
+  for (const r of state.routes || []) if (!seen.has(r.code)) { seen.add(r.code); corr.push(r.code); }
+  const other = (state.liveRoutes || []).map(g => g.code).filter(c => c !== NO_ROUTE && !seen.has(c)).sort();
+  const want = state.selRoute?.code || 'all';
+  if (want !== 'all' && !seen.has(want) && !other.includes(want)) other.push(want);
+  const key = corr.join() + '|' + other.join();
+  if (key !== routeOptKey) {
+    routeOptKey = key;
+    const label = c => { const i = routeInfo(c); return i.origin && i.terminal ? `${c} · ${titleCase(i.origin)} – ${titleCase(i.terminal)}` : c; };
+    const g1 = document.createElement('optgroup'); g1.label = 'Through the corridor'; corr.forEach(c => g1.append(new Option(label(c), c)));
+    const g2 = document.createElement('optgroup'); g2.label = 'Other routes running now'; other.forEach(c => g2.append(new Option(label(c), c)));
+    sel.replaceChildren(new Option('All routes', 'all'), ...(corr.length ? [g1] : []), ...(other.length ? [g2] : []));
+  }
+  sel.value = want;
+}
+$('#f-route').addEventListener('change', e => showRoute(e.target.value === 'all' ? null : { code: e.target.value }, { fit: true }));
+for (const box of document.querySelectorAll('.scope')) box.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.scope = b.dataset.s;
+  for (const x of document.querySelectorAll('.scope button')) x.setAttribute('aria-pressed', x.dataset.s === state.scope ? 'true' : 'false');
+  renderLiveRoutes();
+});
 
 const toggle = (id, layer, after) => $(id).addEventListener('change', e => { e.target.checked ? layer.addTo(map) : layer.remove(); after && after(); });
 toggle('#l-bus', layers.bus, mapLegend); toggle('#l-routes', layers.routes, mapLegend); toggle('#l-roads', layers.roads, mapLegend); toggle('#l-grid', layers.grid, loadGrid);
 map.on('moveend', () => loadGrid());
-let lastZoomLabels = null;
-map.on('zoomend', () => { const z = map.getZoom() >= 16; if (z !== lastZoomLabels) { lastZoomLabels = z; drawBuses(); } drawRoutes(); drawSelRoute(); });
+map.on('zoomend', () => { drawRoutes(); drawSelRoute(); });
 map.on('click', () => { if (state.selRoute) showRoute(null); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.selRoute) showRoute(null); });
 $('#bus-colour').addEventListener('click', e => {
@@ -773,7 +1001,8 @@ $('#f-metric').addEventListener('change', e => { state.metric = e.target.value; 
 $('#group-tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   for (const x of $('#group-tabs').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-  state.group = b.dataset.g; state.showAll = false; $('#board-title').textContent = 'Which buses are most stressed in the corridor, by hour';
+  state.group = b.dataset.g; state.showAll = false;
+  $('#board-title').textContent = `Which ${{ route: 'routes', service: 'bus types', depot: 'depots', direction: 'directions' }[state.group]} are most stressed in the corridor, by hour`;
   loadBoard();
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { setTiles(); loadCorridor(); mapLegend(); loadLive(); loadRoads(); loadBaseline(); reloadData(); });
