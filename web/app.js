@@ -334,8 +334,8 @@ function renderRoutes() {
 // feed goes quiet: say so, instead of letting it look like the dashboard or the collector broke.
 const UPSTREAM_URL = 'https://maps.reclaim.city/apsrtc/rt/status.json', STALL_S = 300;
 async function checkUpstream() {
-  if (SNAP) return;
   const box = $('#upstream');
+  if (SNAP || !box) return;
   try {
     const r = await fetch(UPSTREAM_URL, { cache: 'no-cache' });
     if (!r.ok) return;
@@ -352,6 +352,7 @@ async function checkUpstream() {
 // Past stalls, recorded by the collector, so a hole in the heat maps is explained.
 function renderStalls(list) {
   const p = $('#stalls');
+  if (!p) return;
   if (!list.length) { p.hidden = true; return; }
   const day = ts => new Date(ts * 1000 + 19800000).toISOString().slice(0, 10);
   const fmtRange = s => {
