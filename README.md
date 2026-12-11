@@ -207,6 +207,22 @@ python analyze.py --csv out/                        # CSVs for Excel / QGIS
   code. The timetable maps it to the route the bus runs (e.g. `A011`). About 30% of Vizag buses,
   including most Green Metro AC electric buses, run trips the timetable doesn't list. They
   appear under their duty code, marked "not in timetable".
+- **Public route numbers.** The timetable only has APSRTC's internal codes (`A011`, `A232` …).
+  The routes that serve Old Head Post Office go by their public numbers instead, the ones on
+  the buses and on Google Maps' "Old Head Post Office" stop: 5, 5S, 5V, 6D, 25E, 25P, 48A,
+  52D, 52V/G, 60, 60C and 60H. Each was matched by departure time (Google's departures from
+  the stop leave at the same minutes, to the same places, as the timetable's trips), e.g.
+  `A011` is 52D to Ravindranagar and `A232` is 60C to Arilova Colony. Where one number covers
+  two timetable routes (60 to Simhachalam and to Simhachalam Depot; 52V/G to Sagarnagar and to
+  Gollala Endada), they show as one route with both destinations. The list, with sources, is
+  in `vizbus/routenames.py`; data collected before the rename is relabelled when it is loaded.
+  `CH01` (Waltair Depot) and `GC21` (Venkojipalem), which Google shows with no number, and
+  routes that do not serve the stop keep their APSRTC code.
+- **Route lines from the buses.** The timetable gives each route only 6–15 timing points, so a
+  line drawn through them guesses the roads in between. The Old Head Post Office routes are
+  drawn instead along the roads their own buses were seen driving: a well-covered trip in each
+  direction, map-matched to OpenStreetMap with Valhalla (`fit_route_lines.py`, saved in
+  `vizbus/route_lines.json`) and checked by eye against Google Maps' line for the same route.
 - **Stop position fix.** The timetable puts Old Head Post Office about 2.4 km south of where
   buses actually stop. The collector uses the traffic API's position, which comes from the
   buses themselves.
@@ -220,5 +236,5 @@ python analyze.py --csv out/                        # CSVs for Excel / QGIS
 python -m pytest tests
 ```
 
-The tests cover the corridor geometry, the stress index, the heat-map aggregates, and the
-shard export/import that carries the GitHub Actions data into SQLite.
+The tests cover the corridor geometry, the stress index, the heat-map aggregates, the public
+route numbers and traced lines, and the shard export/import that carries the GitHub Actions data into SQLite.

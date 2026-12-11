@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS meta(
 -- Static reference data (setup_static.py) --------------------------------
 CREATE TABLE IF NOT EXISTS routes(
   route_id TEXT PRIMARY KEY,      -- GTFS route_id
-  short_name TEXT,                -- APSRTC route code, e.g. A011
+  short_name TEXT,                -- public route number (e.g. 52D, see routenames.py), else the APSRTC code
   long_name TEXT,                 -- e.g. Old Head Post Office – Ravindranagar
   scope TEXT,                     -- City / Intercity
   category TEXT,                  -- City Ordinary, Metro Express, ...

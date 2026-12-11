@@ -7,7 +7,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
-from . import config, feeds, shapes
+from . import config, feeds, routenames, shapes
 from .geo import in_bbox
 
 
@@ -173,7 +173,8 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
         conn.executemany("INSERT INTO route_shapes VALUES(?,?,?,?,?,?)", shape_rows)
         conn.execute("DELETE FROM trip_shapes")
         conn.executemany("INSERT INTO trip_shapes VALUES(?,?)", trip_rows)
-        log(f"  {len(shape_rows)} route lines")
+        n_fit = routenames.apply_lines(conn)
+        log(f"  {len(shape_rows)} route lines ({n_fit} traced from the buses)")
 
         conn.execute("DELETE FROM routes")
         used_routes = {t["route_id"] for t in trips.values()}
@@ -183,6 +184,7 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
             conn.execute("INSERT INTO routes VALUES(?,?,?,?,?,?,?)",
                          (rid, r.get("route_short_name"), r.get("route_long_name"), scope, category,
                           tpd, corridor_trips.get(rid, 0)))
+        routenames.apply_routes(conn)        # the numbers on the buses and on Google Maps
         from .db import set_meta
         set_meta(conn, "static_built", now)
         set_meta(conn, "segment_profiles_updated", now)

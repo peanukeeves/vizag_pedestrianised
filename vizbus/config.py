@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 DB_PATH = DATA_DIR / "vizag_bus.sqlite"
+ROUTE_LINES_PATH = ROOT / "vizbus" / "route_lines.json"   # written by fit_route_lines.py
 CORRIDOR_PATH = ROOT / "corridor.geojson"
 
 # --- Sources (all public, no key) -------------------------------------------

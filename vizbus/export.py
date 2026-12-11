@@ -15,7 +15,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import config
+from . import config, routenames
 
 IST = timezone(timedelta(seconds=config.IST_OFFSET_S))
 
@@ -103,5 +103,7 @@ def load_shards(conn, shards_dir, log=print):
         conn.execute("INSERT OR REPLACE INTO loaded_shards VALUES(?,?,?)", (name, added, int(time.time())))
         totals[table] += added
         nfiles += 1
+    if nfiles:
+        routenames.apply_obs(conn)   # fixes collected before a route got its public number
     conn.commit()
     return nfiles, totals
