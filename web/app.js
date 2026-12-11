@@ -336,8 +336,13 @@ async function loadCoverage() {
     const st = $('#status');
     if (!c.fixes) st.textContent = 'No data collected yet: start collector.py. The live map and the 7-day baseline work without it.';
     else {
-      const running = nowSec() - c.last_fix < (window.STALE_AFTER_S || 900);
-      st.textContent = `${SNAP ? 'Snapshot' : running ? 'Collecting' : 'Collector stopped?'}: last fix ${ago(c.last_fix)} · ${c.days} day(s) of data, ${istTime(c.first_fix)} to ${istTime(c.last_fix)} IST · ${c.buses} buses seen, ${c.corridor_fixes.toLocaleString()} fixes in the corridor`;
+      const stale = nowSec() - c.last_fix >= (window.STALE_AFTER_S || 900);
+      // The collector polls the feeds every minute even when they have nothing new. If it polled recently and the
+      // bus feed answered, a long gap in fixes means the feed itself has stalled, not the collector.
+      const pv = c.polls_last_hour?.['vehicles.json'];
+      const polling = !!pv && pv.ok > 0 && nowSec() - pv.last < 1200;
+      const state = SNAP ? 'Snapshot' : !stale ? 'Collecting' : polling ? 'Collector running, but the bus feed has stalled' : 'Collector stopped?';
+      st.textContent = `${state}: last fix ${ago(c.last_fix)} · ${c.days} day(s) of data, ${istTime(c.first_fix)} to ${istTime(c.last_fix)} IST · ${c.buses} buses seen, ${c.corridor_fixes.toLocaleString()} fixes in the corridor`;
     }
     const sel = $('#f-dates'), cur = sel.value;
     sel.replaceChildren(new Option('All collected', 'all'), new Option('Last 7 days', 'last7'));
@@ -487,7 +492,10 @@ async function loadLive() {
       tb.append(tr);
     }
     if (!inC.length) { const tr = el('tr'), td = el('td', null, 'No bus in the corridor right now.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
-    $('#side-note').textContent = `${d.buses.length} buses in Visakhapatnam; feed ${ago(d.feed_ts)}. Speeds are distance between GPS fixes over time, stops included. Click a row to find the bus and show its route.`;
+    const newest = Math.max(0, ...d.buses.map(b => b.fix || 0));
+    const stalled = !SNAP && d.buses.length && nowSec() - newest > 600
+      ? ` The newest GPS fix is ${ago(newest)}: the bus feed itself has stalled, so these positions are old.` : '';
+    $('#side-note').textContent = `${d.buses.length} buses in Visakhapatnam; feed ${ago(d.feed_ts)}.${stalled} Speeds are distance between GPS fixes over time, stops included. Click a row to find the bus and show its route.`;
   } catch (e) { $('#side-note').textContent = 'Live feed unavailable: ' + e.message; }
 }
 
