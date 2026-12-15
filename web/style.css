@@ -208,3 +208,21 @@ tbody tr.on:hover td{background:var(--select)}
 .rc-sec{margin-top:10px}
 .rc-stops summary{min-height:36px}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the five route sections: a colour strip down the left of each section's rows, a heading row per section */
+.secsw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--sec);flex:none;vertical-align:-1px;margin-right:7px}
+.sect{display:inline-flex;align-items:center}
+tr.sechead td{background:var(--plane);border-left:5px solid var(--sec);border-bottom-color:var(--axis);padding:8px 8px 7px;white-space:normal;font-size:13px}
+tr.sechead .sect b{font-weight:700}
+tr.sechead .secsum{color:var(--muted);margin-left:6px}
+tr.sechead .secsum .sx{display:inline-flex}
+tbody+tbody tr.sechead td,tr.insec+tr.sechead td{border-top:12px solid var(--bg)}
+tr.insec td:first-child{border-left:5px solid var(--sec)}
+.secs{display:grid;gap:2px;font-size:13px}
+.secrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:32px;padding:2px 8px;border-left:5px solid var(--sec);background:var(--plane);border-radius:0 6px 6px 0;cursor:pointer}
+.secrow input{margin:0;width:18px;height:18px}
+.secrow .secsw{margin-right:0}
+.secrow .secname{font-weight:600;color:var(--ink);margin-right:4px}
+.secrow .rbs{display:inline-flex;flex-wrap:wrap;gap:3px}
+.secrow .rb{font-size:11px;min-width:3em;padding:1px 5px 0}
+.secrow:has(input:not(:checked)){opacity:.55}
+@media(max-width:600px){tr.sechead{display:block}tr.sechead td{display:block}tr.sechead td::before{display:none}tr.insec td:first-child{border-left:0}tr.insec{border-left:5px solid var(--sec)}}

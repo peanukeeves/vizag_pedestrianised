@@ -58,3 +58,16 @@ def test_push_branch_replaces_the_whole_branch(tmp_path):
     listing = run("ls-tree", "--name-only", "site-data", cwd=tmp_path / "remote.git").stdout.split()
     assert listing == ["b.json"]                      # the old file is gone: each push is the whole branch
     assert run("rev-list", "--count", "site-data", cwd=tmp_path / "remote.git").stdout.strip() == "1"   # no history
+
+
+def test_page_shows_exactly_the_14_routes():
+    """web/app.js keeps its own list of the routes it may show (so stale published data cannot add others):
+    it must match vizbus/routenames.py, and its five colour sections must cover the 14 numbers once each."""
+    import re
+    from vizbus import routenames
+    js = (Path(__file__).resolve().parent.parent / "web" / "app.js").read_text(encoding="utf-8")
+    ids = json.loads(re.search(r"const ROUTE_IDS = (\{.*?\});", js).group(1))
+    assert ids == {rid: code for rid, (code, _) in routenames.PUBLIC.items()}
+    sections = re.search(r"const SECTIONS = \[(.*?)\n\];", js, re.S).group(1)
+    codes = re.findall(r"\['([^']+)', '#[0-9a-f]{6}'\]", sections)
+    assert sorted(codes) == sorted(routenames.CODES) and len(codes) == 14
