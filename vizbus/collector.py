@@ -1,5 +1,4 @@
 """The polling loop: live feeds in, rows in SQLite out."""
-import json
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -28,7 +27,7 @@ class Collector:
             "SELECT s FROM (SELECT first_stop_id s FROM trips UNION ALL SELECT last_stop_id FROM trips) "
             "GROUP BY s HAVING COUNT(*) >= 20") if r[0] in self.stops]
         if not self.trips:
-            self.log("WARNING: no timetable loaded; run setup_static.py first (routes will show as codes only)")
+            self.log("WARNING: no timetable loaded; run setup_static.py first (no bus can be matched to a route)")
         self.delays = {}          # vehicle_id -> (delay_s, next_stop_id, fetched_ts)
         self.last_fix = {}        # vehicle_id -> (lat, lon, fix_ts)
         self.due = {"vehicles": 0, "trip_updates": 0, "vehicle_positions": 0, "traffic": 0, "upstream": 0}
@@ -94,6 +93,8 @@ class Collector:
         newest = {}
         for b in buses:
             if not in_bbox(b["lat"], b["lon"], config.VIZAG_BBOX):
+                continue
+            if feeds.split_vehicle_id(b["id"])[0] not in self.trips:   # not on an Old Head Post Office route
                 continue
             key = b.get("veh") or b["id"]
             if key not in newest or b["t"] > newest[key]["t"]:
@@ -195,22 +196,15 @@ class Collector:
             self.log(f"{ist(now)}  traffic speeds failed: {e}")
             return
         src_ts = int((doc.get("freshness") or {}).get("source_updated") or now)
-        rows, new_segs = [], []
+        rows = []
         for f in doc.get("features", []):
             p = f["properties"]
             sid = p["id"]
-            if sid not in self.known_segments and (f.get("geometry") or {}).get("type") == "LineString":
-                a, b = (sid.split(":", 1)[-1].split("|") + [None, None])[:2]
-                new_segs.append((sid, a, b, p.get("from_stop"), p.get("to_stop"), p.get("length_m"),
-                                 json.dumps(f["geometry"]["coordinates"]), p.get("free_flow_kmph"),
-                                 None, 0, now))
-                self.known_segments.add(sid)
-            if p.get("speed_kmph_now") is None:
-                continue
+            if sid not in self.known_segments or p.get("speed_kmph_now") is None:
+                continue     # only the roads of the Old Head Post Office routes (and the corridor)
             rows.append((sid, src_ts, now, p.get("speed_kmph_now"), p.get("buses_last_hour"),
                          p.get("speed_kmph_typical"), p.get("free_flow_kmph"), p.get("congestion")))
         before = self.conn.total_changes
-        self.conn.executemany("INSERT OR IGNORE INTO segments VALUES(?,?,?,?,?,?,?,?,?,?,?)", new_segs)
         self.conn.executemany("INSERT OR IGNORE INTO segment_obs VALUES(?,?,?,?,?,?,?,?)", rows)
         stored = self.conn.total_changes - before
         try:

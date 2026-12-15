@@ -184,7 +184,6 @@ select:disabled{opacity:.55;cursor:not-allowed}
 /* routes, live */
 .side-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .side-head h3{margin:0}
-.scope button{min-height:36px;font-size:14px}
 #side-table td.rt{white-space:normal}
 #side-table td.rt .rb{margin-right:6px}
 #side-table td small{display:block;color:var(--muted);font-size:12px;font-weight:400}
@@ -207,18 +206,5 @@ tbody tr.on:hover td{background:var(--select)}
 .rc-grid .stk .sx{white-space:normal;flex-wrap:wrap}
 .rc-grid .stk>.sx>b{font-size:17px}
 .rc-sec{margin-top:10px}
-.busids{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.busid{min-height:30px;padding:0 7px;font-size:12.5px;font-weight:400;border-color:var(--line);cursor:pointer;letter-spacing:.02em}
-.busid.inc{font-weight:800;border-color:var(--axis)}
-.busid.me{background:var(--pressed);color:var(--pressed-ink);border-color:var(--pressed)}
 .rc-stops summary{min-height:36px}
-.fleet tbody.grp tr.gh td{background:var(--plane);white-space:normal;padding:9px 8px;border-bottom-color:var(--axis)}
-.fleet tr.gh td>*{margin-right:8px;vertical-align:middle}
-.fleet tr.gh .od{font-weight:700}
-.fleet tr.gh .gsum{color:var(--muted);font-size:13px}
-.fleet tr.gh[tabindex]{cursor:pointer}
-.fleet tr.gh[tabindex]:hover td{background:var(--select)}
-.fleet tbody.grp+tbody.grp tr.gh td{border-top:10px solid var(--bg)}
-.fleet td.id{font-weight:700;letter-spacing:.02em}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.fleet tr.gh{display:block}.fleet tr.gh td{display:block;padding-inline-start:8px}.fleet tr.gh td::before{display:none}}

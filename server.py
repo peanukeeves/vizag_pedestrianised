@@ -10,6 +10,7 @@ browser requests from other sites).
 """
 import argparse
 import csv
+import hashlib
 import io
 import json
 import sqlite3
@@ -71,7 +72,7 @@ def live():
             c = conn()
             for r in c.execute("SELECT vehicle_id, delay_s FROM bus_obs WHERE fix_ts > ? AND delay_s IS NOT NULL",
                                (int(time.time()) - 900,)):
-                delays[r[0]] = r[1]
+                delays[r[0]] = r[1]   # keyed by the feed's trip id; not sent to the page
         except (FileNotFoundError, sqlite3.Error):
             pass
         newest = {}
@@ -84,13 +85,16 @@ def live():
         for b in newest.values():
             trip_id, duty = feeds.split_vehicle_id(b["id"])
             rid = trips.get(trip_id)
-            code, name = routes.get(rid, (None, None))
+            if rid not in routes:          # not on an Old Head Post Office route
+                continue
+            code, name = routes[rid]
             has_prev = b.get("pt") and 20 <= b["t"] - int(b["pt"]) <= 900
             inside, towards = cor.classify(b["lat"], b["lon"], b.get("plat") if has_prev else None,
                                            b.get("plon") if has_prev else None)
-            out.append({"id": b["id"], "reg": b.get("veh"), "route": code or duty, "route_name": name,
-                        "route_id": rid, "shape": shapes.get(trip_id),
-                        "service": b.get("type"), "depot": b.get("depot"), "lat": b["lat"], "lon": b["lon"],
+            # No registration, depot or trip id: the page works by route. 'k' only tells this
+            # bus's readings apart from the others' for the live stress (it changes every trip).
+            out.append({"k": hashlib.sha1(b["id"].encode()).hexdigest()[:12], "route": code, "route_name": name,
+                        "route_id": rid, "shape": shapes.get(trip_id), "lat": b["lat"], "lon": b["lon"],
                         "speed": b.get("spd") if has_prev else None, "fix": b["t"],
                         "delay_min": round(delays[b["id"]] / 60, 1) if b["id"] in delays else None,
                         "in_corridor": inside, "towards": towards})
@@ -101,11 +105,15 @@ def live():
 def live_roads():
     def load():
         _, _, doc = feeds.traffic_speeds(config.VIZAG_BBOX, when="now")
+        try:
+            mine = {r[0] for r in conn().execute("SELECT segment_id FROM segments")}
+        except (FileNotFoundError, sqlite3.Error):
+            mine = set()
         feats = []
         for f in doc.get("features", []):
             p = f["properties"]
-            if p.get("speed_kmph_now") is None:
-                continue
+            if p.get("speed_kmph_now") is None or (mine and p["id"] not in mine):
+                continue     # roads used by the Old Head Post Office routes only
             feats.append({"type": "Feature", "geometry": f["geometry"],
                           "properties": {k: p.get(k) for k in ("id", "from_stop", "to_stop", "speed_kmph_now",
                                                                 "buses_last_hour", "speed_kmph_typical",

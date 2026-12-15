@@ -86,9 +86,13 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
     routes = {r["route_id"]: r for r in _rows(zf, "routes.txt")}
     trips = {}
     for r in _rows(zf, "trips.txt"):
-        if r["trip_id"] in trip_stops:
+        if r["trip_id"] in trip_stops and r["route_id"] in routenames.KEEP:   # the Old Head Post Office routes only
             trips[r["trip_id"]] = r
-    log(f"  {len(vizag_stops)} stops and {len(trips)} trips touch Visakhapatnam")
+    kept = {t["route_id"] for t in trips.values()}
+    log(f"  {len(trips)} trips on {len(kept)} of the {len(routenames.KEEP)} Old Head Post Office routes")
+    if len(kept) < len(routenames.KEEP):
+        log(f"  WARNING: not in this timetable: {', '.join(sorted(routenames.KEEP - kept))} "
+            "(renamed? update vizbus/routenames.py)")
 
     # Road segments + 7-day typical speed by hour, from the traffic API.
     log("Fetching road segments and 7-day hourly profiles from the traffic API ...")
@@ -173,8 +177,8 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
         conn.executemany("INSERT INTO route_shapes VALUES(?,?,?,?,?,?)", shape_rows)
         conn.execute("DELETE FROM trip_shapes")
         conn.executemany("INSERT INTO trip_shapes VALUES(?,?)", trip_rows)
-        n_fit = routenames.apply_lines(conn)
-        log(f"  {len(shape_rows)} route lines ({n_fit} traced from the buses)")
+        n_src = routenames.apply_lines(conn)
+        log(f"  {len(shape_rows)} route lines: " + ", ".join(f"{n} from {k}" for k, n in sorted(n_src.items())))
 
         conn.execute("DELETE FROM routes")
         used_routes = {t["route_id"] for t in trips.values()}
@@ -185,6 +189,7 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
                          (rid, r.get("route_short_name"), r.get("route_long_name"), scope, category,
                           tpd, corridor_trips.get(rid, 0)))
         routenames.apply_routes(conn)        # the numbers on the buses and on Google Maps
+        routenames.restrict(conn)            # and the roads only other routes use
         from .db import set_meta
         set_meta(conn, "static_built", now)
         set_meta(conn, "segment_profiles_updated", now)

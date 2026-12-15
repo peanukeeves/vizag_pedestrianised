@@ -1,12 +1,13 @@
 # vizag_pedestrianised
 
-**Bus stress on the Poorna Market – Old Post Office corridor, Visakhapatnam.**
+**Route stress on the 14 bus routes from Old Head Post Office, Visakhapatnam.**
 
-A collector, a database and a dashboard for the city buses on the Poorna Market –
-Old Post Office corridor in Visakhapatnam. It records every APSRTC bus in the city
-once a minute: where it is, how fast it moves, what kind of bus it is, which route
-it runs and how late it is. Leave it running for a month, and the heat maps show
-which buses are most stressed in the corridor, by hour and by day.
+A collector, a database and a dashboard for the city bus routes that start at Old Head Post
+Office and use the Poorna Market – Old Post Office corridor: 5, 5S, 5V, 6D, 25E, 25P, 48A, 52D,
+52V/G, 60, 60C, 60H, APSRTC and Apsrtc. Once a minute it records where each of their buses is,
+how fast it moves and how late it is, and pools the readings by route. Leave it running for a
+month, and the heat maps show which routes are most stressed in the corridor, by hour and by day.
+Everything is by route: individual buses are not shown, and every other route is left out.
 
 ![dashboard](docs/dashboard.png)
 
@@ -17,7 +18,7 @@ which buses are most stressed in the corridor, by hour and by day.
 It refreshes on its own. Buses and road speeds update every 30 seconds, read by the browser straight
 from the APSRTC GTFS-Realtime feeds and the reclaim.city traffic API (both allow this). The heat tables
 use everything the GitHub Actions collector has gathered, rebuilt about every 10 minutes and pushed to the
-`site-data` branch. The date, day, hour, direction and bus-type filters and the CSV downloads need the
+`site-data` branch. The date, day, hour and direction filters and the CSV downloads need the
 local version below, which has a server.
 
 How it is published: `.github/workflows/pages.yml` runs `make_site.py` whenever the page changes and
@@ -40,10 +41,9 @@ Options: `--offline` (skip the download), `--no-browser`, `--port N`.
 
 | | |
 |---|---|
-| **Live map, by route** | The routes through the corridor as solid lines along the roads in each route's colour, with their stops, and the buses on them as dots (or coloured by speed: darker = slower). Click a line, a bus, or a route anywhere on the page (or pick one in the **Route** filter) for the route card: the route number with its origin and terminal stops, the buses running on it now, and its live stress, then its bus IDs and stops. Beside the map, **Routes running now** lists every route with buses out, with bus count and live stress (corridor routes, or all routes in the city). Road speeds over the last hour (off by default) and a red heat-grid layer from your collected data. |
-| **Every bus, sorted into routes** | Every bus running now, grouped under its route: bus ID (registration), type, depot, speed, delay, where it is heading and whether it is in the corridor. |
-| **Which routes are most stressed** | Routes (or bus type, depot, direction) down the side, the 24 hours across. Coloured by stress index, speed, crawling share, delay or buses seen. Choosing a route anywhere on the page highlights it here and shows it day by day below; locally the heat grid also narrows to it. |
-| **Routes** | The timetabled routes that use the corridor, with buses running now, live stress, stress over everything collected, trips a day and fixes collected. Each route keeps one colour on the map and in every table; click one to show it. |
+| **Live map, by route** | The 14 routes as lines along the roads (OpenStreetMap route relations where OSM has them), with their stops, coloured by route or by live stress. Click a line or a route anywhere on the page (or pick one in the **Route** filter) for the route card: the route number with its origin and terminal stops, how many buses are running on it now, its live stress, what has been collected for it, where its line comes from, and its stops. Beside the map, all 14 routes, most stressed first, with buses running and live stress. Road speeds over the last hour (off by default) and a red heat-grid layer from your collected data. |
+| **Which routes are most stressed** | Routes (or direction) down the side, the 24 hours across. Coloured by stress index, speed, crawling share, delay or bus trips seen. Choosing a route anywhere on the page highlights it here and shows it day by day below; locally the heat grid also narrows to it. |
+| **Routes** | The 14 routes, with buses running now, live stress, stress over everything collected, trips a day, where the map line comes from and readings collected. Each route keeps one colour on the map and in every table; click one to show it. |
 | **Day by day** | Dates down, hours across, for the whole corridor or the row you clicked. |
 | **7-day baseline** | The traffic API's own typical speed for each corridor road at each hour, over the last 7 days. It works from the first minute, before you have collected anything. |
 | **Database** | One SQLite file (`data/vizag_bus.sqlite`) that you can open in Python, DB Browser for SQLite, QGIS, Excel (via CSV) and other tools. |
@@ -125,19 +125,20 @@ a day. To save data, raise the `POLL_*` intervals in `vizbus/config.py`.
 
 | Source | How often | What it gives |
 |---|---|---|
-| `maps.reclaim.city/apsrtc/live/vehicles.json` | 60 s | Every APSRTC bus: position, speed since the previous GPS fix, bus type (City Ordinary, Metro Express, Green Metro AC …), depot, registration |
+| `maps.reclaim.city/apsrtc/live/vehicles.json` | 60 s | APSRTC bus positions; only buses on one of the 14 routes are kept: position, speed since the previous GPS fix, route, trip |
 | `maps.reclaim.city/apsrtc/rt/trip_updates.pb` | 3 min | Delay against the timetable, next stop |
 | `maps.reclaim.city/apsrtc/rt/vehicle_positions.pb` | 5 min | GTFS-Realtime positions; stored instead of vehicles.json if that fails for over 3 minutes |
 | `api.reclaim.city/traffic/v1/andhra-pradesh/speeds` | 5 min | Median bus speed over the last hour on each stop-to-stop road in the city, its typical speed and free-flow speed |
 | `api.reclaim.city/traffic/v1/andhra-pradesh` | 5 min | City-wide median bus speed |
 | `India_GTFS/andhra-pradesh/apsrtc.zip` | once | Routes, trips, stops and route shapes, so a live bus maps to its route and its line on the map |
 
-Only buses inside greater Visakhapatnam are stored (box in `vizbus/config.py`). Docs for
+Only buses on the 14 routes, inside greater Visakhapatnam, are stored (box in `vizbus/config.py`), and only
+road speeds on the roads those routes use. Docs for
 every source: <https://api.reclaim.city/docs/>.
 
 ### Tables
 
-- `bus_obs`: one row per bus per GPS fix. Columns: route, bus type, depot, position, speed, delay, `in_corridor`, `corridor_dir` (heading to Old Post Office or Poorna Market), `at_terminus`, and the heat-grid `cell`.
+- `bus_obs`: one row per bus per GPS fix, on the 14 routes only. Columns: route, position, speed, delay, `in_corridor`, `corridor_dir` (heading to Old Post Office or Poorna Market), `at_terminus`, and the heat-grid `cell`. A bus's registration and trip are erased once it has been quiet for 12 hours (see below).
 - `segment_obs`: road speeds from the traffic API every 5 minutes.
 - `city_speed`: city-wide median bus speed.
 - `polls`: every request, its result and its size, so gaps in collection are visible.
@@ -155,7 +156,7 @@ GROUP BY route_code ORDER BY mean_kmph;
 
 ## The stress index
 
-For each group of buses and hour, from fixes inside the corridor:
+For each route (or direction) and hour, from the fixes of all its buses inside the corridor:
 
 ```
 stress = 100 × (0.5 × slowdown + 0.3 × crawling share + 0.2 × lateness)
@@ -188,12 +189,33 @@ The collector picks up the new corridor the next time it starts.
 
 ```bash
 python analyze.py                                   # coverage + most stressed routes
-python analyze.py --group service                   # by bus type
-python analyze.py --group bus --top 30              # single buses (registration)
+python analyze.py --group direction                 # by direction along the corridor
 python analyze.py --days weekdays --hour-from 8 --hour-to 11
 python analyze.py --direction "Old Post Office"
 python analyze.py --csv out/                        # CSVs for Excel / QGIS
 ```
+
+## Keeping the data to the 14 routes
+
+`prune_data.py` applies two rules, to the database and (with `--shards`) to a checkout of the
+`data` branch:
+
+1. Readings from buses on any other route, and road speeds on roads none of the 14 routes use,
+   are deleted.
+2. A bus that has not reported for more than 12 hours is forgotten: its registration and trip
+   id are erased from every reading it sent, and its id is replaced by an anonymous token. The
+   readings themselves stay, as route data (route, time, place, speed, delay), so route
+   stress history is kept.
+
+```bash
+python prune_data.py                       # data/vizag_bus.sqlite
+python prune_data.py --shards data/shards  # also rewrite the shard files (then commit and push them)
+python prune_data.py --hours 24            # a different cut-off
+```
+
+It runs by itself: the GitHub Actions collector prunes the `data` branch every hour before it
+pushes, and `build_db.py` prunes the database after loading new shards. Readings in older
+commits of the `data` branch's history are not rewritten.
 
 ## Things to know about the data
 
@@ -204,25 +226,36 @@ python analyze.py --csv out/                        # CSVs for Excel / QGIS
   Office. Fixes within 150 m of a trip's first or last stop are left out of the stress figures.
   For buses not in the timetable, the radius applies around any major terminus.
 - **Route versus duty code.** The code inside a live bus id (e.g. `M010`) is a duty/schedule
-  code. The timetable maps it to the route the bus runs (e.g. `A011`). About 30% of Vizag buses,
-  including most Green Metro AC electric buses, run trips the timetable doesn't list. They
-  appear under their duty code, marked "not in timetable".
+  code. The timetable maps it to the route the bus runs (e.g. `A011`). A bus on a trip the
+  timetable doesn't list cannot be put on a route, so it is left out.
 - **Public route numbers.** The timetable only has APSRTC's internal codes (`A011`, `A232` …).
   The routes that serve Old Head Post Office go by their public numbers instead, the ones on
   the buses and on Google Maps' "Old Head Post Office" stop: 5, 5S, 5V, 6D, 25E, 25P, 48A,
-  52D, 52V/G, 60, 60C and 60H. Each was matched by departure time (Google's departures from
+  52D, 52V/G, 60, 60C, 60H, APSRTC and Apsrtc. Each was matched by departure time (Google's departures from
   the stop leave at the same minutes, to the same places, as the timetable's trips), e.g.
   `A011` is 52D to Ravindranagar and `A232` is 60C to Arilova Colony. Where one number covers
   two timetable routes (60 to Simhachalam and to Simhachalam Depot; 52V/G to Sagarnagar and to
   Gollala Endada), they show as one route with both destinations. The list, with sources, is
   in `vizbus/routenames.py`; data collected before the rename is relabelled when it is loaded.
-  `CH01` (Waltair Depot) and `GC21` (Venkojipalem), which Google shows with no number, and
-  routes that do not serve the stop keep their APSRTC code.
-- **Route lines from the buses.** The timetable gives each route only 6–15 timing points, so a
-  line drawn through them guesses the roads in between. The Old Head Post Office routes are
-  drawn instead along the roads their own buses were seen driving: a well-covered trip in each
-  direction, map-matched to OpenStreetMap with Valhalla (`fit_route_lines.py`, saved in
-  `vizbus/route_lines.json`) and checked by eye against Google Maps' line for the same route.
+  Google lists two routes there with no number, as "APSRTC" and "Apsrtc": `GC21` (to
+  Venkojipalem and RTC Complex) and `CH01` (to Waltair Depot), matched the same way.
+- **Route lines from OpenStreetMap.** The timetable gives each route only 6–15 timing points, so a
+  line drawn through them guesses the roads in between. Each route direction is drawn instead from
+  the first of:
+  1. its OpenStreetMap route relation (see the
+     [Visakhapatnam APSRTC bus routes](https://wiki.openstreetmap.org/wiki/Visakhapatnam_APSRTC_Bus_Routes)
+     wiki page), drawn as mapped, even where incomplete; where OSM has only the other direction,
+     that one reversed. OSM has 25P (inbound only), 48A (inbound stops about 5 km short of
+     Madhavadhara), 52D, 60C, 60H (as "6H", ending about 4 km short of Old Post Office) and
+     APSRTC (as "14", Old Post Office – Venkojipalem). `fetch_osm_lines.py` downloads them into
+     `vizbus/osm_lines.json`;
+  2. the roads the route's own buses were seen driving, map-matched to OpenStreetMap with Valhalla
+     (`fit_route_lines.py`, saved in `vizbus/route_lines.json`): 5, 5S, 5V, 6D, 25E, 52V/G, 60;
+  3. the timetable's own shape (Apsrtc / `CH01`).
+
+  The route card on the dashboard says which, with a link to the OSM relation. Route lines and
+  map tiles © OpenStreetMap contributors, under the
+  [Open Database License](https://www.openstreetmap.org/copyright).
 - **Stop position fix.** The timetable puts Old Head Post Office about 2.4 km south of where
   buses actually stop. The collector uses the traffic API's position, which comes from the
   buses themselves.
@@ -236,5 +269,5 @@ python analyze.py --csv out/                        # CSVs for Excel / QGIS
 python -m pytest tests
 ```
 
-The tests cover the corridor geometry, the stress index, the heat-map aggregates, the public
-route numbers and traced lines, and the shard export/import that carries the GitHub Actions data into SQLite.
+The tests cover the corridor geometry, the stress index, the heat-map aggregates, the 14
+routes and their lines (OpenStreetMap first), the pruning rules, and the shard export/import that carries the GitHub Actions data into SQLite.

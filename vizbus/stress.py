@@ -28,8 +28,8 @@ SQL_DATE = f"date(fix_ts + {IST}, 'unixepoch')"
 SQL_HOUR = f"CAST(((fix_ts + {IST}) % 86400) / 3600 AS INTEGER)"
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-GROUPS = {"route": "route_code", "service": "service", "bus": "reg", "depot": "depot",
-          "direction": "corridor_dir"}
+# Route-level only: no grouping by individual bus, depot or bus type.
+GROUPS = {"route": "route_code", "direction": "corridor_dir"}
 METRICS = ("stress", "speed", "crawl", "delay", "buses", "fixes")
 
 
@@ -52,7 +52,8 @@ def stress_index(median_speed, crawl_share, median_delay_min, free_flow):
 
 
 def summarize(rows, free_flow):
-    """rows: dicts with speed_kmph, delay_s, reg."""
+    """rows: dicts with speed_kmph, delay_s, vehicle_id. 'buses' counts bus trips (a trip run on
+    the route), not individual buses."""
     speeds = [r["speed_kmph"] for r in rows if r["speed_kmph"] is not None]
     delays = [r["delay_s"] / 60 for r in rows if r["delay_s"] is not None]
     n = len(speeds)
@@ -62,7 +63,7 @@ def summarize(rows, free_flow):
     stress, comps = stress_index(med, crawl, dmed, free_flow)
     return {
         "fixes": n,
-        "buses": len({r["reg"] for r in rows}),
+        "buses": len({r["vehicle_id"] for r in rows}),
         "speed": round(med, 1) if med is not None else None,
         "crawl": round(100 * crawl, 1) if crawl is not None else None,
         "delay": round(dmed, 1) if dmed is not None else None,
@@ -90,16 +91,10 @@ def _where(f):
         w.append(f"{SQL_HOUR} >= ?"); a.append(int(f["hour_from"]))
     if f.get("hour_to") not in (None, ""):
         w.append(f"{SQL_HOUR} <= ?"); a.append(int(f["hour_to"]))
-    if f.get("service"):
-        w.append("service = ?"); a.append(f["service"])
     if f.get("route"):
         w.append("route_code = ?"); a.append(f["route"])
     if f.get("direction"):
         w.append("corridor_dir = ?"); a.append(f["direction"])
-    if f.get("bus"):
-        w.append("reg = ?"); a.append(f["bus"])
-    if f.get("depot"):
-        w.append("depot = ?"); a.append(f["depot"])
     return w, a
 
 
@@ -109,7 +104,7 @@ def corridor_rows(conn, f=None, include_terminus=False):
     w.append("in_corridor = 1")
     if not include_terminus:
         w.append("COALESCE(at_terminus, 0) = 0")
-    sql = (f"SELECT fix_ts, reg, route_code, route_id, service, depot, corridor_dir, speed_kmph, delay_s, "
+    sql = (f"SELECT fix_ts, vehicle_id, route_code, route_id, corridor_dir, speed_kmph, delay_s, "
            f"{SQL_DATE} AS d, {SQL_HOUR} AS h FROM bus_obs WHERE {' AND '.join(w)}")
     return [dict(r) for r in conn.execute(sql, a)]
 
@@ -152,8 +147,8 @@ def _label(group, key, labels):
 # --- heat maps -----------------------------------------------------------------------
 
 def group_by_hour(conn, f):
-    """Rows = buses grouped (route / service / bus / depot / direction),
-    columns = IST hour of day. The 'which buses are most stressed' map."""
+    """Rows = routes (or directions), columns = IST hour of day. The 'which routes are most
+    stressed' map."""
     group = f.get("group", "route")
     col = GROUPS.get(group, "route_code")
     rows = corridor_rows(conn, f)
@@ -168,7 +163,7 @@ def group_by_hour(conn, f):
         total = summarize(all_rows, ff)
         out.append({
             "key": key, "label": _label(group, key, labels),
-            "service": statistics.mode([x["service"] for x in all_rows]) if all_rows else None,
+            "service": labels.get(key, {}).get("category") if group == "route" else None,
             "total": total,
             "cells": {h: summarize(v, ff) for h, v in hours.items()},
         })
@@ -180,7 +175,7 @@ def group_by_hour(conn, f):
 
 def day_by_hour(conn, f):
     """Rows = IST dates, columns = hours, for the whole corridor (or the
-    filtered route / service / direction). The 'day by day' map."""
+    filtered route / direction). The 'day by day' map."""
     rows = corridor_rows(conn, f)
     ff, basis = free_flow(conn, corridor_rows(conn))
     buckets = defaultdict(lambda: defaultdict(list))
@@ -206,7 +201,7 @@ def grid(conn, f):
         w.append("lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?")
         a += [min_lat, max_lat, min_lon, max_lon]
     min_n = int(f.get("min_n") or config.MIN_OBS_PER_CELL)
-    sql = (f"SELECT cell, COUNT(*) n, COUNT(DISTINCT reg) buses, AVG(speed_kmph) v, "
+    sql = (f"SELECT cell, COUNT(*) n, COUNT(DISTINCT vehicle_id) buses, AVG(speed_kmph) v, "
            f"AVG(CASE WHEN speed_kmph < {config.CRAWL_KMPH} THEN 1.0 ELSE 0 END) crawl, "
            f"AVG(delay_s) / 60.0 delay FROM bus_obs WHERE {' AND '.join(w)} GROUP BY cell HAVING n >= ?")
     ff, basis = free_flow(conn)
@@ -250,12 +245,9 @@ def baseline(conn):
 
 def coverage(conn):
     one = conn.execute(
-        f"SELECT MIN(fix_ts) a, MAX(fix_ts) b, COUNT(*) n, SUM(in_corridor) c, COUNT(DISTINCT reg) buses, "
+        f"SELECT MIN(fix_ts) a, MAX(fix_ts) b, COUNT(*) n, SUM(in_corridor) c, COUNT(DISTINCT vehicle_id) buses, "
         f"COUNT(DISTINCT {SQL_DATE}) days FROM bus_obs").fetchone()
     dates = [r[0] for r in conn.execute(f"SELECT DISTINCT {SQL_DATE} FROM bus_obs ORDER BY 1")]
-    services = [r[0] for r in conn.execute(
-        "SELECT service FROM bus_obs WHERE in_corridor=1 AND service IS NOT NULL "
-        "GROUP BY service ORDER BY COUNT(*) DESC")]
     polls = {}
     for r in conn.execute("SELECT source, SUM(ok) ok, COUNT(*) n, MAX(ts) last FROM polls "
                           "WHERE ts > (SELECT MAX(ts) FROM polls) - 3600 GROUP BY source"):
@@ -263,7 +255,7 @@ def coverage(conn):
     started = conn.execute("SELECT value FROM meta WHERE key='collection_started'").fetchone()
     stalls = upstream_stalls(conn)
     return {"first_fix": one["a"], "last_fix": one["b"], "fixes": one["n"], "corridor_fixes": one["c"] or 0,
-            "buses": one["buses"], "days": one["days"], "dates": dates, "services": services,
+            "buses": one["buses"], "days": one["days"], "dates": dates,
             "polls_last_hour": polls, "collection_started": int(started[0]) if started else None, "stalls": stalls}
 
 

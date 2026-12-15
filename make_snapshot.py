@@ -14,8 +14,8 @@ from pathlib import Path
 from vizbus import config
 
 HERE = Path(__file__).resolve().parent
-GROUPS = {"route": None, "service": None, "bus": 60, "depot": None, "direction": None}   # group -> row cap for day views
-PARAM = {"route": "route", "service": "service", "bus": "bus", "depot": "depot", "direction": "direction"}
+GROUPS = {"route": None, "direction": None}   # group -> row cap for day views
+PARAM = {"route": "route", "direction": "direction"}
 
 
 def main():

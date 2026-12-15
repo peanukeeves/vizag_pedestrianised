@@ -169,8 +169,8 @@
   }
 
   // ---------- live buses ----------
-  const fixes = new Map();            // registration -> {last, prev}: two most recent distinct GPS fixes seen in this tab
-  let delays = { at: 0, map: new Map() }, liveCache = null, corridor = null;
+  const fixes = new Map();            // feed vehicle -> {last, prev}: two most recent distinct GPS fixes seen in this tab
+  let delays = { at: 0, map: new Map() }, liveCache = null, corridor = null, keyN = 0;
   async function loadDelays() {
     if (Date.now() - delays.at < 150000) return;
     delays.at = Date.now();
@@ -202,16 +202,18 @@
     for (const { ent, v, reg, t } of newest.values()) {
       const id = v.veh?.id || ent.id;
       const tripId = v.trip?.trip_id || (/^\d+_/.test(id) ? id.slice(id.indexOf('_') + 1) : id);
-      const [code, name] = lk.routes[v.trip?.route_id] || [tripId.split('_')[0], null];
-      const [service, depot] = lk.fleet[reg] || [null, null];
+      if (!lk.routes[v.trip?.route_id]) continue;    // not on an Old Head Post Office route
+      const [code, name] = lk.routes[v.trip.route_id];
       const h = fixes.get(reg) || {};
       if (!h.last || t > h.last.t) { h.prev = h.last; h.last = { lat: v.pos.lat, lon: v.pos.lon, t }; fixes.set(reg, h); }
       const prev = h.prev && t - h.prev.t <= 900 ? h.prev : null;
       const kmph = v.pos.spd != null ? Math.round(v.pos.spd * 36) / 10 : null;
       const inside = corridor.contains(v.pos.lat, v.pos.lon);
       const d = delays.map.get(id);
-      buses.push({ id, reg, route: code, route_name: name, route_id: v.trip?.route_id || null,
-        shape: (lk.trip_shapes || {})[tripId] || null, service, depot, lat: v.pos.lat, lon: v.pos.lon, speed: kmph, fix: t,
+      // No registration, depot or trip id: the page works by route. 'k' only tells readings of different buses apart.
+      if (!h.k) h.k = `b${++keyN}`;
+      buses.push({ k: h.k, route: code, route_name: name, route_id: v.trip.route_id,
+        shape: (lk.trip_shapes || {})[tripId] || null, lat: v.pos.lat, lon: v.pos.lon, speed: kmph, fix: t,
         delay_min: d != null ? Math.round(d / 6) / 10 : null, in_corridor: inside,
         towards: inside ? corridor.towards(v.pos.lat, v.pos.lon, prev, v.pos.brg, kmph) : null });
     }
@@ -227,14 +229,15 @@
     const r = await real(`${ROADS_URL}?bbox=${lk.vizag_bbox.map(x => x.toFixed(5)).join(',')}&when=now`, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`traffic API HTTP ${r.status}`);
     const doc = await r.json();
-    const features = (doc.features || []).filter(f => f.properties?.speed_kmph_now != null)
+    const mine = new Set(lk.segments || []);    // roads used by the Old Head Post Office routes
+    const features = (doc.features || []).filter(f => f.properties?.speed_kmph_now != null && (!mine.size || mine.has(f.properties.id)))
       .map(f => ({ type: 'Feature', geometry: f.geometry, properties: Object.fromEntries(KEEP.map(k => [k, f.properties[k] ?? null])) }));
     return { type: 'FeatureCollection', freshness: doc.freshness, features };
   }
 
   // ---------- answer the page's /api/ calls ----------
   const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
-  const SEL = ['route', 'service', 'bus', 'depot', 'direction'];
+  const SEL = ['route', 'direction'];
   window.fetch = async (url, opts) => {
     const s = String(url);
     if (!s.startsWith('/api/')) return real(url, opts);
@@ -248,7 +251,7 @@
         const days = await data('days'), k = SEL.find(x => q.get(x));
         const d = k ? days[`${k}:${q.get(k)}`] : days.all;
         if (!d && k === 'route') return reply({ columns: [...Array(24).keys()], rows: [], fixes: 0 });   // every route with fixes is kept: none yet
-        return d ? reply(d) : reply({ error: 'no day-by-day view for that row on this site (only the most stressed rows are kept)' }, 404);
+        return d ? reply(d) : reply({ error: 'no day-by-day view for that row on this site' }, 404);
       }
       const name = { '/api/coverage': 'coverage', '/api/corridor': 'corridor', '/api/baseline': 'baseline', '/api/heat/grid': 'grid' }[p];
       return name ? reply(await data(name)) : reply({ error: 'not available on this site' }, 404);
@@ -256,11 +259,11 @@
   };
 
   addEventListener('DOMContentLoaded', () => {
-    for (const id of ['f-dates', 'f-days', 'f-h1', 'f-h2', 'f-dir', 'f-svc']) { const e = document.getElementById(id); if (e) { e.disabled = true; e.title = 'Needs the local version (python start.py)'; } }
+    for (const id of ['f-dates', 'f-days', 'f-h1', 'f-h2', 'f-dir']) { const e = document.getElementById(id); if (e) { e.disabled = true; e.title = 'Needs the local version (python start.py)'; } }
     for (const id of ['csv-groups', 'csv-days']) { const e = document.getElementById(id); if (e) e.hidden = true; }
     const n = document.createElement('p');
     n.className = 'snapnote';
-    n.textContent = 'Live: buses and road speeds refresh every 30 seconds straight from the APSRTC feeds. The heat tables use everything collected so far and refresh about every 10 minutes. The Route filter works here; the date, day, hour, direction and bus type filters and the CSV downloads need the local version (python start.py).';
+    n.textContent = 'Live: buses and road speeds refresh every 30 seconds straight from the APSRTC feeds. The heat tables use everything collected so far and refresh about every 10 minutes. The Route filter works here; the date, day, hour and direction filters and the CSV downloads need the local version (python start.py).';
     document.getElementById('filters').after(n);
   });
 })();

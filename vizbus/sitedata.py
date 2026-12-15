@@ -4,8 +4,8 @@ The Pages site has no server. Its live layers (buses, road speeds, delays) are r
 by the browser straight from the reclaim.city feeds, which allow it. Everything
 built from the collected data is written here as JSON files: the answers the local
 server's /api/ calls give with the default filters, a lookup the browser needs to
-label live buses (route codes, each bus's type and depot, each trip's route line)
-and the route lines with their stops.
+label live buses with their route (route codes and each trip's route line) and the
+route lines with their stops. Nothing in them names an individual bus.
 
 The collector (ci_collect.py) rebuilds these files at every export and force-pushes
 them to the `site-data` branch, one commit with no history, so the files stay small
@@ -18,11 +18,10 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import config, stress
+from . import config, routenames, stress
 from .geo import Corridor
 
-GROUPS = ("route", "service", "bus", "depot", "direction")
-DAY_ROWS_CAP = {"bus": 60}          # day-by-day views kept for the 60 most stressed buses only
+GROUPS = ("route", "direction")
 GRID_PAD_DEG = 0.012                # heat grid: the corridor and about 1.3 km around it
 
 
@@ -33,12 +32,10 @@ def corridor_doc():
 
 
 def lookup(conn):
-    """route_id -> [code, name], and bus registration -> [type, depot]."""
+    """route_id -> [code, name] for the routes covered (a live bus on any other route is left out)."""
     routes = {r[0]: [r[1], r[2]] for r in conn.execute("SELECT route_id, short_name, long_name FROM routes")}
-    fleet = {r[0]: [r[1], r[2]] for r in conn.execute(
-        "SELECT reg, service, depot, MAX(fix_ts) FROM bus_obs "
-        "WHERE reg IS NOT NULL AND service IS NOT NULL GROUP BY reg")}
-    return {"routes": routes, "fleet": fleet, "trip_shapes": trip_shapes(conn), "vizag_bbox": config.VIZAG_BBOX,
+    segments = [r[0] for r in conn.execute("SELECT segment_id FROM segments")]
+    return {"routes": routes, "segments": segments, "trip_shapes": trip_shapes(conn), "vizag_bbox": config.VIZAG_BBOX,
             "terminus_radius_m": config.TERMINUS_RADIUS_M}
 
 
@@ -54,25 +51,30 @@ def routes_geo(conn):
     """Every route line in Visakhapatnam with its stops in order.
 
     shapes: {shape_id: {route_id, line: [encoded polyline, ...], stops: [stop_id, ...],
-    trips_per_day, corridor}}; stops: {stop_id: [name, lat, lon]};
-    routes: {route_id: [code, name]}."""
+    trips_per_day, corridor, source}}; stops: {stop_id: [name, lat, lon]};
+    routes: {route_id: [code, name]}; codes: the route numbers covered, in order.
+    source says where a line comes from (OpenStreetMap relation, bus GPS or timetable)."""
     try:
         rows = conn.execute("SELECT shape_id, route_id, line, stop_ids, trips_per_day, corridor "
                             "FROM route_shapes").fetchall()
     except sqlite3.OperationalError:
         rows = []
+    try:
+        sources = json.loads(conn.execute("SELECT value FROM meta WHERE key='line_sources'").fetchone()[0])
+    except (TypeError, sqlite3.OperationalError, ValueError):
+        sources = {}
     shapes, used = {}, set()
     for sid, rid, line, stop_ids, tpd, corr in rows:
         ids = (stop_ids or "").split()
         used.update(ids)
         shapes[sid] = {"route_id": rid, "line": (line or "").split(), "stops": ids,
-                       "trips_per_day": tpd, "corridor": corr}
+                       "trips_per_day": tpd, "corridor": corr, "source": sources.get(sid)}
     stops = {}
     for sid, name, lat, lon in conn.execute("SELECT stop_id, name, lat, lon FROM stops"):
         if sid in used:
             stops[sid] = [name, round(lat, 5), round(lon, 5)]
     routes = {r[0]: [r[1], r[2]] for r in conn.execute("SELECT route_id, short_name, long_name FROM routes")}
-    return {"shapes": shapes, "stops": stops, "routes": routes}
+    return {"shapes": shapes, "stops": stops, "routes": routes, "codes": routenames.CODES}
 
 
 def build(conn, out_dir):
@@ -89,7 +91,7 @@ def build(conn, out_dir):
     groups, days = {}, {"all": stress.day_by_hour(conn, {})}
     for g in GROUPS:
         groups[g] = stress.group_by_hour(conn, {"group": g})
-        for r in groups[g]["rows"][:DAY_ROWS_CAP.get(g)]:
+        for r in groups[g]["rows"]:
             if r["key"] is not None:
                 days[f"{g}:{r['key']}"] = stress.day_by_hour(conn, {g: str(r["key"])})
     files["groups"], files["days"] = groups, days

@@ -74,11 +74,13 @@ def _columns(conn, table):
 
 def load_shards(conn, shards_dir, log=print):
     """Load every shard under shards_dir/raw that is not loaded yet. Duplicate
-    observations (same bus and GPS time, same road and feed time) are ignored."""
+    observations (same bus and GPS time, same road and feed time) are ignored, and so are
+    readings from routes other than the Old Head Post Office ones (routenames.KEEP)."""
     root = Path(shards_dir) / "raw"
     if not root.is_dir():
         raise SystemExit(f"{root} not found: point this at a checkout of the data branch")
     done = {r[0] for r in conn.execute("SELECT name FROM loaded_shards")}
+    segs = None
     totals, nfiles = {t: 0 for t in TABLES}, 0
     for path in sorted(root.rglob("*.csv.gz")):
         name = path.relative_to(root).as_posix()
@@ -89,21 +91,34 @@ def load_shards(conn, shards_dir, log=print):
             continue
         table = m.group(1)
         known = {c for c, _ in _columns(conn, table)}
+        segs = segs if table != "segment_obs" or segs is not None else \
+            {r[0] for r in conn.execute("SELECT segment_id FROM segments")}
         with gzip.open(path, "rt", encoding="utf-8", newline="") as fh:
             rd = csv.reader(fh)
             header = next(rd, None)
             if not header:
                 continue
             keep = [i for i, c in enumerate(header) if c in known and not (table == "polls" and c == "id")]
+            # only the Old Head Post Office routes, and road speeds on their roads (see prune.py)
+            wanted = None
+            if table == "bus_obs" and "route_id" in header:
+                ir = header.index("route_id")
+                wanted = lambda row: row[ir] in routenames.KEEP
+            elif table == "segment_obs" and segs and "segment_id" in header:
+                ig = header.index("segment_id")
+                wanted = lambda row: row[ig] in segs
             cols = [header[i] for i in keep]
             sql = f"INSERT OR IGNORE INTO {table} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})"
             before = conn.total_changes
-            conn.executemany(sql, ([(row[i] if row[i] != "" else None) for i in keep] for row in rd))
+            conn.executemany(sql, ([(row[i] if row[i] != "" else None) for i in keep] for row in rd
+                                   if wanted is None or wanted(row)))
             added = conn.total_changes - before
         conn.execute("INSERT OR REPLACE INTO loaded_shards VALUES(?,?,?)", (name, added, int(time.time())))
         totals[table] += added
         nfiles += 1
     if nfiles:
+        from .prune import prune_db
         routenames.apply_obs(conn)   # fixes collected before a route got its public number
+        prune_db(conn)               # buses quiet for 12 hours: forget which bus it was
     conn.commit()
     return nfiles, totals

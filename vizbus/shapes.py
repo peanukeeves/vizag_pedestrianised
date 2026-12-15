@@ -3,7 +3,7 @@ simplified and stored as encoded polylines, with the ordered stops of the
 trips that follow it."""
 import math
 
-from .geo import in_bbox
+from .geo import haversine_m, in_bbox
 
 SIMPLIFY_M = 6          # Douglas-Peucker tolerance, metres
 CLIP_PAD_DEG = 0.01     # keep a little of the road outside the city box
@@ -45,6 +45,10 @@ def decode(s, precision=5):
         lon += vals[1]
         pts.append((lat / f, lon / f))
     return pts
+
+
+def length_m(points):
+    return sum(haversine_m(a[0], a[1], b[0], b[1]) for a, b in zip(points, points[1:]))
 
 
 def simplify(points, tol_m=SIMPLIFY_M):

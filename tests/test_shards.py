@@ -1,12 +1,18 @@
 """Shard export / import. Run with:  python -m pytest tests"""
 import sqlite3
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from vizbus import db  # noqa: E402
 from vizbus.export import SHARD_RE, ShardWriter, load_shards  # noqa: E402
+
+
+# Recent times: loading shards forgets buses quiet for more than 12 hours (vizbus/prune.py).
+T0 = int(time.time()) // 60 * 60 - 7200
+RID = "ch01-old-head-post-office-waltair-depot"     # one of the 14 kept routes (public "Apsrtc")
 
 
 def fresh():
@@ -16,8 +22,8 @@ def fresh():
 
 
 def bus_row(i, fix, **kw):
-    r = dict(vehicle_id=f"10122026_A011_{i}_WALTAIR", fix_ts=fix, reg=f"AP31Z{i:04d}", trip_id=f"A011_{i}_WALTAIR",
-             route_id="a011-x", route_code="A011", service="CITY ORDINARY", depot="WALTAIR", lat=17.7 + i / 1e4,
+    r = dict(vehicle_id=f"10122026_CH01_{i}_WALTAIR", fix_ts=fix, reg=f"AP31Z{i:04d}", trip_id=f"CH01_{i}_WALTAIR",
+             route_id=RID, route_code="Apsrtc", service="CITY ORDINARY", depot="WALTAIR", lat=17.7 + i / 1e4,
              lon=83.29, bearing=0.0, speed_kmph=11.3, prev_lat=17.7, prev_lon=83.29, prev_ts=fix - 60, delay_s=None,
              next_stop_id=None, in_corridor=1, corridor_dir="Old Post Office", at_terminus=0, cell="29512_138820",
              seen_ts=fix + 5, source="vehicles.json")
@@ -35,10 +41,10 @@ def dump(conn, table, order):
 
 def test_shard_names_match_pattern(tmp_path):
     conn = fresh()
-    put(conn, "bus_obs", bus_row(1, 1796901000))
+    put(conn, "bus_obs", bus_row(1, T0))
     w = ShardWriter(conn, tmp_path)
     w.export()
-    put(conn, "bus_obs", bus_row(2, 1796901060))
+    put(conn, "bus_obs", bus_row(2, T0 + 60))
     w.export()  # same second: gets a numbered name
     names = sorted(p.name for p in tmp_path.rglob("*.csv.gz"))
     assert len(names) == 2 and all(SHARD_RE.match(n) for n in names), names
@@ -47,12 +53,12 @@ def test_shard_names_match_pattern(tmp_path):
 def test_roundtrip_is_exact_and_incremental(tmp_path):
     src = fresh()
     for i in range(1, 6):
-        put(src, "bus_obs", bus_row(i, 1796901000 + i * 60, delay_s=None if i % 2 else 1200,
+        put(src, "bus_obs", bus_row(i, T0 + i * 60, delay_s=None if i % 2 else 1200,
                                      speed_kmph=None if i == 3 else 4.5 + i))
-    put(src, "segment_obs", dict(segment_id="andhra-pradesh:1|2", source_ts=1796901300, fetched_ts=1796901310,
+    put(src, "segment_obs", dict(segment_id="andhra-pradesh:1|2", source_ts=T0 + 300, fetched_ts=T0 + 310,
                                   speed_now=11.0, buses_last_hour=7, speed_typical=13.0, free_flow=17.0, congestion=0.35))
-    put(src, "city_speed", dict(source_ts=1796901300, median_now=29.0))
-    src.execute("INSERT INTO polls(ts, source, ok, http, bytes, feed_ts, rows, error) VALUES(1796901310,'vehicles.json',1,200,2500,1796901300,5,NULL)")
+    put(src, "city_speed", dict(source_ts=T0 + 300, median_now=29.0))
+    src.execute(f"INSERT INTO polls(ts, source, ok, http, bytes, feed_ts, rows, error) VALUES({T0 + 310},'vehicles.json',1,200,2500,{T0 + 300},5,NULL)")
     src.commit()
 
     w = ShardWriter(src, tmp_path)
@@ -60,7 +66,7 @@ def test_roundtrip_is_exact_and_incremental(tmp_path):
     assert first == {"bus_obs": 5, "segment_obs": 1, "city_speed": 1, "polls": 1}
     assert w.export() == {}  # nothing new
 
-    put(src, "bus_obs", bus_row(6, 1796901500))
+    put(src, "bus_obs", bus_row(6, T0 + 500))
     assert w.export() == {"bus_obs": 1}  # only the new row
 
     dst = fresh()
@@ -80,8 +86,8 @@ def test_roundtrip_is_exact_and_incremental(tmp_path):
 
 def test_reload_adds_nothing_and_duplicates_are_ignored(tmp_path):
     src = fresh()
-    put(src, "bus_obs", bus_row(1, 1796901000))
-    src.execute("INSERT INTO polls(ts, source, ok) VALUES(1796901000, 'traffic.speeds', 1)")
+    put(src, "bus_obs", bus_row(1, T0))
+    src.execute(f"INSERT INTO polls(ts, source, ok) VALUES({T0}, 'traffic.speeds', 1)")
     w = ShardWriter(src, tmp_path)
     w.export()
     dst = fresh()
@@ -89,7 +95,7 @@ def test_reload_adds_nothing_and_duplicates_are_ignored(tmp_path):
     assert load_shards(dst, tmp_path, log=lambda m: None)[0] == 0  # already loaded
     # an overlapping run produces the same observation again: loaded once only
     dup = fresh()
-    put(dup, "bus_obs", bus_row(1, 1796901000))
+    put(dup, "bus_obs", bus_row(1, T0))
     (tmp_path / "raw" / "2099-01-01").mkdir(parents=True, exist_ok=True)
     ShardWriter(dup, tmp_path).export()
     load_shards(dst, tmp_path, log=lambda m: None)

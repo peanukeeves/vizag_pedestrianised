@@ -1,0 +1,117 @@
+{
+ "fetched": "2026-12-15",
+ "relations": {
+  "19176682": {
+   "from": "Madhavadhara",
+   "name": "48A: Madhavadhara \u2192 Old Post Office",
+   "osm_ref": "48A",
+   "route": "48A",
+   "runs": [
+    "o{gkBgpl{NjQA`KJhHpA`GZtKThPl@b@ArA]XyM\\eIo@y@?Sx@q@T@r@x@zG^l@_Pj@Cn@^nBbC^BHXGPrDbC|FnCh@^\\FR^fWrCdIjBhAb@~DcF|@iBnEdBr@Bn@SjAjBh@j@pG|CbCx@bB`AjAz@lMtL~@n@zAl@j\\|JjIrCnHzBfLlF|AjEpGrA"
+   ],
+   "to": "Old Post Office",
+   "version": 9
+  },
+  "19176683": {
+   "from": "Ratnagiri HB Colony",
+   "name": "25P: Ratnagiri HB Colony \u2192 Old Post Office",
+   "osm_ref": "25P",
+   "route": "25P",
+   "runs": [
+    "c~fkBspp{NeAsAgNaOq@eA}BqEmE}Ja@q@aA{@uAk@oCg@{U}B{AQiBc@c@SYq@Oq@[_E_@eBo@kAwAiAkAc@u@KsGWgTqAyI_AwPwC}Q{ByAa@_CsA}AeBoAwC}BaOs@sB}@{AwFcHwBgBmHyEsCoC{N}PwLaRw@w@eAm@_Ck@w@GcH?{AQuB_Ay@m@c@g@uCqGk@oB{BoUc@yBoA}BeAcAs@a@cBg@s@K}ACq@BiARiCv@uPrGsA`Ae@h@wD~GyFlG_BlAwAf@uAT_BB{AKmSwCgF]mBAuKRaK~@gEVyDGuKu@aAvMKz@e@pBSbC?|VIxB[pDaAvFm@rBwI~Q",
+    "c~fkBspp{NP`@vC`CvM`NzGtGtDpF|E`J~CxE|SnRd@V~GtB|Bh@d@@n@VhF`CfC~A`@PVANP?RtCv@|ClAbEhClEfBrBn@jGhApHtCr@Bn@SjAjBh@j@pG|CbCx@bB`AvAnAwAoAcBaAcCy@qG}Ci@k@kAkBo@Rs@CqHuCgHsAeHmCcEiC}CmAuCw@G_@OGOB",
+    "yvakBusl{N`M`L~@n@zAl@j\\|JjIrCnHzBfLlF|AjEpGrA"
+   ],
+   "to": "Old Post Office",
+   "version": 10
+  },
+  "19176684": {
+   "from": "Arilova Colony",
+   "name": "60C: Arilova Colony \u2192 Old Head Post Office",
+   "osm_ref": "60C",
+   "route": "60C",
+   "runs": [
+    "c~fkBspp{NeAsAgNaOq@eA}BqEmE}Ja@q@aA{@uAk@oCg@{U}B{AQiBc@c@SYq@Oq@M}BYuBe@sA]i@wAiAkAc@u@KsGWgTqAyI_AETOLCh@Oj@cAtAyBtDkA~Bs@jBiAxDNDaFxQkFn[{@jJ_BbLoAlMsAQEGyDK}EcB[?cCd@MLe@WqF_B_DCuLuAm@lFDVy@pFSpCkBhk@s@C",
+    "c~fkBspp{NP`@vC`CvM`NzGtGtDpF|E`J~CxE|SnRd@V~GtB|Bh@d@@n@VhF`CfC~A`@PVANP?RtCv@|ClAbEhClEfBrBn@jGhApHtCr@Bn@SjAjBh@j@pG|CbCx@bB`AjAz@lMtL~@n@zAl@j\\|JjIrCnHzBfLlF|AjEpGrA",
+    "gflkB_pm{Nf@F"
+   ],
+   "to": "Old Head Post Office",
+   "version": 13
+  },
+  "19176746": {
+   "from": "Old Post Office",
+   "name": "52D: Old Post Office \u2192 Ravindra Nagar",
+   "osm_ref": "52D",
+   "route": "52D",
+   "runs": [
+    "{y~jBy~j{NqGsAwCBcFc@qA[{BYcCKyVwI_G}AgNyEsGeD_FyEmAq@gT_IvCkLgAqB_@W_KuDkGiAqFkBoAk@cEiC}CmAuCw@UPSAK_@kDyB}EyB_Cc@qH{BqAWaLmKsBkBeAs@aBaBaD}EyHmNeCsCyJ}J{HoHq@U{@Ak@UaBMUI?uEkH{HkEaFaCyE{EwKgAsAy@c@qHq@wD}@oMmAiABkAOy@m@a@o@o@sGSeAUg@o@_As@k@qAq@s@KoGSkV_BoGq@cPuC}QsBc@Jk@f@aCrGWb@wErCyAjBWx@o@nC_@nCEpBFrAQjCMj@{@hBM`Cg@~Ei@bD]|D"
+   ],
+   "to": "Ravindra Nagar",
+   "version": 8
+  },
+  "19216317": {
+   "from": "Simhachalam Hill Top",
+   "name": "6H: Simhachalam Hill Top \u2192 Old Post Office",
+   "osm_ref": "6H",
+   "route": "60H",
+   "runs": [
+    "obmkBkmb{NsB_@WiCOUM?GFEj@Fj@GxDQl@[b@s@f@{@hAq@FqAk@gBaCuAeC}AsG{A}DkDyNy@qBwAmBSq@}@wFsAkEOaBUOgCAs@GaB{@cCs@sAcAQ[Aq@NqAWU_@L[rCLr@zDlDzCtBp@n@VjADv@Q|AArAN~CXbB`BbERz@El@eBnCEv@D\\XjAbBnE~E|NrBdF^l@j@d@@LWR{@BeFkCMB@\\xAjCSJ~AjDf@lDzEA",
+    "{cnkBgna{NdAjOvAxLv@rD\\lCfB~PjAlIvChJzF`J`JdLpDlD|EzDhDrBtFxD`M|GhDfA|M~CxI~CdCn@hBfAfBdCh@d@p@\\lCx@nAj@BLlDg@bDaAvEqBz@k@zCaDlF_HzAaCdFuJzA{Fp@mE`ByMdB{\\AYb@sC|@yD@QUm@@s@NQ~@WLYhByGfD{V`@oFbB{[f@gQt@_JXuHTqCtCgMbAqFbI_[`A}I~Gu`@|@oHfC{Np@wCdHuTlAkC"
+   ],
+   "to": "Old Post Office",
+   "version": 7
+  },
+  "19343768": {
+   "from": "Ravindra Nagar",
+   "name": "52D: Ravindra Nagar \u2192 Old Post Office",
+   "osm_ref": "52D",
+   "route": "52D",
+   "runs": [
+    "c~fkBspp{NeAsAgNaOq@eA}BqEmE}Ja@q@aA{@uAk@oCg@{U}B{AQiBc@c@SYq@Oq@[_E_@eBo@kAwAiAkAc@u@KsGWgTqAqHu@uEs@iKmBiR_CcBdFeAjCWb@wErCyAjBWx@o@nC_@nCEpBFrAQjCMj@{@hBM`Cg@~Ei@bD]|D",
+    "u|qkBgzv{NoMkBgF]mBAuKRaK~@gEVyDGuKu@aAvMKz@e@pBSbC?|VIxB[pDaAvFm@rBwI~Q",
+    "c~fkBspp{NP`@vC`CvM`NzGtGtDpF|E`J~CxE|SnRd@V~GtB|Bh@d@@n@VhF`CfC~A`@PVANP?RtCv@|ClAbEhClEfBrBn@jGhApHtCr@Bn@SjAjBh@j@pG|CbCx@bB`AvAnAwAoAcBaAcCy@qG}Ci@k@kAkBo@Rs@CqHuCgHsAeHmCcEiC}CmAuCw@G_@OGOB",
+    "yvakBusl{N`M`L~@n@zAl@j\\|JjIrCnHzBfLlF|AjEpGrA"
+   ],
+   "to": "Old Post Office",
+   "version": 9
+  },
+  "19343886": {
+   "from": "Old Head Post Office",
+   "name": "60C: Old Head Post Office \u2192 Arilova Colony",
+   "osm_ref": "60C",
+   "route": "60C",
+   "runs": [
+    "{y~jBy~j{NqGsAwCBcFc@qA[{BYcCKyVwI_G}AgNyEsGeD_FyEmAq@gT_IvCkLgAqB_@W_KuDkGiAqFkBoAk@cEiC}CmAuCw@UPSAK_@kDyB}EyB_Cc@qH{BqAWaLmKsBkBeAs@aBaBaD}EyHmNeCsCyJ}J{HoHq@U{@Ak@UaBMUI?uEkH{HkEaFaCyE{EwKgAsAy@c@qHq@wD}@oMmAiABkAOy@m@a@o@o@sGSeAUg@o@_As@k@qAq@s@KoGSyWgBe@@yAd@iAn@_Av@}D|E}AjCc@lAcH|VkFn[{@jJ_BbLoAlMsAQGD}DImFcBwCb@e@WqF_B_DCuLuAm@lFDVy@pFSpCkBhk@",
+    "_elkBwom{NAL"
+   ],
+   "to": "Arilova Colony",
+   "version": 12
+  },
+  "21952955": {
+   "from": "Old Post Office",
+   "name": "48A: Old Post Office \u2192 Madhavadhara",
+   "osm_ref": "48A",
+   "route": "48A",
+   "runs": [
+    "{y~jBy~j{NqGsAwCBcFc@qA[{BYcCK}Ac@{SsH_G}AgNyEsGeD_FyEmAq@kHqCqBnBmD|DWXO@KKBOwGkL[]k@@[SOe@@SNa@GQ}CoFOK_Cs@oFgAeSaCmCKYTa@AQQM{@OYwHyDwBaBWI}AyBWIg@Cg@fNm@B{G]_An@_@fI[bNeCPiPm@uKUaG[{FcAk@BiDIiZ?RrE^tD^~ApFtQeCj@yG`AdBxOEt@RrLy@RuClFo@DwCSgAbPoBhRqFzTBZNR|@b@Jf@KtBcA|IAlAHzDIxAYtA_A~AaDpQu@fIJtEaGtZcDtM}ApJm@lJ",
+    "}wekBakl{NfIT|@I"
+   ],
+   "to": "Madhavadhara",
+   "version": 1
+  },
+  "9362357": {
+   "from": "OldPostOffice",
+   "name": "Old Post Office - Venkojipalem",
+   "osm_ref": "14",
+   "route": "APSRTC",
+   "runs": [
+    "kv~jB{}j{NaKqBwCBcFc@qA[{BYcCK}Ac@{SsH_G}AgNyEsGeD_FyEmAq@gT_IvCkLgAqBe@a@M{AMa@_CwDoFkFqA{AoFcF{CmDmBaDoAwA",
+    "wockB{kn{N@XNDJG@UMIQFa@sAsByDaJ{OyBsG{@sBwHuJc@s@mAYoCKc@Wj@kC\\QRDbBvBRNh@H\\RrA{@pC{DvAoC^Y",
+    "cddkBsmp{Nv@_HGeJeCeR_@}A_AeC{BeKYuCwAgESgBNaCPw@f@u@jAgAf@cAh@gG`@sBTOyBeBwIuKo@k@u@WcF_AyUiFaCWQHKKaFaAqFm@gQgAmAQeBm@mA_A_Bm@eK}BeHmCqEkAcF~\\BTSHwIfk@pOtC"
+   ],
+   "to": "Venkojipalem",
+   "version": 19
+  }
+ },
+ "source": "OpenStreetMap contributors, ODbL (api.openstreetmap.org)"
+}

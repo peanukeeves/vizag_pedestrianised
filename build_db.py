@@ -18,7 +18,7 @@ Rows are de-duplicated, so it is safe to run as often as you like.
 import argparse
 import time
 
-from vizbus import config, db, routenames, static
+from vizbus import config, db, prune, routenames, static
 from vizbus.export import load_shards
 
 
@@ -35,12 +35,16 @@ def main():
                    conn.execute("SELECT COUNT(*) FROM route_shapes").fetchone()[0] > 0)
     if not a.skip_static and not have_static:
         static.build(conn, a.gtfs)
-    elif have_static:                   # an older database: bring route numbers and lines up to date
+    elif have_static:                   # an older database: bring routes, names and lines up to date
+        routenames.restrict(conn)
         routenames.apply_routes(conn)
         routenames.apply_lines(conn)
+        conn.commit()
     t0 = time.time()
     nfiles, totals = load_shards(conn, a.shards)
-    if not nfiles and routenames.apply_obs(conn):
+    if not nfiles:                      # nothing new: still apply names and the 12-hour rule
+        routenames.apply_obs(conn)
+        prune.prune_db(conn)
         conn.commit()
     if db.get_meta(conn, "collection_started") is None:
         first = conn.execute("SELECT MIN(seen_ts) FROM bus_obs").fetchone()[0]

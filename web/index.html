@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vizag bus stress: Poorna Market – Old Post Office</title>
+<title>Vizag route stress: the Old Post Office routes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
@@ -14,14 +14,14 @@
 <header class="top">
   <div class="top-in">
     <div class="title">
-      <h1>Bus stress on the Poorna Market – Old Post Office corridor</h1>
+      <h1>Route stress on the 14 Old Post Office bus routes</h1>
       <p id="status" class="status">Loading…</p>
       <p id="upstream" class="alert" role="status" hidden></p>
       <p id="stalls" class="status gaps" hidden></p>
     </div>
     <div class="kpis" id="kpis">
-      <div class="kpi" title="Routes with a bus in the Poorna Market – Old Post Office corridor right now"><span class="k-lab">Active routes in the corridor</span><span class="k-val" id="k-routes">–</span></div>
-      <div class="kpi" title="Buses in the Poorna Market – Old Post Office corridor right now"><span class="k-lab">Number of active buses</span><span class="k-val" id="k-now">–</span></div>
+      <div class="kpi" title="Of the 14 Old Head Post Office routes, how many have a bus running right now"><span class="k-lab">Routes running now</span><span class="k-val" id="k-routes">–</span></div>
+      <div class="kpi" title="Buses running on the 14 routes right now, anywhere in Visakhapatnam"><span class="k-lab">Buses on these routes now</span><span class="k-val" id="k-now">–</span></div>
       <div class="kpi" title="Average bus speed on the corridor roads over the last hour, weighted by buses"><span class="k-lab">Average corridor speed</span><span class="k-val" id="k-speed">–</span></div>
       <div class="kpi" title="GPS fixes stored in the database"><span class="k-lab">GPS fixes collected</span><span class="k-val" id="k-data">–</span></div>
     </div>
@@ -34,58 +34,40 @@
   <label>Days <select id="f-days"><option value="all">Every day</option><option value="weekdays">Weekdays</option><option value="weekend">Weekend</option></select></label>
   <label>Hours <span class="pair"><select id="f-h1"></select><span>to</span><select id="f-h2"></select></span></label>
   <label>Direction <select id="f-dir"><option value="all">Both ways</option><option>Old Post Office</option><option>Poorna Market</option></select></label>
-  <label>Bus type <select id="f-svc"><option value="all">All types</option></select></label>
   <label>Colour by <select id="f-metric">
     <option value="stress">Stress index</option><option value="speed">Median speed</option>
     <option value="crawl">Crawling share</option><option value="delay">Median delay</option>
-    <option value="buses">Buses seen</option></select></label>
+    <option value="buses">Bus trips seen</option></select></label>
 </form>
 
 <main>
 <section class="band" id="live">
   <div class="head">
-    <h2>Live: bus routes running now</h2>
+    <h2>Live: route stress now</h2>
     <div class="controls">
       <div class="toggles" role="group" aria-label="Map layers">
-        <label><input type="checkbox" id="l-routes" checked> Bus routes</label>
-        <label><input type="checkbox" id="l-bus" checked> Buses on them</label>
+        <label><input type="checkbox" id="l-routes" checked> Route lines</label>
         <label><input type="checkbox" id="l-roads"> Road speeds, last hour</label>
         <label><input type="checkbox" id="l-grid"> Heat grid (collected)</label>
       </div>
-      <div class="seg"><span id="bc-lab">Colour buses by</span>
-        <div class="tabs" role="group" aria-labelledby="bc-lab" id="bus-colour">
+      <div class="seg"><span id="rc-lab">Colour routes by</span>
+        <div class="tabs" role="group" aria-labelledby="rc-lab" id="route-colour">
           <button type="button" data-c="route" aria-pressed="true">Route</button>
-          <button type="button" data-c="speed">Speed</button>
+          <button type="button" data-c="stress" aria-pressed="false">Live stress</button>
         </div>
       </div>
     </div>
   </div>
   <div class="livegrid">
-    <div class="mapwrap"><div id="map" aria-label="Map of Visakhapatnam buses"></div>
+    <div class="mapwrap"><div id="map" aria-label="Map of the Old Head Post Office bus routes"></div>
       <div class="routecard" id="route-card" hidden aria-live="polite"></div>
       <div class="maplegend" id="map-legend"></div></div>
     <aside class="side">
-      <div class="side-head"><h3>Routes running now</h3>
-        <div class="tabs scope" role="group" aria-label="Which routes">
-          <button type="button" data-s="corridor" aria-pressed="true">Corridor</button>
-          <button type="button" data-s="all" aria-pressed="false">All</button>
-        </div></div>
+      <div class="side-head"><h3>The 14 routes, most stressed first</h3></div>
       <p class="note" id="side-note">Loading the live feed…</p>
       <table class="mini stack" id="side-table"><thead><tr><th>Route</th><th class="num">Buses</th><th class="num">Live stress</th></tr></thead><tbody></tbody></table>
     </aside>
   </div>
-</section>
-
-<section class="band" id="fleet-sec">
-  <div class="head"><h2>Every bus running now, sorted into routes</h2>
-    <div class="tabs scope" role="group" aria-label="Which routes">
-      <button type="button" data-s="corridor" aria-pressed="true">Routes through the corridor</button>
-      <button type="button" data-s="all" aria-pressed="false">All routes in Visakhapatnam</button>
-    </div></div>
-  <p class="note" id="fleet-note"></p>
-  <div class="scroll"><table class="tbl fleet stack" id="fleet">
-    <thead><tr><th>Bus ID</th><th>Type</th><th>Depot</th><th class="num">km/h</th><th class="num">Late</th><th>Running towards</th><th>Where</th><th class="num">GPS fix</th></tr></thead>
-  </table></div>
 </section>
 
 <section class="band" id="board-sec">
@@ -93,8 +75,6 @@
     <h2 id="board-title">Which routes are most stressed in the corridor, by hour</h2>
     <div class="tabs" role="tablist" id="group-tabs">
       <button type="button" data-g="route" aria-pressed="true">Route</button>
-      <button type="button" data-g="service">Bus type</button>
-      <button type="button" data-g="depot">Depot</button>
       <button type="button" data-g="direction">Direction</button>
     </div>
   </div>
@@ -119,10 +99,10 @@
 </section>
 
 <section class="band" id="routes-sec">
-  <div class="head"><h2>Timetabled routes that use the corridor</h2></div>
+  <div class="head"><h2>The 14 routes from Old Head Post Office</h2></div>
   <p class="note" id="routes-note">From the APSRTC timetable. Each route keeps the same colour on the map and in every table.</p>
   <div class="scroll"><table class="tbl routes-tbl" id="routes">
-    <thead><tr><th>Route</th><th>From – to</th><th>Service</th><th class="num">Buses now</th><th class="num">Live stress</th><th class="num">Stress, all collected</th><th class="num">Trips a day through the corridor</th><th class="num">Fixes collected</th></tr></thead>
+    <thead><tr><th>Route</th><th>From – to</th><th>Service</th><th class="num">Buses now</th><th class="num">Live stress</th><th class="num">Stress, all collected</th><th class="num">Trips a day</th><th>Line on the map</th><th class="num">Readings collected</th></tr></thead>
     <tbody></tbody>
   </table></div>
 </section>
@@ -130,13 +110,15 @@
 
 <footer class="band foot-band">
   <h2>How the stress index is worked out</h2>
-  <p>For each group of buses and hour, from fixes inside the highlighted corridor:
+  <p>Everything here is by route, not by bus: readings from all of a route's buses are pooled. For each route (or direction) and hour, from GPS fixes inside the highlighted corridor:
   <b>stress = 100 × (0.5 × slowdown + 0.3 × crawling share + 0.2 × lateness)</b>.
   Slowdown is 1 − median speed ÷ the corridor's free-flow speed (<span id="ff">–</span>).
   Crawling share is the share of fixes slower than 5 km/h. Lateness is the median delay against the timetable ÷ 30 minutes, capped at 1.
   If no delay is known, the other two weights are scaled to sum to 1. Fixes within 150 m of a trip's first or last stop are left out, so layovers at Old Post Office do not count as congestion. Cells with fewer than 3 fixes are hatched.</p>
   <p><b>Live stress</b> for a route uses the same formula over the last 15 minutes of speed readings from all of that route's buses running now, anywhere in Visakhapatnam (the route card also gives the corridor part alone), against the same free-flow speed. Readings within 150 m of the route's end stops are left out. It is worked out in your browser from the live feed, so it firms up the longer the page is open; a hatched swatch means fewer than 3 readings. A bus counts as running on a route when the live feed puts it on one of that route's trips and it has reported in the last 15 minutes.</p>
-  <p>Sources: APSRTC live bus positions, GTFS-Realtime feeds, traffic API and APSRTC timetable (India_GTFS), all from reclaim.city (<a href="https://api.reclaim.city/docs/">api.reclaim.city/docs</a>). Map © OpenStreetMap contributors. Times are IST.</p>
+  <p><b>Which routes.</b> Only the 14 routes Google Maps lists at the Old Head Post Office stop are kept: 5, 5S, 5V, 6D, 25E, 25P, 48A, 52D, 52V/G, 60, 60C, 60H, APSRTC (timetable GC21) and Apsrtc (CH01). Readings from buses on any other route are not collected, and are deleted from the stored data. Individual buses are not shown or listed. A bus that has not reported for 12 hours has its registration and trip erased from every stored reading (the readings stay, as route data), by <code>prune_data.py</code>, which the collector also runs every hour.</p>
+  <p><b>Route lines.</b> Where OpenStreetMap has the route mapped (25P, 48A, 52D, 60C, 60H as OSM's "6H", APSRTC as OSM's "14"), the line is the OSM route relation, drawn as mapped even where it is incomplete; a direction OSM lacks uses the other direction reversed. Routes OSM does not have are traced from the routes' own buses' GPS and snapped to OSM roads, or failing that drawn from the timetable. The route card says which.</p>
+  <p>Sources: APSRTC live bus positions, GTFS-Realtime feeds, traffic API and APSRTC timetable (India_GTFS), all from reclaim.city (<a href="https://api.reclaim.city/docs/">api.reclaim.city/docs</a>). Map tiles and route lines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Times are IST.</p>
 </footer>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>

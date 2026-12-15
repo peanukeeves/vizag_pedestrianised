@@ -19,13 +19,14 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from vizbus import config, db, sitedata, static
+from vizbus import config, db, prune, sitedata, static
 from vizbus.collector import Collector, ist
 from vizbus.export import ShardWriter, load_shards
 from vizbus.geo import Corridor
 
 UTC = timezone.utc
 FAIL_FAST_AFTER_S = 600  # no successful bus poll after this long: the feeds are unreachable
+PRUNE_EVERY_S = 3600     # how often the data branch is pruned (vizbus/prune.py)
 
 
 def git(repo, *args):
@@ -172,9 +173,20 @@ def main():
     next_export = time.time() + a.export_every * 60
     last_push_ok, failed_reason = True, None
 
+    segs = {r[0] for r in conn.execute("SELECT segment_id FROM segments")}
+    last_prune = 0.0
+
     def export(final=False):
-        nonlocal last_push_ok
+        nonlocal last_push_ok, last_prune
         wrote = writer.export()
+        if time.time() - last_prune >= PRUNE_EVERY_S or final:
+            # Old Head Post Office routes only; buses quiet for 12 hours forgotten (their readings kept)
+            try:
+                got = prune.prune_shards(out, segs, log=lambda m: None)
+                last_prune = time.time()
+                log(f"{ist(int(time.time()))}  pruned the data branch: {got}")
+            except Exception as e:  # never let it stop the collection
+                log(f"prune failed: {type(e).__name__}: {e}")
         if a.no_push:
             write_status(out, writer, conn, started, deadline, None)
             return

@@ -2,8 +2,7 @@
 """Print what the collected data says about the corridor, or export it as CSV.
 
     python analyze.py                          # coverage + most stressed routes
-    python analyze.py --group service          # by bus type instead
-    python analyze.py --group bus --top 30     # individual buses
+    python analyze.py --group direction        # by direction instead
     python analyze.py --days weekdays --hour-from 8 --hour-to 11
     python analyze.py --csv out/               # route x hour, day x hour, grid CSVs
 """
@@ -42,13 +41,13 @@ def main():
         print("No fixes yet. Run collector.py for a while first.")
         return
     t = lambda ts: datetime.fromtimestamp(ts, IST).strftime("%a %d %b %H:%M")
-    print(f"Data: {cov['fixes']:,} fixes from {cov['buses']} buses, {t(cov['first_fix'])} – {t(cov['last_fix'])} IST "
+    print(f"Data: {cov['fixes']:,} fixes from {cov['buses']} bus trips, {t(cov['first_fix'])} – {t(cov['last_fix'])} IST "
           f"({cov['days']} day(s)); {cov['corridor_fixes']:,} in the corridor")
 
     gh = stress.group_by_hour(conn, f)
     print(f"Corridor free-flow speed: {gh['free_flow']} km/h ({gh['free_flow_basis']})\n")
     print(f"Most stressed in {config.CORRIDOR_NAME}, by {a.group} (stress 0–100):")
-    print(f"{'':>3} {'stress':>6} {'speed':>7} {'crawl':>6} {'delay':>7} {'fixes':>6} {'buses':>5}  group")
+    print(f"{'':>3} {'stress':>6} {'speed':>7} {'crawl':>6} {'delay':>7} {'fixes':>6} {'trips':>5}  group")
     for i, r in enumerate(gh["rows"][:a.top], 1):
         s = r["total"]
         flag = "" if s["enough"] else "  (few fixes)"

@@ -5,7 +5,7 @@
   const real = window.fetch.bind(window), cache = {};
   const load = async n => cache[n] ??= await (await real(`data/${n}.json`)).json();
   const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
-  const SEL = ['route', 'service', 'bus', 'depot', 'direction'];
+  const SEL = ['route', 'direction'];
   window.fetch = async (url, opts) => {
     const s = String(url);
     if (!s.startsWith('/api/')) return real(url, opts);
@@ -27,7 +27,7 @@
     const when = new Date(window.SNAPSHOT.ts * 1000).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
     const n = document.createElement('p');
     n.className = 'snapnote';
-    n.textContent = `Snapshot taken ${when} IST. It does not update by itself. Buses and road speeds are as they were then, the collected data covers every day collected up to then, and the date, day, hour, direction and bus type filters are fixed to "all". The map has no street base map in this view; the coloured road lines show the network.`;
+    n.textContent = `Snapshot taken ${when} IST. It does not update by itself. Buses and road speeds are as they were then, the collected data covers every day collected up to then, and the date, day, hour and direction filters are fixed to "all". The map has no street base map in this view; the coloured road lines show the network.`;
     document.getElementById('filters').after(n);
   });
 })();
