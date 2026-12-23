@@ -1,10 +1,11 @@
 # vizag_pedestrianised
 
-**Route stress on the 14 bus routes from Old Head Post Office, Visakhapatnam.**
+**Route stress on the bus routes serving Old Head Post Office and Jagadamba, Visakhapatnam.**
 
 A collector, a database and a dashboard for the city bus routes that start at Old Head Post
 Office and use the Poorna Market – Old Post Office corridor: 5, 5S, 5V, 6D, 25E, 25P, 48A, 52D,
-52V/G, 60, 60C, 60H, APSRTC and Apsrtc. Once a minute it records where each of their buses is,
+52V/G, 60, 60C, 60H, APSRTC and Apsrtc. Since 24 December 2026 it also covers every other timetabled
+route that calls at Jagadamba (29 more numbers, 40 timetable routes). Once a minute it records where each of their buses is,
 how fast it moves and how late it is, and pools the readings by route. Leave it running for a
 month, and the heat maps show which routes are most stressed in the corridor, by hour and by day.
 Everything is by route: individual buses are not shown, and every other route is left out.
@@ -41,9 +42,10 @@ Options: `--offline` (skip the download), `--no-browser`, `--port N`.
 
 | | |
 |---|---|
-| **Live map, by route** | The 14 routes as lines along the roads (OpenStreetMap route relations where OSM has them), with their stops, coloured by route or by live stress. The routes are grouped into five colour sections by the way they leave Old Head Post Office (west to Pendurthi; north-west to Simhachalam, Dabbanda and Madhavadhara; north via RTC Complex; far north via Zoo Park; east via Jagadamba): one hue per section, its routes in shades of it, and each section can be hidden on the map. Only lines that start or end at Old Head Post Office are drawn. Click a line or a route anywhere on the page (or pick one in the **Route** filter) for the route card: the route number with its origin and terminal stops, how many buses are running on it now, its live stress, what has been collected for it, where its line comes from, and its stops. Beside the map, all 14 routes section by section, most stressed first within each, with buses running and live stress for each route and each section. Road speeds over the last hour (off by default) and a red heat-grid layer from your collected data. |
+| **Live map, by route** | The routes as lines along the roads (OpenStreetMap route relations where OSM has them), with their stops, coloured by route or by live stress. The routes are grouped into colour sections: five by the way they leave Old Head Post Office (west to Pendurthi; north-west to Simhachalam, Dabbanda and Madhavadhara; north via RTC Complex; far north via Zoo Park; east via Jagadamba), and three for the other Jagadamba routes by where they go: one hue per section, its routes in shades of it, and each section can be hidden on the map. Only lines that start or end at Old Head Post Office, or call at Jagadamba, are drawn. Click a line or a route anywhere on the page (or pick one in the **Route** filter) for the route card: the route number with its origin and terminal stops, how many buses are running on it now, its live stress, what has been collected for it, where its line comes from, and its stops. Beside the map, all routes section by section, most stressed first within each, with buses running and live stress for each route and each section. Road speeds over the last hour (off by default) and a red heat-grid layer from your collected data. |
 | **Which routes are most stressed** | Routes (or direction) down the side, the 24 hours across. Coloured by stress index, speed, crawling share, delay or bus trips seen. Choosing a route anywhere on the page highlights it here and shows it day by day below; locally the heat grid also narrows to it. |
-| **Routes** | The 14 routes, with buses running now, live stress, stress over everything collected, trips a day, where the map line comes from and readings collected. Each route keeps one colour on the map and in every table; click one to show it. |
+| **Routes** | The routes, with buses running now, live stress, stress over everything collected, trips a day, where the map line comes from and readings collected. Each route keeps one colour on the map and in every table; click one to show it. |
+| **Area** | The collected tables look at the Poorna Market – Old Post Office corridor, or at Jagadamba: readings within 500 m of its stop, judged against that area's own free-flow speed. Most of the Jagadamba routes never enter the corridor. Directions there are towards or away from the stop, by the bus's movement since its previous fix; under 25 m counts as neither. |
 | **Day by day** | Dates down, hours across, for the whole corridor or the row you clicked. |
 | **7-day baseline** | The traffic API's own typical speed for each corridor road at each hour, over the last 7 days. It works from the first minute, before you have collected anything. |
 | **Database** | One SQLite file (`data/vizag_bus.sqlite`) that you can open in Python, DB Browser for SQLite, QGIS, Excel (via CSV) and other tools. |
@@ -125,20 +127,20 @@ a day. To save data, raise the `POLL_*` intervals in `vizbus/config.py`.
 
 | Source | How often | What it gives |
 |---|---|---|
-| `maps.reclaim.city/apsrtc/live/vehicles.json` | 60 s | APSRTC bus positions; only buses on one of the 14 routes are kept: position, speed since the previous GPS fix, route, trip |
+| `maps.reclaim.city/apsrtc/live/vehicles.json` | 60 s | APSRTC bus positions; only buses on one of the routes covered are kept: position, speed since the previous GPS fix, route, trip |
 | `maps.reclaim.city/apsrtc/rt/trip_updates.pb` | 3 min | Delay against the timetable, next stop |
 | `maps.reclaim.city/apsrtc/rt/vehicle_positions.pb` | 5 min | GTFS-Realtime positions; stored instead of vehicles.json if that fails for over 3 minutes |
 | `api.reclaim.city/traffic/v1/andhra-pradesh/speeds` | 5 min | Median bus speed over the last hour on each stop-to-stop road in the city, its typical speed and free-flow speed |
 | `api.reclaim.city/traffic/v1/andhra-pradesh` | 5 min | City-wide median bus speed |
 | `India_GTFS/andhra-pradesh/apsrtc.zip` | once | Routes, trips, stops and route shapes, so a live bus maps to its route and its line on the map |
 
-Only buses on the 14 routes, inside greater Visakhapatnam, are stored (box in `vizbus/config.py`), and only
+Only buses on the routes covered, inside greater Visakhapatnam, are stored (box in `vizbus/config.py`), and only
 road speeds on the roads those routes use. Docs for
 every source: <https://api.reclaim.city/docs/>.
 
 ### Tables
 
-- `bus_obs`: one row per bus per GPS fix, on the 14 routes only. Columns: route, position, speed, delay, `in_corridor`, `corridor_dir` (heading to Old Post Office or Poorna Market), `at_terminus`, and the heat-grid `cell`. A bus's registration and trip are erased once it has been quiet for 12 hours (see below).
+- `bus_obs`: one row per bus per GPS fix, on the routes covered only. Columns: route, position, speed, delay, `in_corridor`, `corridor_dir` (heading to Old Post Office or Poorna Market), `at_terminus`, and the heat-grid `cell`. A bus's registration and trip are erased once it has been quiet for 12 hours (see below).
 - `segment_obs`: road speeds from the traffic API every 5 minutes.
 - `city_speed`: city-wide median bus speed.
 - `polls`: every request, its result and its size, so gaps in collection are visible.
@@ -217,12 +219,12 @@ python analyze.py --direction "Old Post Office"
 python analyze.py --csv out/                        # CSVs for Excel / QGIS
 ```
 
-## Keeping the data to the 14 routes
+## Keeping the data to the routes covered
 
 `prune_data.py` applies two rules, to the database and (with `--shards`) to a checkout of the
 `data` branch:
 
-1. Readings from buses on any other route, and road speeds on roads none of the 14 routes use,
+1. Readings from buses on any other route, and road speeds on roads none of them use,
    are deleted.
 2. A bus that has not reported for more than 12 hours is forgotten: its registration and trip
    id are erased from every reading it sent, and its id is replaced by an anonymous token. The
@@ -259,7 +261,10 @@ commits of the `data` branch's history are not rewritten.
   `A011` is 52D to Ravindranagar and `A232` is 60C to Arilova Colony. Where one number covers
   two timetable routes (60 to Simhachalam and to Simhachalam Depot; 52V/G to Sagarnagar and to
   Gollala Endada), they show as one route with both destinations. The list, with sources, is
-  in `vizbus/routenames.py`; data collected before the rename is relabelled when it is loaded.
+  in `vizbus/routenames.py`. The other Jagadamba routes use a published number where a published route
+  list gives one for the same way between the same ends, or ends one stop apart (99, 28, 28A, 28A/D, 28H,
+  28P, 28Z/H, 68K, 10K, 25M, 25D/V, 1T, 63C, 66V), and otherwise keep the timetable code; they were
+  not checked by departure time. Data collected before the rename is relabelled when it is loaded.
   Google lists two routes there with no number, as "APSRTC" and "Apsrtc": `GC21` (to
   Venkojipalem and RTC Complex) and `CH01` (to Waltair Depot), matched the same way.
 - **Route lines from OpenStreetMap.** The timetable gives each route only 6–15 timing points, so a

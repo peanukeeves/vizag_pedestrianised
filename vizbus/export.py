@@ -75,7 +75,7 @@ def _columns(conn, table):
 def load_shards(conn, shards_dir, log=print):
     """Load every shard under shards_dir/raw that is not loaded yet. Duplicate
     observations (same bus and GPS time, same road and feed time) are ignored, and so are
-    readings from routes other than the Old Head Post Office ones (routenames.KEEP)."""
+    readings from routes not covered (routenames.KEEP)."""
     root = Path(shards_dir) / "raw"
     if not root.is_dir():
         raise SystemExit(f"{root} not found: point this at a checkout of the data branch")
@@ -99,7 +99,7 @@ def load_shards(conn, shards_dir, log=print):
             if not header:
                 continue
             keep = [i for i, c in enumerate(header) if c in known and not (table == "polls" and c == "id")]
-            # only the Old Head Post Office routes, and road speeds on their roads (see prune.py)
+            # only the routes covered, and road speeds on their roads (see prune.py)
             wanted = None
             if table == "bus_obs" and "route_id" in header:
                 ir = header.index("route_id")

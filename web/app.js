@@ -64,12 +64,12 @@ const colorOf = (m, v, edges, mode) => RAMP[M[m].ramp][mode || (isDark() ? 'dark
 // The map is always drawn on a light base, so map marks always use the light steps: darker = slower / worse.
 const mapColor = (m, v, edges) => colorOf(m, v, edges, 'light');
 
-// ---------- the 14 routes, in five colour sections ----------
-// Only the routes Google Maps lists at the Old Head Post Office stop are shown, by their timetable route ids
+// ---------- the routes covered, in colour sections ----------
+// Only the routes Google Maps lists at the Old Head Post Office stop, and the others that call at Jagadamba, are shown, by their timetable route ids
 // (kept in step with vizbus/routenames.py by tests/test_site.py). Anything else the data holds is ignored, and so is
-// any line whose first or last stop is not Old Head Post Office.
-const ROUTE_IDS = {"ao12-old-head-post-office-pendurthi": "5", "ao11-old-head-post-office-srama-shakti-nagar": "5S", "ao41-old-head-post-office-vuda-colony": "5V", "ao31-dabbanda-old-head-post-office": "6D", "km02-amaravathi-colony-old-head-post-office": "25E", "pp20-old-head-post-office-pothinamallayyapalem": "25P", "pp04-old-head-post-office-pothinamallayyapalem": "25P", "ch03-madhavadhara-vuda-colony-old-head-post-office": "48A", "a011-old-head-post-office-ravindranagar": "52D", "a024-old-head-post-office-sagarnagar": "52V/G", "h012-gollala-endada-old-head-post-office": "52V/G", "ao21-old-head-post-office-simhachalam": "60", "ds41-old-head-post-office-simhachalam-depot": "60", "a232-arilova-colony-old-head-post-office": "60C", "a221-arilova-colony-old-head-post-office": "60C", "ao22-old-head-post-office-simhachalam-hill": "60H", "gc21-old-head-post-office-venkojipalem": "APSRTC", "gc21-old-head-post-office-rtc-complex-vsp": "APSRTC", "ch01-old-head-post-office-waltair-depot": "Apsrtc"};
-// Sections: the way each route leaves Old Head Post Office. One hue per section (validated for colour-blind and normal
+// any line that neither starts nor ends at Old Head Post Office nor calls at Jagadamba.
+const ROUTE_IDS = {"ao12-old-head-post-office-pendurthi": "5", "ao11-old-head-post-office-srama-shakti-nagar": "5S", "ao41-old-head-post-office-vuda-colony": "5V", "ao31-dabbanda-old-head-post-office": "6D", "km02-amaravathi-colony-old-head-post-office": "25E", "pp20-old-head-post-office-pothinamallayyapalem": "25P", "pp04-old-head-post-office-pothinamallayyapalem": "25P", "ch03-madhavadhara-vuda-colony-old-head-post-office": "48A", "a011-old-head-post-office-ravindranagar": "52D", "a024-old-head-post-office-sagarnagar": "52V/G", "h012-gollala-endada-old-head-post-office": "52V/G", "ao21-old-head-post-office-simhachalam": "60", "ds41-old-head-post-office-simhachalam-depot": "60", "a232-arilova-colony-old-head-post-office": "60C", "a221-arilova-colony-old-head-post-office": "60C", "ao22-old-head-post-office-simhachalam-hill": "60H", "gc21-old-head-post-office-venkojipalem": "APSRTC", "gc21-old-head-post-office-rtc-complex-vsp": "APSRTC", "ch01-old-head-post-office-waltair-depot": "Apsrtc", "or92-old-gajuwaka-r-k-beach": "99", "f017-r-k-beach-simhachalam-hill": "28H", "f091-r-k-beach-simhachalam": "28", "g035-kottavalasa-r-k-beach": "68K", "kg01-kailasagiri-railway-station-vsp": "10K", "mk05-boravanipalem-r-k-beach": "25M", "a024-gollala-endada-town-kotharoad": "A024", "pp18-pothinamallayyapalem-r-k-beach": "PP18", "gh04-r-k-beach-vudacol-ph2": "GH04", "kv03-pendurthi-r-k-beach": "28A", "ng02-town-koth-raod-vambay-colony": "25D/V", "bk03-amaravathi-colony-town-koth-raod": "BK03", "mk03-anandapuram-r-k-beach": "MK03", "jn02-r-k-beach-tungalam": "1T", "f016-r-k-beach-sabbavaram": "28P", "a091-collector-office-devarapalle": "A091", "f017-gulivindada-r-k-beach": "28A/D", "k092-devarapalle-r-k-beach": "K092", "a022-hill-no-2-r-k-beach": "A022", "a091-k-kotapadu-vsp-waltair-depot": "A091", "jn08-gangavaram-colony-r-k-beach": "JN08", "ng01-town-koth-raod-ysr-nagar": "NG01", "sk31-devarapalle-r-k-beach": "SK31", "a091-collector-office-k-kotapadu-vsp": "A091", "a091-devarapalle-waltair-depot": "A091", "gh13-appikonda-part-r-k-beach": "63C", "p031-vyachalam-waltair-depot": "P031", "jn15-old-gajuwaka-r-k-beach": "99", "a022-maddilapalem-r-k-beach": "A022", "gv99-kailasagiri-rtc-complex-vsp": "10K", "mk03-boravanipalem-collector-office": "25M", "mk03-anandapuram-collector-office": "MK03", "mk04-r-k-beach-vambay-colony": "MK04", "or92-r-k-beach-vangali": "66V", "p031-mvp-rythu-bajar-oldbusstand-vsp": "P031", "p041-ramayogi-agraharam-waltair-depot": "P041", "pp18-old-head-post-office-shambuvanipalem": "PP18", "sk31-r-k-beach-simhachalam-depot": "SK31", "zh11-simhachalam-zp-by-coffice": "28Z/H", "v027-gavaravaram-waltair-depot": "V027"};
+// The first five sections: the way each route leaves Old Head Post Office. One hue per section (validated for colour-blind and normal
 // vision, every pair, against the light map; reds are kept for stress); its routes are shades of that hue.
 const SECTIONS = [
   { id: 'w', name: 'West, via NAD X Road to Pendurthi', color: '#295ab5', routes: [['5', '#083991'], ['5S', '#295ab5'], ['5V', '#4375d3']] },
@@ -77,13 +77,22 @@ const SECTIONS = [
   { id: 'n', name: 'North, via RTC Complex', color: '#98277d', routes: [['52D', '#70045a'], ['60C', '#98277d'], ['APSRTC', '#b64598']] },
   { id: 'fn', name: 'Far north, via Zoo Park to Madhurawada', color: '#776402', routes: [['25E', '#5d4e00'], ['25P', '#897621']] },
   { id: 'e', name: 'East, via Jagadamba and Maddilapalem', color: '#9d73bc', routes: [['52V/G', '#855ba2'], ['Apsrtc', '#b085d0']] },
+  // the routes that call at Jagadamba but not at Old Head Post Office, by where they go from there
+  { id: 'jw', name: 'Via Jagadamba, west to Simhachalam, Pendurthi and beyond', color: '#0d7f8c', routes: [['28', '#09565f'], ['28H', '#0a5d67'], ['68K', '#0a646e'], ['28A', '#0b6b76'], ['28P', '#0c717d'], ['28A/D', '#0c7885'], ['28Z/H', '#0d7f8c'], ['A091', '#0e8693'], ['K092', '#0e8d9b'], ['SK31', '#0f93a2'], ['P031', '#109aaa'], ['P041', '#10a1b1'], ['V027', '#11a8b9']] },
+  { id: 'js', name: 'Via Jagadamba, south-west to Gajuwaka', color: '#8a5a2f', routes: [['99', '#5e3d20'], ['1T', '#704926'], ['GH04', '#81542c'], ['JN08', '#936032'], ['63C', '#a46b38'], ['66V', '#b6773e']] },
+  { id: 'jn', name: 'Via Jagadamba, north and Kailasagiri', color: '#5b6676', routes: [['10K', '#3e4550'], ['25M', '#444d59'], ['25D/V', '#4b5461'], ['A024', '#515b69'], ['PP18', '#586272'], ['BK03', '#5e6a7a'], ['MK03', '#657183'], ['MK04', '#6b788b'], ['NG01', '#728093'], ['A022', '#7b8799']] },
 ];
 for (const sec of SECTIONS) sec.codes = sec.routes.map(r => r[0]);
-const ROUTES14 = SECTIONS.flatMap(sec => sec.codes);
+const ROUTES = SECTIONS.flatMap(sec => sec.codes);
 const SECTION_OF = new Map(SECTIONS.flatMap(sec => sec.codes.map(c => [c, sec])));
 const ROUTE_COLOUR = new Map(SECTIONS.flatMap(sec => sec.routes));
-const routeIndex = new Map(ROUTES14.map((c, i) => [c, i]));
-const OHPO_RE = /old head post office/i;
+const routeIndex = new Map(ROUTES.map((c, i) => [c, i]));
+const OHPO_RE = /old head post office/i, JAGADAMBA = '240929', JAG_AT = [17.71086, 83.30208], JAG_M = 500;
+// The stops a line must have to be shown.
+const servesUs = (ids, stops) => ids.includes(JAGADAMBA) || [ids[0], ids[ids.length - 1]].some(id => OHPO_RE.test(stops[id]?.[0] || ''));
+// Where the collected tables look: the corridor, or 500 m around the Jagadamba stop.
+const areaIsJag = () => $('#f-area')?.value === 'jagadamba';
+const areaName = () => areaIsJag() ? 'within 500 m of Jagadamba' : 'in the corridor';
 // The public number of a route row the data gives (older published data still uses CH01 and GC21), or null.
 const publicCode = (routeId, code) => ROUTE_IDS[routeId] || null;
 const routeColor = code => ROUTE_COLOUR.get(code) || null;
@@ -129,6 +138,7 @@ function params(extra = {}) {
     p.set('from', last.toISOString().slice(0, 10));
   } else if (d !== 'all' && d !== 'last7') { p.set('from', d); p.set('to', d); }
   if ($('#f-days').value !== 'all') p.set('days', $('#f-days').value);
+  if (areaIsJag()) p.set('area', 'jagadamba');
   if (+$('#f-h1').value > 0) p.set('hour_from', $('#f-h1').value);
   if (+$('#f-h2').value < 23) p.set('hour_to', $('#f-h2').value);
   if ($('#f-dir').value !== 'all') p.set('direction', $('#f-dir').value);
@@ -230,7 +240,7 @@ async function loadBoard() {
       return { key: r.key, title: isRoute ? code : titleCase(r.label), sub: isRoute ? rest.join(' · ') + (r.service ? ` · ${titleCase(r.service)}` : '') : '',
                badge: isRoute ? (r.key || null) : undefined, cells: r.cells, total: r.total, totSub: `${r.total.fixes}` };
     });
-    if (state.group === 'route') rows = rows.filter(r => ROUTES14.includes(r.key));
+    if (state.group === 'route') rows = rows.filter(r => ROUTES.includes(r.key));
     rows = sortRows(rows, m);
     const all = rows.length;
     if (!state.showAll) {
@@ -242,7 +252,7 @@ async function loadBoard() {
     const edges = edgesFor(m, rows.flatMap(r => Object.values(r.cells).map(c => m === 'buses' ? c.buses : c[m])));
     renderMatrix(box, rows, { metric: m, edges, rowHead: { route: 'Route', direction: 'Heading towards' }[state.group],
       totHead: 'All day · fixes', selected: state.sel?.group === state.group ? state.sel.key : null,
-      empty: 'No fixes in the corridor for these filters yet. Leave collector.py running; rows appear as the routes\' buses pass through.',
+      empty: 'No fixes ' + areaName() + ' for these filters yet. Leave collector.py running; rows appear as the routes\' buses pass through.',
       onRow: r => {
         if (state.group === 'route') { if (r.key) showRoute({ code: r.key }, { fit: true }); return; }
         state.sel = { group: state.group, key: r.key, label: r.title + (r.sub ? ' · ' + r.sub.split(' · ')[0] : '') }; loadBoard(); loadDays();
@@ -250,7 +260,7 @@ async function loadBoard() {
     legend($('#board-legend'), m, edges);
     tableView($('#board-table'), rows, $('#group-tabs [aria-pressed=true]').textContent);
     $('#ff').textContent = `${d.free_flow} km/h, ${d.free_flow_basis}`;
-    const note = $('#board-note'); note.replaceChildren(`${d.fixes.toLocaleString()} fixes in the corridor match these filters. Worst first, by ${M[m].label.toLowerCase()}. ` +
+    const note = $('#board-note'); note.replaceChildren(`${d.fixes.toLocaleString()} fixes ${areaName()} match these filters. Worst first, by ${M[m].label.toLowerCase()}. ` +
       (state.group === 'route' ? 'Click a route to show it on the map and day by day below.' : 'Click a row to see it day by day.'));
     if (all > 25) { const b = el('button', 'clear', state.showAll ? 'Show the top 25' : `Show all ${all}`); b.type = 'button'; b.style.marginLeft = '8px'; b.onclick = () => { state.showAll = !state.showAll; loadBoard(); }; note.append(b); }
     $('#csv-groups').href = '/api/export/groups.csv?' + params({ group: state.group });
@@ -262,7 +272,7 @@ async function loadBoard() {
 async function loadDays() {
   const box = $('#days'); box.style.opacity = .5;
   const extra = state.sel ? { [SEL_PARAM[state.sel.group]]: state.sel.key } : {};
-  $('#days-title').textContent = state.sel ? `Day by day: ${state.sel.group === 'route' ? 'route ' : ''}${state.sel.label}` : 'Day by day, hour by hour: the whole corridor';
+  $('#days-title').textContent = state.sel ? `Day by day: ${state.sel.group === 'route' ? 'route ' : ''}${state.sel.label}` : `Day by day, hour by hour: ${areaIsJag() ? 'Jagadamba' : 'the whole corridor'}`;
   $('#clear-sel').hidden = !state.sel;
   try {
     const d = await getJSON('/api/heat/days?' + params(extra));
@@ -273,7 +283,7 @@ async function loadDays() {
     });
     const edges = edgesFor(m, rows.flatMap(r => Object.values(r.cells).map(c => m === 'buses' ? c.buses : c[m])));
     renderMatrix(box, rows, { metric: m, edges, rowHead: 'Date (IST)', labelW: 180,
-      empty: state.sel?.group === 'route' ? `No fixes from route ${state.sel.key} in the corridor collected yet.` : 'No days collected yet for these filters.' });
+      empty: state.sel?.group === 'route' ? `No fixes from route ${state.sel.key} ${areaName()} collected yet.${areaIsJag() ? '' : ' Try Area: Jagadamba.'}` : 'No days collected yet for these filters.' });
     legend($('#days-legend'), m, edges);
     $('#days-note').textContent = rows.length ? `${rows.length} day(s). Each row is one date; read across for the hours, down for the same hour on other days.` : '';
     $('#csv-days').href = '/api/export/days.csv?' + params(extra);
@@ -302,7 +312,7 @@ async function loadBaseline() {
     // Older published data names the unnumbered routes CH01 and GC21, and lists other routes too.
     const alias = { CH01: 'Apsrtc', GC21: 'APSRTC' };
     state.routes = d.routes.map(r => ({ ...r, code: alias[r.code] || r.code }))
-      .filter(r => ROUTES14.includes(r.code) && OHPO_RE.test(r.name || ''));
+      .filter(r => ROUTES.includes(r.code));
     renderRoutes(); syncRouteOptions();
     state.corridorSegs = new Set(d.segments.map(s => s.id));
   } catch (e) { $('#base').replaceChildren(el('div', 'empty', 'Could not load: ' + e.message)); }
@@ -311,10 +321,13 @@ async function loadBaseline() {
 // ---------- routes table ----------
 async function loadRouteFixes() {
   try {
-    const d = await getJSON('/api/heat/groups?group=route');
+    const d = await getJSON('/api/heat/groups?group=route' + (areaIsJag() ? '&area=jagadamba' : ''));
     state.routeFixes = new Map(d.rows.map(r => [r.key, r.total.fixes]));
     state.routeTotals = new Map(d.rows.map(r => [r.key, r.total]));
-    if (d.free_flow) { state.freeFlow = d.free_flow; buildLiveRoutes(); renderLiveRoutes(); routeCard(); }
+    if (d.free_flow && !areaIsJag()) { state.freeFlow = d.free_flow; buildLiveRoutes(); renderLiveRoutes(); }   // live stress keeps the corridor's yardstick
+    routeCard();
+    $('#col-stress').textContent = areaIsJag() ? 'Stress at Jagadamba, collected' : 'Stress in the corridor, collected';
+    $('#col-n').textContent = areaIsJag() ? 'Readings at Jagadamba' : 'Readings in the corridor';
     renderRoutes();
   } catch (e) { /* no collected data yet */ }
 }
@@ -349,8 +362,8 @@ function renderRoutes() {
     tb.append(tr);
   }
   if (!rows.length) { const tr = el('tr'), td = el('td', 'empty', 'Run setup_static.py to load the timetable.'); td.colSpan = 9; tr.append(td); tb.append(tr); }
-  $('#routes-note').textContent = `The ${rows.length} routes listed at the Old Head Post Office stop, in five colour sections by the way they leave it, busiest first within each, with their APSRTC timetable end points; a route with more than one pair of end points lists each. ` +
-    'Live stress is from the last 15 minutes of each route\'s buses across the city; the collected stress is from every fix in the corridor so far. ' +
+  $('#routes-note').textContent = `${rows.length} routes: the 14 listed at the Old Head Post Office stop, and every other route that calls at Jagadamba, in colour sections by where they go, busiest first within each, with their APSRTC timetable end points; a route with more than one pair of end points lists each. ` +
+    'Live stress is from the last 15 minutes of each route\'s buses across the city; the collected stress is from every fix ' + areaName() + ' so far (change it with Area at the top). ' +
     'Each route keeps the same colour on the map and in every table; click a route to show it on the map with all its stops.';
 }
 
@@ -407,7 +420,7 @@ async function loadCoverage() {
       const pv = c.polls_last_hour?.['vehicles.json'];
       const polling = !!pv && pv.ok > 0 && nowSec() - pv.last < 1200;
       const state = SNAP ? 'Snapshot' : !stale ? 'Collecting' : polling ? 'Collector running, but the bus feed has stalled' : 'Collector stopped?';
-      st.textContent = `${state}: last fix ${ago(c.last_fix)} · ${c.days} day(s) of data, ${istTime(c.first_fix)} to ${istTime(c.last_fix)} IST · ${c.buses} bus trips seen on the 14 routes, ${c.corridor_fixes.toLocaleString()} fixes in the corridor`;
+      st.textContent = `${state}: last fix ${ago(c.last_fix)} · ${c.days} day(s) of data, ${istTime(c.first_fix)} to ${istTime(c.last_fix)} IST · ${c.buses} bus trips seen on these routes, ${c.corridor_fixes.toLocaleString()} fixes in the corridor`;
     }
     renderStalls(c.stalls || []);
     const sel = $('#f-dates'), cur = sel.value;
@@ -439,6 +452,8 @@ async function loadCorridor() {
   try {
     const g = await getJSON('/api/corridor');
     layers.corridor.clearLayers();
+    L.circle(JAG_AT, { pane: 'corPane', radius: JAG_M, color: MAP_INK, weight: 1.5, opacity: .7, dashArray: '4 4', fillColor: MAP_INK, fillOpacity: .06, interactive: false }).addTo(layers.corridor);
+    L.marker(JAG_AT, { opacity: 0, interactive: false }).bindTooltip('Jagadamba', { permanent: true, direction: 'right', offset: [8, 0] }).addTo(layers.corridor);
     L.geoJSON(g, { pane: 'corPane', style: { color: MAP_INK, weight: 22, opacity: .10, lineCap: 'round' }, interactive: false }).addTo(layers.corridor);
     L.geoJSON(g, { pane: 'corPane', style: { color: MAP_INK, weight: 1.5, opacity: .7, dashArray: '4 4' }, interactive: false }).addTo(layers.corridor);
     if (g.axis) for (const k of ['from', 'to']) L.marker([g.axis[k][1], g.axis[k][0]], { icon: L.divIcon({ className: '', html: '', iconSize: [0, 0] }) })
@@ -465,7 +480,7 @@ function mapLegend() {
       const none = el('span', 'sw'), ni = el('i', 'bar'); ni.style.background = MAP_AXIS; none.append(ni, 'no live readings');
       row.append(thin, none);
     } else {
-      row.append(el('span', null, 'The 14 routes in five sections, by the way they leave Old Head Post Office; untick a section to hide it:'));
+      row.append(el('span', null, 'The routes in sections, by where they go from Old Head Post Office or Jagadamba; untick a section to hide it:'));
     }
     box.append(row);
     const secs = el('div', 'secs');
@@ -584,7 +599,7 @@ const busTowards = b => {
 function buildLiveRoutes() {
   const d = state.live; if (!d) return;
   const newest = state.liveNewest, ff = state.freeFlow || 17;
-  // Every one of the 14 routes gets a row, running or not; a bus on any other route is not in the feed we use.
+  // Every route covered gets a row, running or not; a bus on any other route is not in the feed we use.
   const by = new Map(routeCodes().map(code => [code, { code, buses: [], inC: 0 }]));
   for (const b of d.buses) {
     if (!b.fix || b.fix < newest - LIVE_WINDOW_S || !by.has(b.route)) continue;   // quiet for 15 minutes: not running now
@@ -672,7 +687,7 @@ function renderLiveRoutes() {
 async function loadLive() {
   try {
     const d = await getJSON('/api/live');
-    // Only buses on the 14 routes, by their public number (whatever older published data calls them).
+    // Only buses on the routes covered, by their public number (whatever older published data calls them).
     d.buses = d.buses.filter(b => { const c = publicCode(b.route_id, b.route); if (c) b.route = c; return !!c; });
     state.live = d;
     state.liveNewest = remember(d.buses);
@@ -681,7 +696,7 @@ async function loadLive() {
     const lr = state.liveRoutes || [], nb = lr.reduce((a, g) => a + g.buses.length, 0), inC = lr.reduce((a, g) => a + g.inC, 0);
     const kr = $('#k-routes'); kr.replaceChildren(String(lr.filter(g => g.buses.length).length), el('small', null, `of ${lr.length}`));
     const kn = $('#k-now'); kn.textContent = String(nb);
-    kn.parentElement.title = `Buses running on the 14 routes right now, anywhere in Visakhapatnam; ${inC} of them in the corridor`;
+    kn.parentElement.title = `Buses running on these routes right now, anywhere in Visakhapatnam; ${inC} of them in the corridor`;
     renderLiveRoutes(); renderRoutes(); routeCard(); syncRouteOptions(); mapLegend();
     const stalled = !SNAP && d.buses.length && nowSec() - state.liveNewest > 600
       ? ` The newest GPS fix is ${ago(state.liveNewest)}: the bus feed itself has stalled, so these positions are old.` : '';
@@ -756,10 +771,9 @@ async function loadGeo() {
     const shapes = new Map(), byCode = new Map();
     for (const [sid, s] of Object.entries(g.shapes)) {
       const code = publicCode(s.route_id), name = (g.routes[s.route_id] || [])[1] || null;
-      if (!code) continue;                                    // not one of the 14 routes
+      if (!code) continue;                                    // not a route covered
       const stops = s.stops.filter(id => g.stops[id]);
-      // Every line shown must start or end at Old Head Post Office.
-      if (!stops.length || ![stops[0], stops[stops.length - 1]].some(id => OHPO_RE.test(g.stops[id][0] || ''))) continue;
+      if (!stops.length || !servesUs(stops, g.stops)) continue;
       // A trip without a shape in the timetable is drawn stop to stop, dashed.
       const lines = s.line.length ? s.line.map(decodeLine) : [stops.map(id => [g.stops[id][1], g.stops[id][2]])];
       const sh = { sid, code, name, route_id: s.route_id, lines, exact: s.line.length > 0, stops, tpd: s.trips_per_day || 0, corridor: !!s.corridor,
@@ -776,8 +790,8 @@ async function loadGeo() {
 }
 const stopName = id => titleCase(state.geo.stops[id]?.[0] || id);
 
-// The 14 route numbers, section by section.
-const routeCodes = () => ROUTES14;
+// The route numbers, section by section.
+const routeCodes = () => ROUTES;
 // Where a route's lines come from, in words: for the routes table ("OpenStreetMap, bus GPS") and the route card.
 const SRC_WORD = { osm: 'OpenStreetMap', bus: 'Bus GPS traces', timetable: 'Timetable', stops: 'Stop to stop' };
 function lineKinds(code) {
@@ -919,7 +933,7 @@ function routeCard() {
 
   const tot = state.routeTotals?.get(r.code);
   if (tot) {
-    const p = el('p', 'note'); p.append(`Collected so far in the corridor: stress ${tot.stress != null ? Math.round(tot.stress) : '–'} from ${tot.fixes.toLocaleString()} fixes${tot.enough ? '' : ` (${THIN}: do not rely on it)`}, median ${tot.speed ?? '–'} km/h. `);
+    const p = el('p', 'note'); p.append(`Collected so far ${areaName()}: stress ${tot.stress != null ? Math.round(tot.stress) : '–'} from ${tot.fixes.toLocaleString()} fixes${tot.enough ? '' : ` (${THIN}: do not rely on it)`}, median ${tot.speed ?? '–'} km/h. `);
     const a = el('a', null, 'Day by day ↓'); a.href = '#days-sec'; p.append(a); box.append(p);
   }
   if (!list.length) { box.append(el('p', 'note', `No line is known for ${r.code}, so its route cannot be drawn.`)); return; }
@@ -972,7 +986,7 @@ function showRoute(r, opts = {}) {
   loadBoard(); loadDays(); if (map.hasLayer(layers.grid)) loadGrid();
 }
 
-// The Route filter: the 14 routes, busiest first.
+// The Route filter: the routes covered, busiest first.
 let routeOptKey = '';
 function syncRouteOptions() {
   const sel = $('#f-route'); if (!sel) return;
@@ -981,7 +995,7 @@ function syncRouteOptions() {
   if (key !== routeOptKey) {
     routeOptKey = key;
     const label = c => { const i = routeInfo(c); return i.origin && i.terminal ? `${c} · ${titleCase(i.origin)} – ${titleCase(i.terminal)}` : c; };
-    sel.replaceChildren(new Option('All 14 routes', 'all'), ...SECTIONS.map(sec => {
+    sel.replaceChildren(new Option(`All ${codes.length} routes`, 'all'), ...SECTIONS.map(sec => {
       const og = document.createElement('optgroup'); og.label = sec.name; sec.codes.forEach(c => og.append(new Option(label(c), c))); return og;
     }));
   }
@@ -1004,12 +1018,23 @@ $('#route-colour').addEventListener('click', e => {
 // ---------- wiring ----------
 function reloadData() { loadBoard(); loadDays(); loadGrid(); }
 for (const id of ['#f-dates', '#f-days', '#f-h1', '#f-h2', '#f-dir']) $(id).addEventListener('change', reloadData);
+// The area changes every collected table; its directions differ too.
+const DIRS = { corridor: ['Old Post Office', 'Poorna Market'], jagadamba: ['Towards Jagadamba', 'Away from Jagadamba'] };
+$('#f-area').addEventListener('change', () => {
+  $('#f-dir').replaceChildren(new Option('Both ways', 'all'), ...DIRS[areaIsJag() ? 'jagadamba' : 'corridor'].map(d => new Option(d, d)));
+  if (state.sel?.group === 'direction') state.sel = null;
+  boardTitle(); reloadData(); loadRouteFixes();
+  map.setView(areaIsJag() ? JAG_AT : [17.7012, 83.2955], 15);
+});
+const boardTitle = () => {
+  $('#board-title').textContent = `Which ${{ route: 'routes', direction: 'directions' }[state.group]} are most stressed ${areaName()}, by hour`;
+};
 $('#f-metric').addEventListener('change', e => { state.metric = e.target.value; reloadData(); });
 $('#group-tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   for (const x of $('#group-tabs').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
   state.group = b.dataset.g; state.showAll = false;
-  $('#board-title').textContent = `Which ${{ route: 'routes', direction: 'directions' }[state.group]} are most stressed in the corridor, by hour`;
+  boardTitle();
   loadBoard();
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { setTiles(); loadCorridor(); mapLegend(); loadLive(); loadRoads(); loadBaseline(); reloadData(); });

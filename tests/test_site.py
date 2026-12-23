@@ -31,12 +31,12 @@ def test_build_writes_every_file(tmp_path):
     geo = json.loads((tmp_path / "routes_geo.json").read_text())
     assert geo["shapes"]["sh1"] == {"route_id": RID, "line": ["_p~iF~ps|U_ulLnnqC"], "stops": ["s1", "s2"],
                                     "trips_per_day": 80, "corridor": 1, "source": None}
-    assert len(geo["codes"]) == 14
+    assert len(geo["codes"]) == 43
     assert geo["stops"] == {"s1": ["Old Head Post Office", 17.6955, 83.293], "s2": ["Jagadamba", 17.7109, 83.3021]}
     groups = json.loads((tmp_path / "groups.json").read_text())
-    assert set(groups) == set(sitedata.GROUPS) and groups["route"]["rows"][0]["key"] == "Apsrtc"
+    assert set(groups) == {a + g for a in ("", "jagadamba|") for g in sitedata.GROUPS} and groups["route"]["rows"][0]["key"] == "Apsrtc"
     days = json.loads((tmp_path / "days.json").read_text())
-    assert "all" in days and "route:Apsrtc" in days
+    assert {"all", "route:Apsrtc", "jagadamba|all"} <= set(days)
 
 
 def test_push_branch_replaces_the_whole_branch(tmp_path):
@@ -60,9 +60,9 @@ def test_push_branch_replaces_the_whole_branch(tmp_path):
     assert run("rev-list", "--count", "site-data", cwd=tmp_path / "remote.git").stdout.strip() == "1"   # no history
 
 
-def test_page_shows_exactly_the_14_routes():
+def test_page_shows_exactly_the_routes_covered():
     """web/app.js keeps its own list of the routes it may show (so stale published data cannot add others):
-    it must match vizbus/routenames.py, and its five colour sections must cover the 14 numbers once each."""
+    it must match vizbus/routenames.py, and its colour sections must cover the numbers once each."""
     import re
     from vizbus import routenames
     js = (Path(__file__).resolve().parent.parent / "web" / "app.js").read_text(encoding="utf-8")
@@ -70,4 +70,4 @@ def test_page_shows_exactly_the_14_routes():
     assert ids == {rid: code for rid, (code, _) in routenames.PUBLIC.items()}
     sections = re.search(r"const SECTIONS = \[(.*?)\n\];", js, re.S).group(1)
     codes = re.findall(r"\['([^']+)', '#[0-9a-f]{6}'\]", sections)
-    assert sorted(codes) == sorted(routenames.CODES) and len(codes) == 14
+    assert sorted(codes) == sorted(routenames.CODES)

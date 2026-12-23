@@ -88,13 +88,19 @@ def _mark(all_tracks):
 _memo = {}   # one entry: the figures on one page all rest on the same stored fixes
 
 
-def _result(conn):
+def data_key(conn):
+    """Changes whenever the stored fixes or the rule's settings do. Its first part is the database file
+    ('' in memory: do not cache on it)."""
     c = conn.execute("SELECT COUNT(*), MAX(fix_ts), MAX(seen_ts) FROM bus_obs").fetchone()
     path = conn.execute("PRAGMA database_list").fetchone()[2]
-    key = (path or id(conn), *c, config.PARKED_RADIUS_M, config.PARKED_AFTER_S, config.PARKED_MAX_GAP_S,
-           tuple(config.LAYOVER_PLACES))
+    return (path, *c, config.PARKED_RADIUS_M, config.PARKED_AFTER_S, config.PARKED_MAX_GAP_S,
+            tuple(config.LAYOVER_PLACES))
+
+
+def _result(conn):
+    key = data_key(conn)
     hit = _memo.get("last")
-    if hit is None or hit[0] != key or not path:
+    if hit is None or hit[0] != key or not key[0]:
         hit = _memo["last"] = (key, _mark(tracks(conn)))
     return hit[1]
 
