@@ -190,16 +190,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, stress.grid(conn(), q))
             if path == "/api/export/groups.csv":
                 d = stress.group_by_hour(conn(), q)
-                rows = [[r["key"], r["label"], h] + [s[k] for k in METRIC_KEYS]
+                rows = [[r["key"], r["label"], h] + [s[k] for k in METRIC_KEYS] + ["" if s["enough"] else "yes"]
                         for r in d["rows"] for h, s in sorted(r["cells"].items())]
-                return self.send(200, to_csv([d["group"], "label", "hour_ist"] + METRIC_KEYS, rows),
+                return self.send(200, to_csv([d["group"], "label", "hour_ist"] + METRIC_KEYS + ["fewer_than_3_readings"], rows),
                                  "text/csv; charset=utf-8",
                                  {"Content-Disposition": "attachment; filename=corridor_by_hour.csv"})
             if path == "/api/export/days.csv":
                 d = stress.day_by_hour(conn(), q)
-                rows = [[r["key"], h] + [s[k] for k in METRIC_KEYS]
+                rows = [[r["key"], h] + [s[k] for k in METRIC_KEYS] + ["" if s["enough"] else "yes"]
                         for r in d["rows"] for h, s in sorted(r["cells"].items())]
-                return self.send(200, to_csv(["date_ist", "hour_ist"] + METRIC_KEYS, rows),
+                return self.send(200, to_csv(["date_ist", "hour_ist"] + METRIC_KEYS + ["fewer_than_3_readings"], rows),
                                  "text/csv; charset=utf-8",
                                  {"Content-Disposition": "attachment; filename=corridor_by_day.csv"})
             return self.send(404, {"error": "not found"})

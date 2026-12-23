@@ -96,6 +96,10 @@ function badge(code, tag = 'b') {
   return b;
 }
 
+// Every figure resting on fewer than 3 readings says so in words; heat cells, too small for words, are hatched.
+const THIN = 'fewer than 3 readings';
+const thinNote = () => el('small', 'few', THIN);
+
 function legend(box, m, edges, opts = {}) {
   box.replaceChildren();
   const ramp = RAMP[opts.ramp || M[m].ramp][opts.mode || (isDark() ? 'dark' : 'light')];
@@ -107,7 +111,7 @@ function legend(box, m, edges, opts = {}) {
     const txt = i === 0 ? `under ${edges[0]}${u}` : i === n ? `${edges[n - 1]}${u} or more` : `${edges[i - 1]}–${edges[i]}${u}`;
     const sw = el('span', 'sw'); const sq = el('i', opts.dot ? 'dot' : null); sq.style.background = c; sw.append(sq, txt); box.append(sw);
   });
-  if (opts.hatch !== false) { const sw = el('span', 'sw'); sw.append(el('i', 'hatch'), 'fewer than 3 fixes'); box.append(sw); }
+  if (opts.hatch !== false) { const sw = el('span', 'sw'); sw.append(el('i', 'hatch'), THIN); box.append(sw); }
   if (opts.extra) opts.extra.forEach(([cls, style, t]) => { const sw = el('span', 'sw'); const i = el('i', cls); Object.assign(i.style, style); sw.append(i, t); box.append(sw); });
 }
 
@@ -151,7 +155,7 @@ function tipLines(m, s, title, sub) {
   out.push(el('div', null, title)); if (sub) out.push(el('div', 'm', sub));
   const rows = [['Stress', s.stress, ''], ['Median speed', s.speed, ' km/h'], ['Crawling', s.crawl, '%'], ['Median delay', s.delay, ' min'], ['Fixes', s.fixes, ''], ['Bus trips', s.buses, '']];
   for (const [k, val, u] of rows) { if (val === undefined) continue; const r = el('div', 'r'); r.append(el('span', 'm', k), el('span', null, val == null ? '–' : val + u)); out.push(r); }
-  if (s.enough === false) out.push(el('div', 'm', 'Too few fixes to rely on'));
+  if (s.enough === false) out.push(el('div', 'm', `Based on ${THIN}: do not rely on it`));
   return out;
 }
 
@@ -178,6 +182,7 @@ function renderMatrix(box, rows, opt) {
     }
     const t = el('div', 'tot', r.totText ?? fmt(m, r.total && (m === 'buses' ? r.total.buses : r.total[m])));
     if (r.totSub) t.append(el('small', null, r.totSub));
+    if (r.total?.enough === false) t.append(thinNote());
     box.append(t);
   });
   box.onpointermove = ev => {
@@ -207,6 +212,7 @@ function tableView(tbl, rows, firstHead) {
     const row = el('tr');
     [r.title + (r.sub ? ' · ' + r.sub : ''), s.stress, s.speed, s.crawl, s.delay, s.fixes, s.buses, worst ? `${pad(worst[0])}:00 (${worst[1].stress})` : '–']
       .forEach((v, i) => row.append(el('td', i ? 'num' : null, v == null ? '–' : String(v))));
+    if (s.enough === false) row.cells[1].append(thinNote());
     tb.append(row);
   }
   tbl.append(tb);
@@ -455,7 +461,7 @@ function mapLegend() {
       const e = M.stress.edges, n = e.length;
       RAMP.heat.light.forEach((c, i) => { const sw = el('span', 'sw'), b = el('i', 'bar'); b.style.background = c;
         sw.append(b, i === 0 ? `under ${e[0]}` : i === n ? `${e[n - 1]} or more` : `${e[i - 1]}–${e[i]}`); row.append(sw); });
-      const thin = el('span', 'sw'), ti = el('i', 'bar'); Object.assign(ti.style, { background: RAMP.heat.light[2], opacity: .45 }); thin.append(ti, 'fewer than 3 readings');
+      const thin = el('span', 'sw'), ti = el('i', 'bar'); Object.assign(ti.style, { background: RAMP.heat.light[2], opacity: .45 }); thin.append(ti, THIN);
       const none = el('span', 'sw'), ni = el('i', 'bar'); ni.style.background = MAP_AXIS; none.append(ni, 'no live readings');
       row.append(thin, none);
     } else {
@@ -607,13 +613,14 @@ function buildLiveRoutes() {
   }));
 }
 
-// A stress figure with its red swatch; hatched when it rests on fewer than 3 readings.
+// A stress figure with its red swatch; hatched and labelled when it rests on fewer than 3 readings.
 function stressChip(s, opts = {}) {
   const w = el('span', 'sx');
   if (!s || s.stress == null) { w.append(el('span', 'm', opts.none || 'no speed yet')); return w; }
   const i = el('i'); i.style.background = colorOf('stress', s.stress, M.stress.edges); if (!s.enough) i.classList.add('thin');
   w.append(i, el('b', null, String(s.stress)));
-  if (opts.parts) w.append(el('span', 'm', ` ${s.speed ?? '–'} km/h median · ${s.crawl ?? '–'}% crawling${s.delay != null ? ` · ${s.delay} min late` : ''} · ${s.n} reading${s.n === 1 ? '' : 's'}${s.enough ? '' : ', too few to rely on'}`));
+  if (opts.parts) w.append(el('span', 'm', ` ${s.speed ?? '–'} km/h median · ${s.crawl ?? '–'}% crawling${s.delay != null ? ` · ${s.delay} min late` : ''} · ${s.n} reading${s.n === 1 ? '' : 's'}`));
+  if (!s.enough) w.append(thinNote());
   w.title = `Live stress ${s.stress}: from ${s.n} speed reading(s) over the last 15 minutes`;
   return w;
 }
@@ -692,7 +699,7 @@ async function loadRoads() {
       const p = f.properties;
       if (state.corridorSegs.has(p.id)) corr.push(p);
       L.geoJSON(f, { pane: 'roadPane', style: { color: mapColor('speed', p.speed_kmph_now, M.speed.edges), weight: 4, opacity: .9 } })
-        .bindTooltip(() => `${titleCase(p.from_stop)} → ${titleCase(p.to_stop)}: ${p.speed_kmph_now} km/h over the last hour (${p.buses_last_hour} buses); typical ${p.speed_kmph_typical ?? '–'} km/h`, { sticky: true })
+        .bindTooltip(() => `${titleCase(p.from_stop)} → ${titleCase(p.to_stop)}: ${p.speed_kmph_now} km/h over the last hour (${p.buses_last_hour} buses${p.buses_last_hour < 3 ? ', fewer than 3: do not rely on it' : ''}); typical ${p.speed_kmph_typical ?? '–'} km/h`, { sticky: true })
         .addTo(layers.roads);
     }
     if (corr.length) {
@@ -912,7 +919,7 @@ function routeCard() {
 
   const tot = state.routeTotals?.get(r.code);
   if (tot) {
-    const p = el('p', 'note'); p.append(`Collected so far in the corridor: stress ${tot.stress != null ? Math.round(tot.stress) : '–'} from ${tot.fixes.toLocaleString()} fixes, median ${tot.speed ?? '–'} km/h. `);
+    const p = el('p', 'note'); p.append(`Collected so far in the corridor: stress ${tot.stress != null ? Math.round(tot.stress) : '–'} from ${tot.fixes.toLocaleString()} fixes${tot.enough ? '' : ` (${THIN}: do not rely on it)`}, median ${tot.speed ?? '–'} km/h. `);
     const a = el('a', null, 'Day by day ↓'); a.href = '#days-sec'; p.append(a); box.append(p);
   }
   if (!list.length) { box.append(el('p', 'note', `No line is known for ${r.code}, so its route cannot be drawn.`)); return; }
