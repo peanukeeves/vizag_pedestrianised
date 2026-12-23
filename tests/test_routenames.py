@@ -1,4 +1,4 @@
-"""The 14 Old Head Post Office routes, their lines (vizbus/routenames.py) and pruning (vizbus/prune.py)."""
+"""The routes covered, their lines (vizbus/routenames.py) and pruning (vizbus/prune.py)."""
 import csv
 import gzip
 import json
@@ -46,8 +46,11 @@ def _osm(tmp_path, **extra):
     return f
 
 
-def test_the_14_routes():
-    assert set(routenames.CODES) == CODES and len(routenames.CODES) == 14
+def test_the_routes_covered():
+    assert {c for c, _ in routenames.OHPO_ROUTES.values()} == CODES and set(routenames.CODES[:14]) == CODES
+    assert len(routenames.PUBLIC) == len(routenames.OHPO_ROUTES) + len(routenames.JAGADAMBA_ROUTES)   # no route twice
+    assert len(routenames.JAGADAMBA_ROUTES) == 40 and len(routenames.CODES) == 43
+    assert not CODES & {c for c, _ in routenames.JAGADAMBA_ROUTES.values()}   # a new route never joins an old one's figures
     assert routenames.KEEP == frozenset(routenames.PUBLIC)
     assert routenames.PUBLIC[CH01][0] == "Apsrtc"
 
@@ -107,7 +110,7 @@ def test_shipped_osm_lines():
             assert len(pts) >= 2 and all(17.6 < la < 17.95 and 83.1 < lo < 83.45 for la, lo in pts)
 
 
-def test_shipped_traced_lines_are_for_the_14_routes():
+def test_shipped_traced_lines_are_for_routes_covered():
     fitted = json.loads(config.ROUTE_LINES_PATH.read_text(encoding="utf-8"))
     assert fitted
     for key, v in fitted.items():

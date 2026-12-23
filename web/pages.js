@@ -202,7 +202,7 @@
     for (const { ent, v, reg, t } of newest.values()) {
       const id = v.veh?.id || ent.id;
       const tripId = v.trip?.trip_id || (/^\d+_/.test(id) ? id.slice(id.indexOf('_') + 1) : id);
-      if (!lk.routes[v.trip?.route_id]) continue;    // not on an Old Head Post Office route
+      if (!lk.routes[v.trip?.route_id]) continue;    // not on a route covered
       const [code, name] = lk.routes[v.trip.route_id];
       const h = fixes.get(reg) || {};
       if (!h.last || t > h.last.t) { h.prev = h.last; h.last = { lat: v.pos.lat, lon: v.pos.lon, t }; fixes.set(reg, h); }
@@ -232,7 +232,7 @@
     const r = await real(`${ROADS_URL}?bbox=${lk.vizag_bbox.map(x => x.toFixed(5)).join(',')}&when=now`, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`traffic API HTTP ${r.status}`);
     const doc = await r.json();
-    const mine = new Set(lk.segments || []);    // roads used by the Old Head Post Office routes
+    const mine = new Set(lk.segments || []);    // roads used by the routes covered
     const features = (doc.features || []).filter(f => f.properties?.speed_kmph_now != null && (!mine.size || mine.has(f.properties.id)))
       .map(f => ({ type: 'Feature', geometry: f.geometry, properties: Object.fromEntries(KEEP.map(k => [k, f.properties[k] ?? null])) }));
     return { type: 'FeatureCollection', freshness: doc.freshness, features };
@@ -240,7 +240,7 @@
 
   // ---------- answer the page's /api/ calls ----------
   const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
-  const SEL = ['route', 'direction'];
+  const SEL = ['route', 'direction'], AREA = q => q.get('area') === 'jagadamba' ? 'jagadamba|' : '';
   window.fetch = async (url, opts) => {
     const s = String(url);
     if (!s.startsWith('/api/')) return real(url, opts);
@@ -249,11 +249,14 @@
       if (p === '/api/live') return reply(await live());
       if (p === '/api/live/roads') return reply(await roads());
       if (p === '/api/routes/geo') return reply(await data('routes_geo'));
-      if (p === '/api/heat/groups') return reply((await data('groups'))[q.get('group') || 'route']);
+      if (p === '/api/heat/groups') {
+        const d = (await data('groups'))[AREA(q) + (q.get('group') || 'route')];
+        return reply(d || { columns: [...Array(24).keys()], rows: [], fixes: 0 });     // data published before the Jagadamba tables
+      }
       if (p === '/api/heat/days') {
         const days = await data('days'), k = SEL.find(x => q.get(x));
-        const d = k ? days[`${k}:${q.get(k)}`] : days.all;
-        if (!d && k === 'route') return reply({ columns: [...Array(24).keys()], rows: [], fixes: 0 });   // every route with fixes is kept: none yet
+        const d = days[AREA(q) + (k ? `${k}:${q.get(k)}` : 'all')];
+        if (!d && (k === 'route' || AREA(q))) return reply({ columns: [...Array(24).keys()], rows: [], fixes: 0 });   // every route with fixes is kept: none yet
         return d ? reply(d) : reply({ error: 'no day-by-day view for that row on this site' }, 404);
       }
       const name = { '/api/coverage': 'coverage', '/api/corridor': 'corridor', '/api/baseline': 'baseline', '/api/heat/grid': 'grid' }[p];
@@ -266,7 +269,7 @@
     for (const id of ['csv-groups', 'csv-days']) { const e = document.getElementById(id); if (e) e.hidden = true; }
     const n = document.createElement('p');
     n.className = 'snapnote';
-    n.textContent = 'Live: buses and road speeds refresh every 30 seconds straight from the APSRTC feeds. The heat tables use everything collected so far and refresh about every 10 minutes. The Route filter works here; the date, day, hour and direction filters and the CSV downloads need the local version (python start.py).';
+    n.textContent = 'Live: buses and road speeds refresh every 30 seconds straight from the APSRTC feeds. The heat tables use everything collected so far and refresh about every 10 minutes. The Route and Area filters work here; the date, day, hour and direction filters and the CSV downloads need the local version (python start.py).';
     document.getElementById('filters').after(n);
   });
 })();

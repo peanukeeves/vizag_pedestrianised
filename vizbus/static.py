@@ -86,10 +86,10 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
     routes = {r["route_id"]: r for r in _rows(zf, "routes.txt")}
     trips = {}
     for r in _rows(zf, "trips.txt"):
-        if r["trip_id"] in trip_stops and r["route_id"] in routenames.KEEP:   # the Old Head Post Office routes only
+        if r["trip_id"] in trip_stops and r["route_id"] in routenames.KEEP:   # only the routes covered
             trips[r["trip_id"]] = r
     kept = {t["route_id"] for t in trips.values()}
-    log(f"  {len(trips)} trips on {len(kept)} of the {len(routenames.KEEP)} Old Head Post Office routes")
+    log(f"  {len(trips)} trips on {len(kept)} of the {len(routenames.KEEP)} routes covered")
     if len(kept) < len(routenames.KEEP):
         log(f"  WARNING: not in this timetable: {', '.join(sorted(routenames.KEEP - kept))} "
             "(renamed? update vizbus/routenames.py)")

@@ -1,8 +1,9 @@
-"""The routes this dashboard covers: the buses that serve Old Head Post Office, by their public names.
+"""The routes this dashboard covers, by their public names: the buses that serve Old Head Post
+Office, and (added 24 Dec 2026) every other route that calls at Jagadamba, in either direction.
 
 Google Maps' "Old Head Post Office" bus stop lists fourteen: 5, 5S, 5V, 6D, 25E, 25P, 48A, 52D,
 52V/G, 60, 60C, 60H, APSRTC and Apsrtc. The last two are buses Google shows with no number:
-"APSRTC" to Venkojipalem and RTC Complex, and "Apsrtc" to Waltair Depot. Everything else
+"APSRTC" to Venkojipalem and RTC Complex, and "Apsrtc" to Waltair Depot. Everything on neither list
 (other routes, and buses on trips the timetable does not list) is left out of the collection,
 the analysis and the map (prune.py removes it from data collected earlier).
 
@@ -12,6 +13,14 @@ time: Google's departures from Old Head Post Office (its departure board, and tr
 directions asked for an exact departure time) leave at the same minutes, to the same places,
 as the timetable's trips; e.g. 60C to Arilova Colony at 16:10, 16:20, 16:30 ... is A232, and
 "Apsrtc" to Waltair Depot at 19:25, 19:45, 20:10 ... is CH01.
+
+The Jagadamba routes are every timetable route in Visakhapatnam with a trip that calls at the stop
+"Jagadamba" (JAGADAMBA_STOP). Their public numbers come from published route lists (APSRTC depot
+list, Wikipedia's RK Beach page, the OpenStreetMap wiki, sachivalayam.in), given only where
+the published route runs the same way between the same ends, or ends one stop away: 99, 28, 28A,
+28A/D, 28H, 28P, 28Z/H, 68K, 10K, 25M, 25D/V, 1T, 63C and 66V. The rest have no published number that
+fits, so they keep APSRTC's own timetable code (A024, PP18, MK03 ...). Unlike the first fourteen,
+none of these was checked against Google Maps' departure times.
 
 Lines on the map, best first: the route's OpenStreetMap relation (osm_lines.json, from
 fetch_osm_lines.py; reversed when OSM maps only the other direction), else the roads its own
@@ -26,8 +35,10 @@ from .db import set_meta
 
 OHPO = "Old Head Post Office"
 
+JAGADAMBA_STOP = "240929"
+
 # timetable route_id -> (public route number, name as Google Maps and APSRTC give it)
-PUBLIC = {
+OHPO_ROUTES = {
     "ao12-old-head-post-office-pendurthi": ("5", f"{OHPO} – Pendurthi"),
     "ao11-old-head-post-office-srama-shakti-nagar": ("5S", f"{OHPO} – Srama Shakti Nagar"),
     "ao41-old-head-post-office-vuda-colony": ("5V", f"{OHPO} – Vuda Colony"),
@@ -48,8 +59,52 @@ PUBLIC = {
     "gc21-old-head-post-office-rtc-complex-vsp": ("APSRTC", f"{OHPO} – RTC Complex VSP"),
     "ch01-old-head-post-office-waltair-depot": ("Apsrtc", f"{OHPO} – Waltair Depot"),
 }
+# the other routes that call at Jagadamba, busiest first
+JAGADAMBA_ROUTES = {
+    "or92-old-gajuwaka-r-k-beach": ("99", "RK Beach – Old Gajuwaka"),
+    "f017-r-k-beach-simhachalam-hill": ("28H", "RK Beach – Simhachalam Hill"),
+    "f091-r-k-beach-simhachalam": ("28", "RK Beach – Simhachalam"),
+    "g035-kottavalasa-r-k-beach": ("68K", "RK Beach – Kottavalasa"),
+    "kg01-kailasagiri-railway-station-vsp": ("10K", "Railway Station – Kailasagiri"),
+    "mk05-boravanipalem-r-k-beach": ("25M", "RK Beach – Boravanipalem"),
+    "a024-gollala-endada-town-kotharoad": ("A024", "Town Kotha Road – Gollala Endada"),
+    "pp18-pothinamallayyapalem-r-k-beach": ("PP18", "RK Beach – Pothinamallayyapalem"),
+    "gh04-r-k-beach-vudacol-ph2": ("GH04", "RK Beach – VUDA Colony Phase 2"),
+    "kv03-pendurthi-r-k-beach": ("28A", "RK Beach – Pendurthi"),
+    "ng02-town-koth-raod-vambay-colony": ("25D/V", "Town Kotha Road – Vambay Colony"),
+    "bk03-amaravathi-colony-town-koth-raod": ("BK03", "Town Kotha Road – Amaravathi Colony"),
+    "mk03-anandapuram-r-k-beach": ("MK03", "RK Beach – Anandapuram"),
+    "jn02-r-k-beach-tungalam": ("1T", "RK Beach – Tungalam"),
+    "f016-r-k-beach-sabbavaram": ("28P", "RK Beach – Sabbavaram"),
+    "a091-collector-office-devarapalle": ("A091", "Collector Office – Devarapalle"),
+    "f017-gulivindada-r-k-beach": ("28A/D", "RK Beach – Gulivindada"),
+    "k092-devarapalle-r-k-beach": ("K092", "RK Beach – Devarapalle"),
+    "a022-hill-no-2-r-k-beach": ("A022", "RK Beach – Hill No 2"),
+    "a091-k-kotapadu-vsp-waltair-depot": ("A091", "Waltair Depot – K Kotapadu"),
+    "jn08-gangavaram-colony-r-k-beach": ("JN08", "RK Beach – Gangavaram Colony"),
+    "ng01-town-koth-raod-ysr-nagar": ("NG01", "Town Kotha Road – YSR Nagar"),
+    "sk31-devarapalle-r-k-beach": ("SK31", "RK Beach – Devarapalle"),
+    "a091-collector-office-k-kotapadu-vsp": ("A091", "Collector Office – K Kotapadu"),
+    "a091-devarapalle-waltair-depot": ("A091", "Waltair Depot – Devarapalle"),
+    "gh13-appikonda-part-r-k-beach": ("63C", "RK Beach – Appikonda"),
+    "p031-vyachalam-waltair-depot": ("P031", "Waltair Depot – Vyachalam"),
+    "jn15-old-gajuwaka-r-k-beach": ("99", "RK Beach – Old Gajuwaka"),
+    "a022-maddilapalem-r-k-beach": ("A022", "RK Beach – Maddilapalem"),
+    "gv99-kailasagiri-rtc-complex-vsp": ("10K", "RTC Complex – Kailasagiri"),
+    "mk03-boravanipalem-collector-office": ("25M", "Collector Office – Boravanipalem"),
+    "mk03-anandapuram-collector-office": ("MK03", "Collector Office – Anandapuram"),
+    "mk04-r-k-beach-vambay-colony": ("MK04", "RK Beach – Vambay Colony"),
+    "or92-r-k-beach-vangali": ("66V", "RK Beach – Vangali"),
+    "p031-mvp-rythu-bajar-oldbusstand-vsp": ("P031", "Old Bus Stand – MVP Rythu Bazaar"),
+    "p041-ramayogi-agraharam-waltair-depot": ("P041", "Waltair Depot – Ramayogi Agraharam"),
+    "pp18-old-head-post-office-shambuvanipalem": ("PP18", "Old Head Post Office – Shambuvanipalem"),
+    "sk31-r-k-beach-simhachalam-depot": ("SK31", "RK Beach – Simhachalam Depot"),
+    "zh11-simhachalam-zp-by-coffice": ("28Z/H", "Zilla Parishad – Simhachalam"),
+    "v027-gavaravaram-waltair-depot": ("V027", "Waltair Depot – Gavaravaram"),
+}
+PUBLIC = {**OHPO_ROUTES, **JAGADAMBA_ROUTES}
 KEEP = frozenset(PUBLIC)            # every other route is left out
-CODES = list(dict.fromkeys(code for code, _ in PUBLIC.values()))   # the 14, in Google's order
+CODES = list(dict.fromkeys(code for code, _ in PUBLIC.values()))   # the 14 in Google's order, then Jagadamba's
 
 
 def line_key(route_id, stop_ids):
