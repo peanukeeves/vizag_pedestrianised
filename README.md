@@ -172,6 +172,28 @@ If no delay is known, the other two weights are scaled up to sum to 1. The weigh
 5 km/h threshold and the 30-minute cap are in `vizbus/config.py`. The dashboard also
 shows each part on its own (speed, crawling, delay), so you need not trust the blend.
 
+## Parked buses
+
+A parked bus keeps reporting 0 km/h, which would read as a jam. `vizbus/parking.py` leaves a reading
+out of every stress figure when either:
+
+1. it is within 80 m of the centre of the bus bay beside Old Head Post Office (about 225 m from the
+   stop, so the 150 m terminus rule misses it) or of Waltair Depot. In both, at least 80% of readings
+   are below 5 km/h: buses stand there and do not drive through; or
+2. it touches a **stay of 10 minutes or more within 60 m of one spot**. All of the stay is left out,
+   with the reading on arrival and the first after leaving, whose speeds include time spent standing.
+
+A bus in traffic is one that moves: 60 m in 10 minutes is 0.4 km/h, slower than a jam creeps. The
+live figures in the browser use the same rule and settings; there a stop only becomes parked once
+it has lasted 10 minutes, so a bus that has just parked can still raise the live figure until then.
+The collector publishes the stays still going on, so a page just opened knows how long a bus has stood.
+No reading is deleted. The thresholds are in `vizbus/config.py`. To check the rule yourself:
+
+```bash
+python parking_report.py                 # stress of each route with and without parked buses
+python parking_report.py --csv stays.csv # every stay left out: route, place, start, minutes, map link
+```
+
 ## Changing the highlighted area
 
 `corridor.geojson` holds the corridor: the 8 stop-to-stop roads between Poorna Market,
@@ -225,6 +247,7 @@ commits of the `data` branch's history are not rewritten.
 - **Terminus layovers are left out.** Many corridor routes start and end at Old Head Post
   Office. Fixes within 150 m of a trip's first or last stop are left out of the stress figures.
   For buses not in the timetable, the radius applies around any major terminus.
+- **Parked buses are left out.** See "Parked buses" below.
 - **Route versus duty code.** The code inside a live bus id (e.g. `M010`) is a duty/schedule
   code. The timetable maps it to the route the bus runs (e.g. `A011`). A bus on a trip the
   timetable doesn't list cannot be put on a route, so it is left out.

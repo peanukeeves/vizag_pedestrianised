@@ -13,14 +13,15 @@ Stress index (0-100), per group of buses and time bucket, in the corridor:
 
 If no delay is known for a bucket, the other two weights are scaled up to
 sum to 1. Fixes within 150 m of the trip's first or last stop are left out
-(layovers at a terminus are not congestion). Weights live in config.py.
+(layovers at a terminus are not congestion), and so are readings from parked buses
+(parking.py says how those are told from buses in traffic). Weights live in config.py.
 """
 import datetime as _dt
 import json
 import statistics
 from collections import defaultdict
 
-from . import config
+from . import config, parking
 from .geo import cell_bounds
 
 IST = config.IST_OFFSET_S
@@ -106,7 +107,8 @@ def corridor_rows(conn, f=None, include_terminus=False):
         w.append("COALESCE(at_terminus, 0) = 0")
     sql = (f"SELECT fix_ts, vehicle_id, route_code, route_id, corridor_dir, speed_kmph, delay_s, "
            f"{SQL_DATE} AS d, {SQL_HOUR} AS h FROM bus_obs WHERE {' AND '.join(w)}")
-    return [dict(r) for r in conn.execute(sql, a)]
+    parked = parking.parked_keys(conn)
+    return [dict(r) for r in conn.execute(sql, a) if (r["vehicle_id"], r["fix_ts"]) not in parked]
 
 
 def free_flow(conn, rows=None):
@@ -193,9 +195,12 @@ def day_by_hour(conn, f):
 
 def grid(conn, f):
     """Spatial heat map over the whole city (or a bbox): mean speed and crawl
-    share per grid cell, from every stored fix (terminus layovers excluded)."""
+    share per grid cell, from every stored fix (terminus layovers and parked buses excluded)."""
     w, a = _where(f)
     w.append("COALESCE(at_terminus, 0) = 0")
+    parked = parking.parked_keys(conn)
+    conn.create_function("is_parked", 2, lambda vid, ts: (vid, ts) in parked)
+    w.append("NOT is_parked(vehicle_id, fix_ts)")
     if f.get("bbox"):
         min_lon, min_lat, max_lon, max_lat = (float(x) for x in f["bbox"].split(","))
         w.append("lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?")
@@ -256,7 +261,8 @@ def coverage(conn):
     stalls = upstream_stalls(conn)
     return {"first_fix": one["a"], "last_fix": one["b"], "fixes": one["n"], "corridor_fixes": one["c"] or 0,
             "buses": one["buses"], "days": one["days"], "dates": dates,
-            "polls_last_hour": polls, "collection_started": int(started[0]) if started else None, "stalls": stalls}
+            "polls_last_hour": polls, "collection_started": int(started[0]) if started else None, "stalls": stalls,
+            "parking": parking.for_page(conn)}
 
 
 def upstream_stalls(conn, keep=20):
