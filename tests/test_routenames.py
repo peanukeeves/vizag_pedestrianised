@@ -182,3 +182,17 @@ def test_prune_shards_keeps_roads_when_the_road_list_is_empty(tmp_path):
     _write_gz_csv(raw / "100000_segment_obs.csv.gz", ["segment_id", "source_ts"], [["a", 1]])
     assert prune.prune_shards(tmp_path, set(), now=NOW, log=lambda m: None)["other_roads"] == 0
     assert _read(raw / "100000_segment_obs.csv.gz") == [["a", "1"]]
+
+
+def test_a_trace_that_fits_its_buses_better_beats_osm(tmp_path):
+    c = _db(tmp_path)
+    trace = [(17.6955, 83.2930), (17.7100, 83.3050)]
+    t = tmp_path / "traced.json"
+    # one stop fewer than stored: still this direction
+    key = routenames.line_key(RID, ["1", "2", "2b", "2c", "2d", "3"])
+    c.execute("UPDATE route_shapes SET stop_ids='1 2 2b 2c 3' WHERE shape_id='s1'")
+    t.write_text(json.dumps({key: {"line": shapes.encode(trace), "over_osm": True}}))
+    routenames.apply_lines(c, _osm(tmp_path), t)
+    lines = dict(c.execute("SELECT shape_id, line FROM route_shapes WHERE route_id=?", (RID,)).fetchall())
+    assert shapes.decode(lines["s1"]) == trace
+    assert shapes.decode(lines["s2"]) == PTS[::-1]          # the other direction keeps OSM's

@@ -267,23 +267,20 @@ commits of the `data` branch's history are not rewritten.
   not checked by departure time. Data collected before the rename is relabelled when it is loaded.
   Google lists two routes there with no number, as "APSRTC" and "Apsrtc": `GC21` (to
   Venkojipalem and RTC Complex) and `CH01` (to Waltair Depot), matched the same way.
-- **Route lines from OpenStreetMap.** The timetable gives each route only 6–15 timing points, so a
-  line drawn through them guesses the roads in between. Each route direction is drawn instead from
-  the first of:
-  1. its OpenStreetMap route relation (see the
-     [Visakhapatnam APSRTC bus routes](https://wiki.openstreetmap.org/wiki/Visakhapatnam_APSRTC_Bus_Routes)
-     wiki page), drawn as mapped, even where incomplete; where OSM has only the other direction,
-     that one reversed. OSM has 25P (inbound only), 48A (inbound stops about 5 km short of
-     Madhavadhara), 52D, 60C, 60H (as "6H", ending about 4 km short of Old Post Office) and
-     APSRTC (as "14", Old Post Office – Venkojipalem). `fetch_osm_lines.py` downloads them into
-     `vizbus/osm_lines.json`;
-  2. the roads the route's own buses were seen driving, map-matched to OpenStreetMap with Valhalla
-     (`fit_route_lines.py`, saved in `vizbus/route_lines.json`): 5, 5S, 5V, 6D, 25E, 52V/G, 60;
-  3. the timetable's own shape (Apsrtc / `CH01`).
+- **Route lines.** The timetable gives each route only 6–30 timing points, so a line drawn through
+  them guesses the roads in between. `fit_route_lines.py` draws each direction from its own buses
+  instead. All recorded positions of all buses, on one 15 m grid, show the roads buses use; a
+  direction's most complete trips are traced along them; and the line kept is the one that best fits
+  every recorded position of that direction ("cover" = share of positions within 60 m, "support" =
+  share of the line within 400 m of a position; both are stored in `vizbus/route_lines.json`).
+  An OpenStreetMap route relation (`fetch_osm_lines.py`, `vizbus/osm_lines.json`; see the
+  [wiki page](https://wiki.openstreetmap.org/wiki/Visakhapatnam_APSRTC_Bus_Routes)) is used where it
+  fits the buses as well: one direction each of 25P and 52D. The others were replaced on 24 Dec 2026
+  because they missed their buses, e.g. 60H's covered 19–74% of the positions and its traces 90–95%.
+  GH04, JN08 and 66V have under 40 recorded positions, so theirs lean on the timetable's points.
 
-  The route card on the dashboard says which, with a link to the OSM relation. Route lines and
-  map tiles © OpenStreetMap contributors, under the
-  [Open Database License](https://www.openstreetmap.org/copyright).
+  The route card on the dashboard says which. OSM lines and map tiles © OpenStreetMap
+  contributors, under the [Open Database License](https://www.openstreetmap.org/copyright).
 - **Stop position fix.** The timetable puts Old Head Post Office about 2.4 km south of where
   buses actually stop. The collector uses the traffic API's position, which comes from the
   buses themselves.
