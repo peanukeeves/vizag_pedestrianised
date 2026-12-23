@@ -1,5 +1,6 @@
 """Static reference data: APSRTC timetable (GTFS) + road segments + corridor."""
 import csv
+import gzip
 import io
 import json
 import time
@@ -60,7 +61,26 @@ def _towards(name):
     return name.title()
 
 
-def build(conn, gtfs_path=None, force_corridor=False, log=print):
+def _merge_roads(doc, path, log):
+    """The traffic API lists only roads that buses used lately, so at night it leaves most out. Add
+    the ones an earlier build saw (kept in path, a .json.gz), and remember any new one there."""
+    path = Path(path)
+    known = {}
+    if path.exists():
+        try:
+            known = json.loads(gzip.decompress(path.read_bytes()))
+        except (OSError, ValueError, EOFError) as e:
+            log(f"  could not read {path}: {e}")
+    fresh = {f["properties"]["id"]: f for f in doc.get("features", [])
+             if (f.get("geometry") or {}).get("type") == "LineString"}
+    if set(fresh) - set(known):
+        body = json.dumps({**known, **fresh}, separators=(",", ":"), sort_keys=True).encode()
+        path.write_bytes(gzip.compress(body, mtime=0))
+    log(f"  {len(fresh)} roads now, {len(set(known) - set(fresh))} more remembered")
+    return {**doc, "features": list({**known, **fresh}.values())}
+
+
+def build(conn, gtfs_path=None, force_corridor=False, log=print, roads_path=None):
     bbox = config.VIZAG_BBOX
     zpath = get_gtfs_zip(gtfs_path, log)
     log(f"Reading {zpath}")
@@ -97,6 +117,8 @@ def build(conn, gtfs_path=None, force_corridor=False, log=print):
     # Road segments + 7-day typical speed by hour, from the traffic API.
     log("Fetching road segments and 7-day hourly profiles from the traffic API ...")
     _, _, seg_doc = feeds.traffic_speeds(bbox, when="typical", profile=True)
+    if roads_path:
+        seg_doc = _merge_roads(seg_doc, roads_path, log)
     now = int(time.time())
     corridor_names = {n.upper() for n in config.CORRIDOR_STOP_NAMES}
     seg_rows, corridor_feats, stop_fix = [], [], {}

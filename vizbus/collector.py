@@ -16,6 +16,17 @@ def ist(ts):
 class Collector:
     def __init__(self, conn, corridor, log=print):
         self.conn, self.corridor, self.log = conn, corridor, log
+        self.load_reference()
+        self.delays = {}          # vehicle_id -> (delay_s, next_stop_id, fetched_ts)
+        self.last_fix = {}        # vehicle_id -> (lat, lon, fix_ts)
+        self.due = {"vehicles": 0, "trip_updates": 0, "vehicle_positions": 0, "traffic": 0, "upstream": 0}
+        self.vehicles_ok_ts = 0
+        self.last_feed_ts = {}
+        self.upstream_ok = True
+
+    def load_reference(self):
+        """Read the timetable and roads from the database (again, after static.build has run)."""
+        conn = self.conn
         self.trips = {r["trip_id"]: (r["route_id"], r["first_stop_id"], r["last_stop_id"], r["service"])
                       for r in conn.execute("SELECT * FROM trips")}
         self.stops = {r["stop_id"]: (r["lat"], r["lon"]) for r in conn.execute("SELECT stop_id, lat, lon FROM stops")}
@@ -28,12 +39,10 @@ class Collector:
             "GROUP BY s HAVING COUNT(*) >= 20") if r[0] in self.stops]
         if not self.trips:
             self.log("WARNING: no timetable loaded; run setup_static.py first (no bus can be matched to a route)")
-        self.delays = {}          # vehicle_id -> (delay_s, next_stop_id, fetched_ts)
-        self.last_fix = {}        # vehicle_id -> (lat, lon, fix_ts)
-        self.due = {"vehicles": 0, "trip_updates": 0, "vehicle_positions": 0, "traffic": 0, "upstream": 0}
-        self.vehicles_ok_ts = 0
-        self.last_feed_ts = {}
-        self.upstream_ok = True
+        # roads between consecutive stops of the routes covered that the traffic API had not listed yet
+        self.missing_roads = {f"andhra-pradesh:{a}|{b}" for r in conn.execute("SELECT stop_ids FROM route_shapes")
+                              for ids in [r[0].split()] for a, b in zip(ids, ids[1:])} - self.known_segments
+        self.new_roads = set()    # ... and has since: worth another static.build
 
     # -- helpers -------------------------------------------------------------
     def _poll_log(self, source, ok, http=None, nbytes=None, feed_ts=None, rows=None, error=None):
@@ -200,6 +209,8 @@ class Collector:
         for f in doc.get("features", []):
             p = f["properties"]
             sid = p["id"]
+            if sid in self.missing_roads:
+                self.new_roads.add(sid)
             if sid not in self.known_segments or p.get("speed_kmph_now") is None:
                 continue     # only the roads of the Old Head Post Office routes (and the corridor)
             rows.append((sid, src_ts, now, p.get("speed_kmph_now"), p.get("buses_last_hour"),
