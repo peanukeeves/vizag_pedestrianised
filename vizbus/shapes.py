@@ -108,19 +108,35 @@ def read_shapes(zf_rows, wanted):
     return {sid: [(la, lo) for _, la, lo in sorted(v)] for sid, v in pts.items()}
 
 
-def road_line(ids, stop_xy, seg_geoms):
+def _fill(a, b, shape, start):
+    """The timetable shape's points between stops a and b, looking onward from index start, as
+    (points, index at b), or None when the shape does not pass both or takes an implausible way round."""
+    def nearest(p, lo):
+        return min(((haversine_m(*p, *q), i) for i, q in enumerate(shape[lo:], lo)), default=(1e9, lo))
+    (da, i), straight = nearest(a, start), haversine_m(*a, *b)
+    db, j = nearest(b, i)
+    if max(da, db) > 400:
+        return None
+    pts = [a, *shape[i + 1:j], b]
+    if sum(haversine_m(*p, *q) for p, q in zip(pts, pts[1:])) > 2.5 * max(straight, 300):
+        return None
+    return pts, j
+
+
+def road_line(ids, stop_xy, seg_geoms, shape=None):
     """The road a trip follows, as runs of (lat, lon): each consecutive stop pair is
-    the traffic API's road geometry for that pair. A pair it lacks is bridged by a
-    straight line when both stops are in the city, else the run is broken.
+    the traffic API's road geometry for that pair. A pair it lacks takes the timetable's own
+    shape between the two stops if given and plausible, else it is bridged by a straight line when both stops are in the city, else the run is broken.
     Returns (runs, pairs_found, pairs_total)."""
-    runs, cur, found, total = [], [], 0, 0
+    runs, cur, found, total, at = [], [], 0, 0, 0
     for a, b in zip(ids, ids[1:]):
         g = seg_geoms.get((a, b))
         if g:
             pts = [(lat, lon) for lon, lat in g]
             found += 1
         elif a in stop_xy and b in stop_xy:
-            pts = [stop_xy[a], stop_xy[b]]
+            way = _fill(stop_xy[a], stop_xy[b], shape, at) if shape else None
+            pts, at = way or ([stop_xy[a], stop_xy[b]], at)
         else:
             pts = None
         if a in stop_xy or b in stop_xy or g:
@@ -161,7 +177,7 @@ def build_rows(trips, trip_stops, shape_pts, stop_ids, corridor_pairs, bbox, sto
     shape_rows, trip_rows = [], []
     for sid, g in groups.items():
         stops = [s for s in g["stops"] if s in stop_ids]
-        runs, found, total = road_line(g["stops"], stop_xy, seg_geoms)
+        runs, found, total = road_line(g["stops"], stop_xy, seg_geoms, shape_pts.get(sid))
         if found:
             runs = [simplify(r, 3) for r in runs]
         elif sid in shape_pts:

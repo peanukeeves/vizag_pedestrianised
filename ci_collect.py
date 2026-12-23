@@ -53,6 +53,9 @@ def publish(repo, branch, message, log):
     return False
 
 
+ROADS_FILE = "roads.json.gz"       # on the data branch: every road the traffic API has listed so far
+REBUILD_ROADS_S = 3600             # when it lists new ones, redo the roads and lines at most this often
+
 REFERENCE_TABLES = ("meta", "routes", "trips", "stops", "segments", "route_segments", "route_shapes",
                     "trip_shapes")
 
@@ -151,7 +154,7 @@ def main():
     conn = db.connect(db_path)
     for attempt in range(3):  # the timetable download can hiccup; the rest cannot work without it
         try:
-            static.build(conn, None, False, log)
+            static.build(conn, None, False, log, roads_path=out / ROADS_FILE)
             break
         except BaseException as e:  # SystemExit from a failed download too
             log(f"setup failed (try {attempt + 1}): {e}")
@@ -173,16 +176,24 @@ def main():
     next_export = time.time() + a.export_every * 60
     last_push_ok, failed_reason = True, None
 
-    segs = {r[0] for r in conn.execute("SELECT segment_id FROM segments")}
-    last_prune = 0.0
+    last_prune, last_roads = 0.0, time.time()
 
     def export(final=False):
-        nonlocal last_push_ok, last_prune
+        nonlocal last_push_ok, last_prune, last_roads
+        if collector.new_roads and not final and time.time() - last_roads >= REBUILD_ROADS_S:
+            last_roads = time.time()
+            try:                        # a run that began at night picks up the day's roads
+                static.build(conn, None, False, log, roads_path=out / ROADS_FILE)
+                collector.load_reference()
+            except BaseException as e:  # SystemExit from a failed download too
+                conn.rollback()
+                log(f"road refresh failed: {type(e).__name__}: {e}")
         wrote = writer.export()
         if time.time() - last_prune >= PRUNE_EVERY_S or final:
-            # Old Head Post Office routes only; buses quiet for 12 hours forgotten (their readings kept)
+            # Routes covered only; buses quiet for 12 hours forgotten (their readings kept). Road speeds are
+            # left alone: only roads of these routes are ever stored, and a night's road list is incomplete.
             try:
-                got = prune.prune_shards(out, segs, log=lambda m: None)
+                got = prune.prune_shards(out, None, log=lambda m: None)
                 last_prune = time.time()
                 log(f"{ist(int(time.time()))}  pruned the data branch: {got}")
             except Exception as e:  # never let it stop the collection

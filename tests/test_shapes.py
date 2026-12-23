@@ -50,3 +50,21 @@ def test_route_line_follows_road_segments_and_bridges_gaps():
     rows, _ = shapes.build_rows({"T": {"route_id": "r", "shape_id": "s"}}, {"T": ["a", "b", "c", "x"]},
                                 {"s": [(17.70, 83.30), (17.72, 83.31)]}, {"a", "b", "c"}, set(), BBOX, stop_xy, geoms)
     assert len(shapes.decode(rows[0][2])) == 4          # the road bend is kept, not the sparse timetable shape
+
+
+def test_road_line_fills_a_missing_road_from_the_timetable_shape():
+    xy = {"a": (17.70, 83.30), "b": (17.71, 83.31), "c": (17.80, 83.31)}
+    bend = [(17.70, 83.30), (17.70, 83.305), (17.705, 83.31), (17.71, 83.31)]
+    runs, found, _ = shapes.road_line(["a", "b"], xy, {}, bend)
+    assert runs == [bend] and found == 0
+    # c is nowhere near the shape: straight line, as before
+    assert shapes.road_line(["a", "b", "c"], xy, {}, bend)[0] == [bend + [xy["c"]]]
+
+
+def test_roads_seen_before_are_remembered(tmp_path):
+    from vizbus import static
+    f = lambda i: {"properties": {"id": i}, "geometry": {"type": "LineString", "coordinates": [[83.3, 17.7], [83.31, 17.71]]}}
+    p = tmp_path / "roads.json.gz"
+    static._merge_roads({"features": [f("day1"), f("both")]}, p, lambda m: None)
+    doc = static._merge_roads({"features": [f("both")]}, p, lambda m: None)      # a night list
+    assert {x["properties"]["id"] for x in doc["features"]} == {"day1", "both"}
