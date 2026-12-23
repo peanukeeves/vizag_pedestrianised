@@ -806,7 +806,7 @@ function lineSource(sh) {
     const w = el('span'); w.append(a, (s.reversed ? ', the other direction drawn reversed' : '') + (s.pieces > 1 ? `, in ${s.pieces} pieces where OSM's mapping breaks off` : ''));
     return w;
   }
-  return el('span', null, s.source === 'bus' ? 'traced from the route\'s own buses\' GPS, snapped to OpenStreetMap roads (OSM has no relation for it)'
+  return el('span', null, s.source === 'bus' ? 'traced from the route\'s own buses\' GPS, along the roads buses were seen on'
     : s.source === 'stops' ? 'stop to stop (no line known)' : 'the APSRTC timetable\'s shape (no OSM relation, too few bus traces)');
 }
 function selShapes(r) {

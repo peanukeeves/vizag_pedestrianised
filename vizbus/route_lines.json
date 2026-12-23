@@ -5,29 +5,126 @@
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
  },
  "a011-old-head-post-office-ravindranagar|229195 226202 8351 232186 240929 1477289406496 226175": {
-  "from": "bus trip G061_2_WALTAIR",
-  "line": "svlkBgbq{N~@yGf@_FLaCz@iBLk@PkCp@AAeDs@ACtAFrAQjCMj@{@hBOnCe@pEi@bD]|DaBUh@mDd@FVuAh@JDWx@cHLaCz@iBLk@PkCGsADqB^oCn@oCVy@xAkBvEsCXc@bAkCbBeFhR~BhOlCjHz@bW~ArGVv@JhAb@r@h@b@^n@jA^dBZ~Dh@`Bb@ThBb@vXlCxAVbBd@f@V`Az@`@p@lE|J|BpEp@dAfN`OdArAP`@vC`Cb@RfPpPrDbD`C~C`E`IbFxHpTtSdOjEhF`CfC~A^PXANP?RtCv@|CjAbEjClEfBrBn@jGhApHtCr@Bn@SjAjBh@j@pG~CdCv@`B`AjAz@lMtL~@n@zAl@j\\|JjIrCnHzBtFbCpDhBn@jB",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.937,
+  "from": "a trip's 27 fixes",
+  "line": "yvlkBebq{NhBeMJiD|@kC`@qBDyGz@cFZw@j@w@fH{Gr@sA|@mCnAgAt@KfC@hSrCjB^pAf@vK~@nATlBDjBXjB@lBX`D@jBXxE@pAXnAv@bBlCZv@n@~FbAfAbDz@`D`@nG`@~I~@|DbApA~@h@v@`@rApDrIhApBpQlRlBlC|DfDdTbUjD|FbAtAx@nBnBhD`IrIfCpB`JjJzDfBlBThHlB`DrA`JtE|DrArFbDrFvBt@VnGjAdIvCnATfCtBhNpG`DfC`DdDtFvEvEpBvVlHdItCtKbD`J`Ej@n@hAlCfArA",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "a022-hill-no-2-r-k-beach|12361 229132 240929 232186 8351 226202 223318 1534913708330 235037 243798 1691473616184 226166 243844 226165": {
+  "cover": 0.976,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCuKcC}DwAoGqDcDqAaDq@aDwBoGmC}Ds@iBZMOUgAqEaBuF{F}DiDsAoBqDeE}EwHsBeEqQmRgCqB}D{Du@[aDg@i@]OeD{@oBsDcFqF}FaAoBwAqB_@sA{BcFyC_DqAa@oGi@mGcBsFKoGaBm@e@Ys@g@cFYw@_D_DmBw@mGMqAUgCEaDq@gCEkBYcD?}D]kBk@gCSeI}AmG}@mBE}Dc@oA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCsF_GsAoBaCmCgIcMcDgDqAq@eCe@kH?u@GgC{@gBcBkDwHg@qB}AqQq@eE]w@iBqBmBmAkBa@wEHoGnBwKdE_D~CcEzGyDdE}DrCaDl@qA?aUaDkBGkBWsL?kBVgCFsFp@kB@cDZeC[gC?gC[gCAaDc@iBw@QUCu@jAyGZu@p@[hHC^K_@k@kGyGQ]Kw@pCyOb@sAnAyGf@iDdAiDz@{GJkCz@mCTqBpBqIIy@sAkCAmCKw@eAqAyE_DoA_@mBUkB_AsFg@qAg@kBYqA{@oAWgCwAqAYkBaAgC}@kBuAeIoI_CeAeC_DOw@\\sAz@{Gn@oBJuAtBsIToBv@uAVoBtAqBRiDb@sA\\qB|@gAt@KfCCRGHS]k@mB}Ae@w@C[`@aAFo@?kKHw@Xc@l@FpA`@`D`BjBJ|Dt@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.76
+ },
+ "a022-hill-no-2-r-k-beach|226165 243844 226166 1691473616184 243798 235037 1534913708330 223318 226202 8351 232186 240929 229132 12361": {
+  "cover": 0.876,
+  "from": "the timetable's points",
+  "line": "a|tkBwh~{N}Du@kBKaDaBiBi@g@LsBdCYx@BZx@nBX`Fc@tAQlCuBpIShDuApBWnBw@tAUnBuBrIKtAe@rAs@dDeAp@eCH]J~A|B?T{@~@IPHHzCNfCtBfCdAdInIjBtAfC|@jB`ApAXfCvAnAVpAz@jBXpAf@rFf@`DdBfCNfCbBjBz@zBhCJv@?hDNtAEv@kBtHUpB{@lCKjC{@zGeAhDwBbMc@rAcBjKc@tA{@xGElCa@dEm@hDw@zAFL|CpA`Db@`D@lBXfC@dCZpAAjBYlBAjMqAlM?|D^|Dp@pADpLhBjB?fCm@fC}AjBkC~CgDhCgEbD_DbOaG|DoAvEIfCf@fC`Cl@v@Xv@z@`F|AtPZtAzAdEzAlClAhA`DtAt@FjH?dCd@pAp@fCjCxKrPtEbFjBjCxE~EpLtI`DhD~CdEjApBt@nBbBfL`AhDz@tApAhAfCpApA^nRbCxP|CnADrFp@fCD|Dp@fCDpATzJDfCtAlCrCz@lHbAfA|D`A~OxAfCnAlGj@lAfAjAnBtDrInAlCl@v@hGrGv@d@tAlBhHvHfCnBfN|NjBlC~ChDpBfDfBpBh@pBzBhDlGxG`JvH`DdDpAt@|DnAhHdB`DrA`JtEvEfBxEnCrFvBt@VnGjAdIvCnATfCtBpAj@r@DRMx@mBdAeE|@mCHw@EeBhAcArEgLbBgBvEsBbDiAbAiAHy@{@oBkSi[cK{NkAiDsAqBWw@}@uAgAkCiFkK",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.966
+ },
+ "a022-hill-no-2-r-k-beach|226165 243844 226166 243890 1691473525005 1457005959824 1679392189580 243798 235037 1534913708330 223318 226202 8351 232186 240929 229132 12361": {
+  "cover": 0.955,
+  "from": "the timetable's points",
+  "line": "a|tkBwh~{N}Du@kBKaDaBqAa@m@GYb@Iv@AdLeAnCQlCuBpIShDuApBWnBw@tAUnBuBrIKtAo@nB{@zGYp@YJu@OgCyBkBgAaD{@{JmDyEqCkBs@kByAgCuAeCcAQCKLyA|DyAlCuDrIoChD{BdEk@jCKlC]tAy@rAOrAe@tAWnB_ArCMjBq@hD}@jCi@x@w@l@mGxC}HnIq@tAi@nBaClCwD|FuDrIeC`FgE~F}DxGYv@U|Cf@JzJ?dCZ|DBlBVlG?v@HjBZvEpAnG|CnGhC`Dd@bDCnAUlBEhHmA|DCfC[jB?fCZjB?fCZdI?jBX`DDzJzA`JbBhH`@pATfCDfCb@dCv@|DtCfCvAbDpA`Db@`D@lBXfC@jBXpA@jBWfCEjMqAlM?|D^|Dp@pADjMlBpACjBa@fCmAfCgD~CgDhCgEfCiCpAs@jSsHvEIjBZv@^jBlBl@v@Xv@z@`F|AtPr@lCj@jAV`AzAlClAhA`DtAt@FjH?dCd@pAp@fCjCfIbMvDdEnBhDzJfKzJ|G`DhD~CdEjApBt@nBbBfLr@lCp@tAhBdBfCpA`Dt@pAf@`DFnGv@tQbDrF`@|Dp@fCDjBXvE?tFr@`DLpAp@tClCTdDj@lC\\r@r@d@hHjApADvEp@lBDfCnAlGj@t@j@l@v@fC`FbBdEhApBjArArAlCfCnBlM`NfCnB~InJjBlC`JnJh@v@n@pBnEtHhHvH`JvH`DdD`DxATXTpALNbCi@pAHpAZvElB`JtE|DrArFbDhHnCnGjAdIvCnATfCtBpAj@r@DRMx@mBdAeE|@mCTmCv@sArEgLbBgBvEsBbDiAbAiAHy@{@oByPwWuMmRkAiDsAqBWw@}@uAgAkCiFkK",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.76
+ },
+ "a022-maddilapalem-r-k-beach|12361 229132 240929 232186 8351": {
+  "cover": 0.923,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCuKcC}DwAoGqDcDqAaDq@aDwBoGmC}Ds@iBZMOUgAqEaBuF{F}DiDsAoBqDeE}EwHsBeEqQmRgCqB}D{Du@[kEq@Kk@?qB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.929
+ },
+ "a024-gollala-endada-town-kotharoad|1676537881957 1477289406496 240929 232186 8351 226202 226115 243888 243841": {
+  "cover": 0.933,
+  "from": "a trip's 25 fixes, ends from other trips",
+  "line": "cn`kB{mk{NcDkAwEiAiN_FsFoCsFkFaDwAqLeEw@e@i@u@Gw@vBsIQw@iBcBiHqCuKcC}DwAoGqDcDqAaDq@aDwByEsBaD_AqAk@kBUsFiBuF{F}IuH{@qByBiDaGkKqQmRgCqB}D{Du@[kEq@Kk@CmCYw@uJkKi@uAcEuHyC{GyC_DqAa@wEa@gCoA}DAmBYkBEgC[aDkAm@e@Ys@g@cFYw@_D_DmBw@sFIkBYgCEqAUaDEsFq@gCE_JuAs@[[s@EqBYu@s@[kBOs@a@Qg@~C_UxA{GhAsIb@sAt@aFJqBjAsIDqIxBgLl@eEb@uAHw@Kw@oDiD}AeEkBcCgAu@u@IqAT}DBs@JgDnFWPu@?kBkAk@s@Ky@?aFKw@gAqBiBsAu@YwEEsF_CkHeBu@]qLyIeIaAiHEu@]m@s@Yy@c@eE?eEb@gDXy@vAoB?y@gFyGqAgAgCe@mA?{ClCkD_D_D_A[e@EmBi@oBGqB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "a024-gollala-endada-town-kotharoad|243841 243888 226115 226202 8351 232186 240929 1477289406496 1676537881957": {
+  "cover": 0.977,
+  "from": "a trip's 9 fixes, ends from other trips",
+  "line": "e}nkBuxy{NFpBh@nBDlBZd@tEjAdI@`Dh@pAfAfFxG?x@wAnBYx@c@fD?dEb@dEXx@l@r@t@\\nG@bIz@v@ZnAdAt@FZGr@k@lCeEtEaF`AwA^\\~@lCpApBjBlBhHfF~AlBHZEv@_AlCEv@Zx@dBnBfApBJv@B|FF\\j@r@jBjAt@?l@k@pCuEr@K`D?fCYt@Xl@d@jBbC|AdEnDhDJv@Iv@c@tAm@dEyBfLEpIkArIKpBu@`Fc@rAiArIyAzGgApIeA~F]fDEfDJP|NnCjBLxEp@`DDlBXdC@pATfCDjBXrFHpAp@xCdDZv@n@~FbAfAbDz@`D`@nG`@~I~@fCl@t@^lApAtD|Fl@lClBdEl@v@dp@fr@zJtPhHvH`JvH`DdDpAp@lGpBpAPfCt@xErB|D|BhHjCrFbDrFvBt@VnGjAdIvCnATfCtBrFpC|DxAxElD`DdDtFvEvEpBvK~CvDtAJTIhCq@jCEt@z@z@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "a024-old-head-post-office-sagarnagar|226175 1477289406496 240929 232186 8351 226202 226115 243888": {
-  "from": "bus trip A024_17_MADDILAPALEM, ends from other trips",
-  "line": "yc_kBedk{NHNi@hAkA@cFc@qA[{BYk@s@yEaBq@e@{@sAiAoAuCmAiFwA\\cAgGqBWlAuF_ByB{@eA`DoBs@sGeD_FyEmAq@gT_IvCkLgAqB_@W_KuDkGiAsBo@mEgBqCkBqD}AsDeAURSCK_@kDyB}EyB}NeEqF}E]IwCwCsBkBeAs@aBaBaD}EyHmNeCuC{RyRsA_Aa@Iq@?cAgC_B}BmHyHiEaFaCyE{EwKgAsAy@c@iCo@mZyCwBi@m@[MWo@sGSeAUg@o@_As@k@qAq@s@KoGSyQiAuKcAuAWlAcIWqJmKyA~Hwd@~@cI\\iFNeFPgBfAcHfCsMyAs@wAiA}@wAe@wBu@mA{AoB_@[}AAyBNmCOYDWX_BnC_AhCOJa@AeCyAe@e@[]WiAZ{EQeAUi@_@c@gCoB]s@NmAxAuDGaAa@g@kMyIg@m@c@y@eBuE",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.974,
+  "from": "a trip's 16 fixes, ends from other trips",
+  "line": "at`kB{|k{Ni@v@kAhDm@r@u@XaD{@kHiCsFoCsFkFaDwAqLeEoA_AYw@Dw@pBwHQw@iBcBiHqCeIgBmGsBoGqDcDqAaDq@aDwByEsBgCu@qAQkB_AwEcAu@_@uF{FeCoBmBmCyDeE_KuPuMsNkOoOqC{DgN}NcGkKi@oBgBmCqAkAqAa@oGi@wEgAwK}@aDkAm@e@Ys@UuAe@sAEuA[w@cCcCmBw@sFIkBYgCEkBWgCCoGq@kBEaDq@mBEkBs@qAEgCa@oA_@UQKYDiD\\gDdA_GfAqIxA{GhAsIb@sAt@aFJqBjAsIDqIxBgLl@eEb@uADsAYu@}CoC_AmCq@sAwAgBgAu@u@IqAT}DBs@JgDnFWPu@?kBkAk@s@Ky@?aFKw@gAqBcCeCu@McD^u@IwEuBkHeBu@]aDcC{@uALw@|CaFtEaF|@{APD",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.988
+ },
+ "a091-collector-office-devarapalle|229132 240929 1477289406496 223269 229246 223273 240931 243845 23396 9851 4501 243768 223272 243721 11701 226083 243767 235039 231856 232191 243551": {
+  "cover": 0.92,
+  "from": "a trip's 18 fixes, ends from other trips",
+  "line": "msakBwbn{NaG|Nw@rAUlC}@lCeAdEmAjCv@n@xEhBpAt@`DfC`DdDtFvEvEpB~OvEn@\\Jl@OlCqExNs@Zu@?mMiBqLuAgCAgC]wEBu@PmBdAwEvAsFxBwK~CgCbCi@x@Wv@i@f@[?k@g@cB_FcBmAu@[u@?cOnEgC`@u@Ii@k@kAeEu@mBk@[w@?kB`@cO~EoAt@yEzEkBlAkBv@gCn@uQ`Gq@j@OZBv@j@lCfExOz@dEEhDuBxGIv@Hx@~AdE\\jCGx@yB`FoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfL_AhDQtAc@rAc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBwAfLc@pBk@|FoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnBo@dEKpBqArIgBxG{EnJ{BlCmCdE{D`EaDlB}D`BkBf@gCb@qADuKpAcD?gCZ}D?gCZ_bA?eCZcO?kBXgCDqATkB@mBXkBDkBXaJ@uKzAeTpDsFn@yE`Aa|@rNwKxBwEn@kBd@oc@jHoRrDeIjAwVlEeTrCgCDqATkBFwEp@mBDcOrCmAp@Yt@Dv@|@lC|DzNbBrI~@lC`D~MxEvW^lCJnB~@dEl@dE|@hD|DfT~@lCfA`FJjCZpBlAlC|BnJ`@jCJzGd@nBp@tARjC\\tAdBlCHZOnBHtAZv@z@`AR~CvAlCNlCd@rA?v@cCbF_D`Fs@`FYv@s@n@gChAgC~AmG~BqAt@}BhCq@nByBhD{JnImBdAkB|AsFxCkBbBcDpB}DlBgCf@wEw@s@JQRKlBTrApDrIjE`FPZJx@AnBi@lCwAjKCrITnB]`FaAbEiD~Cu@JwEBgC`AcDzCeD~EmAp@}DHgCZwE[kBZs@^}A`E{@tA{EzNQpBWv@cBhDDpB~@jCFx@AdEa@rAk@t@mBvAeIpIsFxEiHjD}D~@u@ZsFdE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.995
+ },
+ "a091-collector-office-devarapalle|243551 232191 231856 235039 243767 226083 11701 243721 223272 243768 4501 9851 23396 243845 240931 223273 229246 223269 1477289406496 240929 229132": {
+  "cover": 0.962,
+  "from": "a trip's 17 fixes",
+  "line": "cb}kBsmizN\\y@hBgB|DgAt@]l@o@lAqBjAgDpBiDfAmC\\gBpAqDfAuAnGaFt@[|D_AhHkDrFyEdIqIlBwAj@u@t@qBHw@c@iD_AkCEqBbBiDVw@PqBzE{Nz@uA|AaEr@_@jB[vEZfC[|DIlAq@dD_FbD{CfCaAvECt@KxCiCZo@z@eEDoBPuAUoBBsIvAkKh@mC@oBKy@Q[wDeEiAkC@y@f@sALmCh@w@t@k@fCu@|DmBbDqBjBcBrFyC`JsGrF_FxBiDp@oBvC_DnGaC`J}Eh@u@z@}F~CaFbCcF?w@e@sAOmCwAmCS_D{@aA[w@IuANoBI[eBmC]uASkCq@uAe@oBK{Ga@kC}BoJmAmC[qBEoBs@iD]w@sBmC?[Xy@Bw@cDuP}@iDm@eE_AeEKoB_@mCyEwWaD_N_AmCyAwHyA}FmByGyAeEBo@h@[nA[bOsClBEvEq@jBGpAUjBA|D_@bOwBjSqDpLgBnRsDnc@kHjBe@vEo@vKyBhd@mHp]gGrFo@dTqDtK{A`JAhHu@fCEpAUfCEjBYbO?dC[~aA?fC[|D?lBY|DA|D_@dCe@v@[jBJt@IrFsArFgCdCiChHoJlFmJxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPxCwH?w@[oB_BeEIy@Hw@tByGDiD{@eEgEyOk@mCCw@N[p@k@tQaGfCo@jBw@jBmAfEuEj@_@bDqA|O}EZ@j@h@rCnIVPt@HfCa@bOoEt@?jB|@r@?PQr@eDbAuAv@k@bImAnG}AfCa@t@C|D^|Dr@`DMnGj@jB?v@MXQh@u@H[LmCpCaFF[GYwDuByEuEaDwAqLeEoA_AYw@Dw@|BoIJO`ACTOpAaEPuAnAgDhAqAnAk@h@k@`G}N",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.968
+ },
+ "a091-collector-office-k-kotapadu-vsp|243551 232191 231856 235039 243767 226083 11701 243721 223272 243768 4501 9851 23396 243845 240931 223273 229246 223269 1477289406496 240929 229132": {
+  "cover": 0.954,
+  "from": "a trip's 36 fixes, ends from other trips",
+  "line": "y_~kBsxgzN|AsIbBkC`CmC~CoEVm@PmCjB}FjDeE|AiDbCiDpA}@`Dy@t@]l@o@lAqBjAgDpBiDrAiDPkAr@yBr@uAlAoArFiEt@[|D_AfHkDtFyEdIqIlBwAj@u@t@qBHw@c@iD_AkCEqBzBaFPqBzE{Nz@uA|AaEr@_@jB[vEZfC[|DIlAq@dD_FbD{CfCaAvECt@KhD_D`AcE\\aFUoBBsIvAkKh@mC@oBKy@Q[kEaFqDsIUsAJmBPSr@KvEv@fCg@jHyD`DiCrFyCjB}AlBeAzJoIxBiDp@oB|BiCpAu@lG_CfC_BfCiAr@o@Xw@r@aF~CaFbCcF?w@e@sAOmCwAmCS_D{@aA[w@IuANoBI[qBiDWuAEsAy@qBe@oBK{Ga@kC}BoJeAqBc@mCKkCm@mC]w@sBmC?[Xy@Bw@cDuP}@iDm@eE_AeEKoB_@mCyEwWaD_N_AmCgA}FkBwHmByGyAeEBo@h@[nA[bOsClBEvEq@jBGpAUfCEdTsCjSqDpLgBnRsDnc@kHjBe@vEo@vKyB|OcCdI}AjBSjd@_IrFo@dTqDtK{A`JAhHu@fCEpAUfCEjBYbO?dC[~aA?fC[|D?lBY|DA|D_@|D{@jBDt@IrFsArFgCdCiChHoJlFmJxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\PqB`DiSt@iDpFuPxCwH?w@[oB_BeEIy@Hw@tByGDiD{@eEgEyOk@mCCw@N[p@k@tQaGfCo@jBw@jBmAfEuEj@_@bDqA|O}EZ@j@h@rCnIVPt@HfCa@bOoEt@?jB|@r@?PQr@eDbAuAv@k@bImAnG}AfCa@pA?nATpAD|Dr@`DMnGj@jB?v@MXQh@u@H[LmCpCaFF[GYwDuByEuEaDwAoEqA{A{@eCw@oA_AYw@Dw@fCmIRKV@lBn@VCb@g@`AmCl@kC|@mCTmCv@sA`G}N",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.987
+ },
+ "a091-devarapalle-waltair-depot|243551 232191 231856 235039 243767 226083 11701 243721 223272 243768 4501 9851 23396 243845 240931 223273 229246 223269 1477289406496 240929 229132 12361 235099 243892": {
+  "cover": 0.932,
+  "from": "a trip's 17 fixes, ends from other trips",
+  "line": "qc|kBivjzNrFeEt@[|D_AhHkDrFyEdIqIlBwAj@u@`@sA@eEGy@_AkCEqBzBaFPqBzE{Nz@uA|AaEr@_@jB[vEZfC[|DIlAq@dD_FbD{CfCaAvECt@KxCiCZo@z@eEDoBPuAUoBBsIvAkKh@mC@oBKy@Q[wDeEiAkC@y@f@sALmCh@w@t@k@fCu@|DmBbDqBjBcBrFyC`JsGrF_FxBiDp@oBvC_DnGaC`J}Eh@u@z@}F~CaFbCcF?w@e@sAOmCwAmCS_D{@aA[w@IuANoBI[eBmC]uASkCq@uAe@oBK{Ga@kC}BoJmAmC[qBKkCgAaF_AmC}DgT}@iDm@eE_AeEKoB_@mCyEwWaD_N_AmCcBsI}D{N}@mCEw@Xu@lAq@bOsClBEvEq@jBGpAUfCEdTsCvVmEdIkAnRsDnc@kHjBe@vEo@vKyB|OcCxEaAhd@mHxEaArFo@dTqDtK{A`JAjBYjBElBYjBApAUfCEjBYbO?dC[daA?fC[vE?fC[|DCzJmAfCMrFsAxEqBfCcCtIgLfH_NnBsIpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPxCwH?w@[oB_BeEIy@Hw@tByGDiD{@eEsFgTCw@N[lAy@vEsA`J_DfCo@jBw@jBmAxE{EnAu@bO_FjBa@v@?j@Zt@lBjAdEh@j@t@HfCa@bOoEt@?jB|@r@?PQr@eDh@y@pAgAbImAnG}AfCa@pA?nATpAD|Dr@hH?lBX`DDpLtAlMhBpAIh@k@~A}F@YKUo@[wEiAiN_FsFoCsFkFaDwAqLeEoA_AYw@Dw@jB{GJmAJIfANTOpAaEXqBb@sApAqBt@k@t@Wh@k@rEgLbBgBvEsBfCy@t@e@h@s@H[?]Ww@oTa]cK{NkAiDsAqBWw@}@uAgAkCkD{GyKkZaAiDqAmCu@mCkEgLaAiDqC}F{@iDc@w@iBmBwE_DyEcBiBmBsAqBiHwHu@k@_[sGwC{@Gk@l@oBE[wAmCIqB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.996
+ },
+ "a091-k-kotapadu-vsp-waltair-depot|243551 232191 231856 235039 243766 226083 11701 243721 223272 243768 4501 9851 23396 243845 240931 223273 229246 223269 1477289406496 240929 229132 12361 235099 243892": {
+  "cover": 0.953,
+  "from": "a trip's 22 fixes, ends from other trips",
+  "line": "qc|kBivjzNrFeEt@[|D_AhHkDrFyEdIqIlBwAj@u@`@sA@eEGy@_AkCEqBzBaFPqBzE{Nz@uA|AaEr@_@jB[vEZfC[|DIlAq@dD_FbD{CfCaAvECt@KhD_D`AcE\\aFUoBBsIvAkKh@mC@oBKy@Q[kEaFqDsIUsAJmBPSr@KvEv@fCg@rFsCfCaBpAmArFyCjB}AlBeAzJoIxBiDp@oB|BiCpAu@lG_CfC_BfCiAr@o@Xw@r@aF~CaFbCcF?w@e@sAOmCwAmCS_D{@aA[w@IuANoBI[eBmC]uASkCq@uAe@oBK{Ga@kC}BoJmAmC[qBKkCgAaF_AmC}DgT}@iDm@eE_AeEKoB_@mCyEwWaD_N_AmCcBsI}D{N}@mCEw@Xu@lAq@bOsClBEvEq@jBGpAUfCEdTsCvVmEdIkAnRsDnc@kHjBe@vEo@vKyB|OcCxEaApLgB|OmClBe@jBQxEaArFo@dTqDtK{A`JAjBYjBElBYjBApAUfCEjBYbO?dC[~aA?fC[|D?fC[|DCzJmAjBMnGsAxEqBfCcCrAoB`CmC~BiD~EqIrAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFjDyOPsAhJy^f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPxCwH?w@[oB_BeEIy@Hw@tByGDiD{@eEsFgTCw@N[lAy@vEsA`J_DfCo@jBw@jBmAxE{EnAu@bO_FjBa@v@?j@Zt@lBjAdEh@j@t@HfCa@bOoEt@?jBz@Z?h@i@dAgDhBeBbImAnG}AfCa@pA?nATpAD|Dr@hH?lBX`DDpLtAlMhBpAIh@k@~A}F@YKUo@[wEiAiN_FsFoCsFkFaDwAqLeEoA_AYw@Dw@jB{GJmAJIfANTOpAaEPuAnAgDhAqAnAk@h@k@rEgLbBgBvEsBfCy@t@e@h@s@H[?]Ww@oTa]cK{NkAiDsAqBWw@}@uAgAkCkD{GyKkZaAiDqAmCu@mCkEgLaAiDqC}F{@iDc@w@iBmBwE_DyEcBiBmBsAqBiHwHu@k@q`@oI?k@x@sAD[E[wAmCIqB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.819
+ },
+ "a091-k-kotapadu-vsp-waltair-depot|243892 235099 12361 229132 240929 1477289406496 223269 229246 223273 240931 243845 23396 9851 4501 243768 223272 243721 11701 226083 243767 235039 231856 232191 243551": {
+  "cover": 0.939,
+  "from": "a trip's 38 fixes, ends from other trips",
+  "line": "{|ekBuxt{NVv@NpBx@tADZm@nBFj@tIjB`D`A|Dl@`JrBvEtEjBlC|EjF_@l@Qx@w@xGeChDYv@IdEHx@xAdEPnBfCfLxAbFrBzN\\hD?xGs@~FFv@RZp@j@ZHvEj@bDnC`D`ApABt@IfC{@jBcAxECt@KnGkGXOZ?VNb@t@Lv@EZ_GzGMj@d@JvK?p@JTRl@pAbKzNnT`]Vv@?\\IZi@r@u@d@gCx@wErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBpAt@xPdOvEpBvK~CvDtAJl@OlC_E~Mi@j@w@Ly[cEgCAgC]wEBu@PmBdAwEvAsFxB{JpC}DrBgC@u@KmBmBoAu@u@O_PrEgC`@u@Ii@k@kAeEu@mBk@[w@?kB`@cO~EoAt@yEzEkBlAkBv@gCn@aJ~CwErAmAx@OZBv@rFfTz@dEEhDuBxGIv@Hx@~AdE\\jCGx@yB`FoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfLuBrIc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWmCjKFpAEPw@XIPiAzFa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJaHnJ}DzDqAv@wEtBgCr@gCb@qADuKpAcD?gCZ}D?gCZ_bA?eCZcO?kBXgCDqATgCDiHt@aJ@uKzAeTpDsFn@yE`Aa|@rNwKxBwEn@kBd@oc@jHoRrDyEn@cZhFeTrCgCDqATkBFwEp@mBDcOrCgBp@OVDx@lAhDlBxGjBvHfA|F~@lC`D~MxEvW^lCJnB~@dEl@dE|@hD|DfT~@lCfA`FJjCZpBlAlC|BnJ`@jCJzGd@nBp@tARjC\\tAdBlCHZOnBHtAZv@z@`AR~CvAlCNlCd@rA?v@cCbF_D`Fs@`FYv@s@n@gChAgC~AmG~BqAt@}BhCq@nByBhD{JnImBdAkB|AsFxCkBbBcDpB}DlBgCf@wEw@s@JQRKlBTrApDrIjE`FPZJx@AnBi@lCwAjKCrITnB]`FaAbEiD~Cu@JwEBgC`AcDzCeD~EmAp@}DHgCZwE[kBZs@^}A`E{@tA{EzNQpB{B`FDpB~@jCFx@AdEa@rAk@t@mBvAeIpIsFxEiHjD}D~@u@ZiH|FkApBeAdEsAhDqBhDkAfDmApBm@n@u@\\aDx@qA|@cChD}AhDkDdEkB|FKpBQv@aCdDK^",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.963
  },
  "a232-arilova-colony-old-head-post-office|226113 229192 226202 8351 232186 240929 1477289406496 226175": {
-  "from": "bus trip CH06_8_WALTAIR",
-  "line": "uemkB_gn{N}@EBm@cDKBm@kCKv@mUPqCx@qFEWl@mFjMvADyAjAMs@eE?o@RgAbAsCn@aAtAeAt@}@nAgDRIz@C~BBvF_BbBY~GHlANnEmXfDaNhEmNrBaE`D}ENk@Bi@NMDUxI~@fTpArGVv@JhAb@vAhA\\h@d@rAVtBN|BNp@Xn@b@ThBb@vXlCnCh@tAj@\\Xb@`@`@p@lE|J|BpEp@dAfN`OdArAP`@vC`CvM`NzGtGdB|BzCjFLGlCbFbDvEbTdSdOjEhF`CfC~A^PXANP?RtCv@|CjAbEjClEfBrBn@jGhApHtCr@Bn@SjAjBh@j@pG~CdCv@`B`AjAz@`O|MfBt@hNhEiB|G~FbBd@_BhFvAtClAhAnAz@rAp@d@xE`BLo@dDzAzAwCpHvC",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.92,
+  "from": "a trip's 28 fixes, ends from other trips",
+  "line": "gemkBgfn{NeI?i@MGQCiCZmC?eEXmCBaFRsADuAp@eEDsAb@iCh@]t@AzJpAdAIFgAs@aFJqBhBeEvCiD`AoBj@k@xEUhHeBxJBPKpEmXt@iDpCoJj@iDv@mCnAiDdHwLlAK|Dt@fCDnATxEBjBVfCDjBXxE@fCn@bA|@tAhDn@~FbAfAbDz@`D`@nG`@hHv@jBdAfCXt@j@bBjCtDrInAlCl@v@`U~UfCnBrQnRbBvAlAlBf@rAdEvHvChDrAnB`DhDdI|GxEtEbIlCpAPfCt@xErBvErCnGtBvErCnGfCt@VnGjAdIvCnATfCtBhNpG`DfC`DdDtFvEvEpBvVlHdItCtKbD`J`Ej@n@zAdE",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "a232-arilova-colony-old-head-post-office|226175 1477289406496 240929 232186 8351 226202 229192 226113": {
-  "from": "bus trip CH06_7_WALTAIR",
-  "line": "yc_kBedk{Nj@vAbATCJBKcAUwCBcFc@qA[{BYcCKyVwI_G}AgNyEsGeD_FyEmAq@gT_IvCkLgAqB_@W_KuDkGiAsBo@mEgBqCkBqD}AsDeAURSCK_@kDyB}EyB}NeEqF}E]IwCwCsBkBeAs@aBaBaD}EyHmNeCuCyJ{J{HoHq@U{@Ak@UaBMSIAwEmHyHiEaFaCyE{EwKgAsAy@c@iCo@mZyCwBi@m@[MWo@sGSeAUg@o@_As@k@qAq@s@KoGSyWgBe@@yAd@iAn@_Av@}D|E}AjCo@fBwGbVkFn[_BS_HIcBXwF~A_CC{@BSHoAfDu@|@uAdAo@`AcArCSfA?n@r@dEkALExA{Hy@u@lFoBWQPy@pFQpCo@lRhCJE~AbDHG|A|@D",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.969,
+  "from": "a trip's 22 fixes",
+  "line": "{w~jB{~j{NkBGsFgAyEG_JmAgCKoGqByPgGwEiAiN_FsFoCsFkFaDwAqLeEoA_AYw@Dw@pBwHQw@iBcBiHqCuKcC}DwAuFkD}DwAaDq@aDwByEsBgCu@qAQiHgCoAmAgCwAcOyO}BiDaGkKqQmRgCqB}D{Du@[aDg@i@]Ks@CmC{@qBeLcMaAoBwAqBwB}Fy@uAmAsAu@o@u@[kHo@wEgAqAEwEq@mBEaDkAm@e@Ys@g@cFYw@_D_DgC}@sFGcDq@gCEkBWwE?gC]qABqA^oAr@qApA{D`FyAlC_GjSqA|FsD`U]nAQJyJCiHdByETk@j@cBdDuBrBkBdEIpBr@`FGfAeAHkGq@[ZKlBYr@m@\\iBD]ZmAnIC`FYlC?`F[lCBlBFPh@LdI?",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ao11-old-head-post-office-srama-shakti-nagar|1677054270144 243721 223272 243768 4501 9851 23396 243845 240931 226117 223271 226175": {
-  "from": "bus trip AO11_4_SIMHACHALAM, ends from other trips",
-  "line": "qfukBelxzNoAUbCgK}Bg@xBaPv@cBp@cD~AqEfEmHdB{KfC^ZqBLWf@?vAXh@uDaG`ACM|x@oNbSsD~JyAxm@kKbf@mH~f@oCze@c@fl@GfFO?MbY{A|Ca@dB_@rDqAbEsBjBcBrIyKlDcGlAeC|@eCx@eDp@gEz@eJj@_DbAaUr@wInAgFD_@Ks@T[RCZy@~BaJbCwQ`@kEP_DHwDh@yGt@uMRwMr@aI~@ePh@wC~@kD~AqI|EiRNi@J@fBwG`A_J~Gs`@dBgMvBqL~H_WlAkC@UxM_OzReNtBcBVKj@i@Pa@~A{AnEwDvA{@pCqAnBu@dKuChF}EfG_Df@a@`AgAHSKMgAkFo@iBwBuA{@WESHQ\\AHPrChBdAaFr@oA`@[bAWfFs@fMmCt@?dDXfGhA~@_@tCoCyM{Ks@eAHMDu@JMV?d@QhGuGtAeCxGgCTWlMtL~@n@zAl@j\\|JjIrCnHzBtFbCpDhBz@bC",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.935,
+  "from": "a trip's 20 fixes",
+  "line": "{kpkBi{{zN`JaAdTqDtK{AjHAjBY`DEpAUfCEpAUfCEjBYbO?dC[~aA?fC[|D?fC[|DCzJmAfCMrFsArFgCdCiChHoJlFmJxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\PqB`DiSt@iDpFuP~AeEdAqBxNuOfCiBpAo@~IsGbDiCdCiCnG{EdIiDjBSrFoBnGkFxEcCt@o@lAsAVw@E]kAoBcAiDKw@fAeE~AmBt@[hHeAnG}AfCa@pA?nATpAD|Dr@pAAh@[Ju@?qBKw@i@w@gCqBkBoBs@uA?w@Zw@xDeEf@y@?WOUyDwAw@e@i@u@G[Dw@jB{GZq@RKhBf@`DdBbDhApAt@`DfC`DdDtFvEvEpBvVlHdItCtKbD`J`Ej@n@~@lC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.895
  },
  "ao11-old-head-post-office-srama-shakti-nagar|226175 223271 226117 240931 243845 23396 9851 4501 243768 223272 243721 1677054270144": {
   "from": "bus trip AO11_3_SIMHACHALAM, ends from other trips",
@@ -35,14 +132,18 @@
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
  },
  "ao12-old-head-post-office-pendurthi|11701 243721 223272 243768 4501 9851 23396 243845 240931 226117 223271 226175": {
-  "from": "bus trip AO42_6_SIMHACHALAM",
-  "line": "m~wkBg}yzNtAUDQxBk@ZBrJsBpKiAtRcBdP}Bbj@kJpI_BlN}Bbo@eL~JyAxm@kKbf@mH~f@oCze@c@fl@GhM_@nMo@pD_@CM`C]zBg@|CiAbEsBjBcBrIyKlDcGlAeC|@eCx@eDp@gEz@eJj@_DbAaUr@wInAgFD_@Ks@T[RCZy@~BaJbCwQ`@kEP_DHwDh@yGt@uMRwMr@aI~@ePh@wC~@kDnA}GlF}ShBoGj@sD\\{EdFkYLGLo@n@oD|@oH~CiQ~H_WlAkC@UxM_OzReNtBcBVKj@i@Pa@~A{AnEwDvA{@pCqAnBu@dKuChF}EfG_Df@a@`AgAHSKMgAkFe@}ASUmBkA{@WESPWTBHP~CtBf@lBjBfEp@gA`@kBVm@xByAjQ}FpAm@hGaBdA{@~@_@f@ExENrDTtEd@~WjDd@gAdDaL`@RGr@HRrEdBRCK]w@o@gEoBHYhFvAtClAhAnAz@rAf@]vKpEzAwC`HlCVNj@vAbATETDUcAUq@@",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.935,
+  "from": "a trip's 34 fixes",
+  "line": "m~wkBm}yzNbO_DrF}@lBEvEq@jBGpAUfCEdTsCjSqDpLgBnRsDnc@kHjBe@vEo@vKyBbk@eJvVoErFo@dTqDtK{A`JAjBYjBElBYjBAjBYlBAjBYbO?dC[~aA?fC[|D?fC[|DCzJmAfCMrFsAxEqBfCcCtIgLfH_NnBsIpByOrBq`@bAaFTmCxAmChByGfDsXDqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\PqB`DiSt@iDpFuPnBaFt@uAxNuOfCiBpAo@~IsGfCqB`DaDnG{EdIiDjBSrFoBnGkFxEcCt@o@~AoBVuAn@cBiCYc@k@g@sA?w@l@iD\\w@lAqAt@[hHeAnG}AfCa@pA?nATpAD`Dp@pA@r@KPQJu@?qBKw@i@w@gCqBcCkC[y@?w@r@sA|DgEjBwAfCeC`DaCZ?XNlBtA~IjIpAt@`DpAvVlHdItCzJvCzJlEj@n@zAdE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ao12-old-head-post-office-pendurthi|226175 223271 226117 240931 243845 23396 9851 4501 243768 223272 243721 11701": {
-  "from": "bus trip AO42_6_SIMHACHALAM, reversed",
-  "line": "_d_kBkak{Np@AbATETDUcAUk@wAWOaHmC{AvCwKqEg@\\{@sAiAoAuCmAiFwAIXfEnBv@n@J\\SBsEeBISFs@a@SeD`Le@fA_XkDuEe@sDUyEOg@D_A^eAz@iG`BqAl@kQ|FyBxAWl@a@jBq@fAkBgEg@mB_DuBIQUCQVDRz@VlBjARTd@|AfAjFJLIRaAfAg@`@gG~CiF|EeKtCoBt@qCpAwAz@oEvD_BzAQ`@k@h@WJuBbB{RdNyM~NATmAjC_I~V_DhQ}@nHo@nDMn@MFeFjY]zEk@rDiBnGmF|SoA|G_AjDi@vC_AdPs@`ISvMu@tMi@xGIvDQ~Ca@jEcCvQ_C`J[x@SBUZJr@E^oAfFs@vIcA`Uk@~C{@dJq@fEy@dD}@dCmAdCmDbGsIxKkBbBcErB}ChA{Bf@aC\\BLqD^oMn@iM^gl@F{e@b@_g@nCcf@lHym@jK_KxAco@dLmN|BqI~Acj@jJeP|BuRbBqKhAsJrB[CyBj@EPuAT",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.973,
+  "from": "a trip's 25 fixes",
+  "line": "kv_kBcdk{NqAIqA[oRcHYCYDc@j@gBzFWPw@Ly[cEaDEqAUcDQkBLqAAaDq@}D_@}Dd@oG|AcIlAqAfAi@x@y@dE?v@t@lCZv@|@rANn@qBxBu@n@yEbCoGjFsFnBkBReIhDgChBqLdK_JrGqAn@gChBwNbOmCpGoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfL_AhDQtAc@rAc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWu@hDqAdEEv@Ft@EPw@XIPiAzFa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJaHnJ}DzDgCvA}D`BkBf@gCb@kBCcDt@wEd@cD?gCZ}D?gCZ_bA?eCZcO?kBXaJ`@iHt@aJ@uKzAeTpDsFn@kd@~HkBReI|A}ObCwKxBwEn@kBd@oc@jHoRrDyEn@cZhFeTrCgCDqATkBFwEp@mBDeT`E",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ao21-old-head-post-office-simhachalam|13801 226112 235043 235097 238054 229192 226202 1476768376886 232186 240929 223271 226175": {
   "from": "bus trip HO12_6_SIMHACHALAM",
@@ -50,9 +151,11 @@
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
  },
  "ao21-old-head-post-office-simhachalam|13801 229252 4501 9851 23396 243845 240931 226117 223271 226175": {
-  "from": "bus trip AO12_7_SIMHACHALAM, reversed",
-  "line": "aenkB_oa{NlAnNxAxMfA|Fz@rG|AjOpArHdBbFnAbCjK~NvChDnDnD~GdFbJdGvGvDhDbBxBv@nCt@|JzBzI`DrDp@bAp@fBdCh@d@n@\\~Bp@nAv@BL|Dk@bDaAvEqBhBuAlBwBxG{ItG{LzAyFp@oErAgLLq@L@D]lA_X`@}DhBsHLEPY?QrB{InDiXn@eHt@sQf@aITsKVeFh@}Gb@cJZgCtC}KlA}GbDaNdCgJz@cIf@eDh@kC~AaK|AsHrAwJxAeIf@sDvCmKhEyMj@mALaARGd@g@lFkGxEaFxRcNpAiAbAiA^OtHsGdDkBxCgAlJ{BvBmAbE{D~EwBtBeB`@DZMN_@I_@SUaCuFg@mBZkAPgCJYr@oAr@e@fEk@xN{Cv@IbEZfGhA~@_@`BRpKj@`]nEJIN{AnByGxVvIbCJzBXpAZbFb@vCC`KpBPmAuBXKTeASkE_Ak@wA",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.931,
+  "from": "a trip's 17 fixes, ends from other trips",
+  "line": "sdnkBsoa{NVv@`@zGRrADpBpAfLdAdErCrXz@|FlAdEnB`FfGnJ~CdExEbF~IjHbDfBjB|AfC~ArF~ChHhD~OzDbItCbDz@t@d@`DdDpA~@xE~AnAFtFqAvEqBpA{@pAqAtIgLfH_NnBsIpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaU|DyO~@mCnA}Ff@aFz@_G|Fc\\j@_GfC{Nt@iDpFuP~AeEdAqBxNuOfCiBpAo@~IsGbDiCdCiCnG{EdIiDjBSrFoBnGkFxEcCt@o@lAsAVw@E]wAkCu@mC?w@x@eE~AmBt@[hHeAnG}AfCa@pA?~Cb@Xj@DpAHRPDp@O~CcBPUJu@?mCKw@i@u@kBwAcCkC[y@?w@Zw@tEcFjBwAfCeC`DaCZ?XNfCfCxEnDjBhBpAt@`DpAvVlHdItCzJvCzJlEj@n@hAlCfArA",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ao21-old-head-post-office-simhachalam|226175 223271 226117 240931 243845 23396 9851 4501 229252 13801": {
   "from": "bus trip AO12_7_SIMHACHALAM",
@@ -60,29 +163,57 @@
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
  },
  "ao21-old-head-post-office-simhachalam|226175 223271 240929 232186 1476768376886 226202 229192 238054 235097 235043 226112 13801": {
-  "from": "bus trip HO12_6_SIMHACHALAM, reversed",
-  "line": "_d_kBkak{Np@AbATCLBMcAUk@wAWOsFuBa@hE`@iEm@W{AvCwKqEg@\\{@sAiAoAuCmAiFwAe@~A_GcBhB}GiNiEgBu@aO}MkA{@aBaAeCw@qG_Di@k@kAkBo@Rs@CqHuCkGiAsBo@mEgBcEkC}CkAuCw@?SOQY@_@QgC_BiFaCo@We@A}Bi@_HuBe@W}SoR_DyE}EaJuDqF{GuGwMaNwCaCQa@eAsAgNaOq@eA}BqEmE}Ja@q@aA{@uAk@oCi@wXmCiBc@c@UYo@Oq@O}BWuBe@sA]i@wAiAiAc@w@KsGWgTqAyI_AETOLCh@Oj@cAtAyBtDmA~Bq@lBaDrKgD`NoElX_A`KyAhKuAnMuDtTi@xKc@|O}@|I?bDlBpZdAfH@hB]jC{AzDyUzi@yBrEKGuE`L{CdGkBtCwOrTaJdRmGjLqDbGeT|Y_@r@y@dEg@`B{AhD}B`DmAbA{EjCw@p@qAlBg@lAYnAOzDR|D^bD\\|At@pBtBpD~AfE`@rBLrDLhATh@f@zC~@dM`@n@vBbArVbPfCjB~@~@fBbEjCjHrElKb@fC",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.955,
+  "from": "a trip's 21 fixes",
+  "line": "q``kBugk{NuQqGwEiAqLcEkHkDsFkFaDwAmMuEeAkAGw@~A}FVuAA[g@w@qAgAiHqCuKcC}DwAyEuCyEmBaDq@aDwByEsByEkAoA{@mBUeCm@u@_@sWqXi@w@g@qByAkCaCiD{OuPkBwAyEuEu@[aDg@i@]Ks@CmC{@qBwNwOi@qBw@sAkAiDkAqBcCcCqAa@oGi@wEgAwK}@aDkAm@e@Ys@g@cFYw@_D_DmBw@mGMqAUgCEkBWgCCiHu@mBHkBv@kBfB{D`FmBhDkD`N_AlCqA|FgCzNuAnJa@`FeBdMaAjKgFnY]hD?jK[lC?jCWpBElCs@dEr@xG@dEZlC@hDhBzNApBa@hDsQjb@oNf[o@pBaDxG{BlCcExGaClCwD|FkDzGoCxGuBhDyC|FuBlCgAlCuChDsBhDmGpIwChDcApBy@hDs@nBmBdEyCfDyExCkBdBkApBw@lC?`FRrADpB`@lCrAdEvAnBbApBbAhD^dEDnBh@pBJlCn@dENfDdAjArF~CjB|AdIxE|DlC`D~C`BjCVtAbC|F~@`AlAbCj@pB~@nBJpB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.992
  },
  "ao22-old-head-post-office-simhachalam-hill|226175 223271 226117 240931 243845 23396 9851 4501 229252 13801 235093": {
-  "from": "bus trip AO22_4_SIMHACHALAM, reversed",
-  "line": "ad_kBkdk{NqHwC{AvCwKqEg@\\{@sAiAoAd@oBA}Aia@cM{Am@_Ao@mMuLUVyGfCuAdCiGtGe@PW?KLEt@ILr@dAxMzKuCnC_A^gGiAeDYu@?gMlCgFr@cAVa@Zs@nAeA`FsCiBIQ]@IPDRz@VvBtAn@hBfAjFJLIRaAfAg@`@gG~CiF|EeKtCoBt@qCpAwAz@oEvD_BzAQ`@k@h@WJuBbB{RdNyM~NATmAjC_I~V_DhQ}@nHo@nDMn@MFeFjY]zEk@rDiBnGmF|SoA|G_AjDi@vC_AdPs@`ISvMu@tMi@xGIvDQ~Ca@jEcCvQ_C`J[x@SBUZJr@E^oAfFs@vIcA`Uk@~CKxAq@Ma@Hs@vFaDk@GHi@zA_GpLaGrMMTq@b@oRbDiFdAmEj@]RsCu@yIaD_JqBwF_B}E_CsGsDuFyDiDsB}E{DqDmDqBaCoFcHyBcDsC{EeCkIkAmIeCmUw@sDwAyLeAkO~B?_C?g@mD_BkDRKyAkCA]LCdFjCjAKFY_Ay@oAuCeEuLDUi@cC]i@WKuAqDYkAE[Dy@dBoCDm@S{@aBcEYcBO_D@sAR}AEw@YkAq@o@{CuB{DmDOs@\\sC^MVTOpA@p@PZrAbA`Cr@bBz@r@FfC@TNN`BrAjE|@vFTp@tAlBx@pBjDxNzA|D|ArGtAdCfBbCpAj@p@Iz@iAr@g@Zc@Pm@FyDGk@Dk@HGJ?NTVhCrB^",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.904,
+  "from": "a trip's 27 fixes",
+  "line": "ma`kBqhk{Nu@IcOkFwEiAqLcEeIaEyEuEaDwAgCy@u@K[JkBjBcChDQZIv@r@tAjBnBfCpBh@v@Jv@?pBKt@QPs@JqAAaDq@}D_@u@BgC`@oG|AiHdAu@Z_BlBy@dE?v@t@lCvAjCD\\Wv@mArAu@n@yEbCoGjFsFnBkBReIhDoGzEaD`DgCpB_JrGqAn@gChByNtOkC~FoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfLuBrIc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@hDKjCUtAClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJaHnJsFpFkHnCwE~@u@?sFqB}D_EqAu@gN}EiN_DaDeAiHaEgCkA}DuCoG}D}DaDyDcE_FyGaCmCeBmCeD}FcCsIwAoJ}AuPyAuHwAgLEqBWqBAoBQuAVw@c@w@a@qBsAiDi@iCFQn@?bDvAVCLO?WuAmCcDsIaAgDuCwHs@mC?sAvAmCFw@c@qB{@oBa@qB]eEVqB?sAq@sA}DiD_DiD[w@Hs@LGPFzAjBt@j@rFrBfCJh@ZRlBzAbFj@dEZv@xApB\\v@pDzNxAdEbBzG~@nB|@tAlBfBt@VXAv@i@~AoBp@_ERIlAn@t@J",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.978
+ },
+ "ao22-old-head-post-office-simhachalam-hill|226175 223271 240929 232186 1476768376886 226202 229192 238054 235097 235043 226112 13801 235093": {
+  "cover": 0.926,
+  "from": "a trip's 28 fixes",
+  "line": "{s_kBcdk{NgCCoAg@qAUaUaIwEiAqLcEmB{@}DoBsFkFaDwAmMsEm@]Yo@Ew@vBsIQw@iBcBiHqCuKcC}DwAoGqDcDqAaDq@aDwByEsBgCu@qAQyJcDkScT}BiDaGkKqQmRgCqB}D{Du@[aDg@i@]Ks@CiDYw@yOuPi@qBw@sAkAiDkAqBcCcCqAa@oGi@wEgAwK}@aDkAm@e@Ys@g@cFYw@_D_DmBw@mGMqAUgCEkBWgCCiHu@mBHkBv@cCbCcDdEiApBoGfTqA|FaBjK_AdEQnBi@lCa@|FeBdMaAjKgFnY]hD?jK[lC?jCWpBElCs@dEr@xG@dEZlC@hDhBzNApBa@hDsQjb@oNf[o@pBaDxG{BlCcExGaClCwD|Fk@tA_ArAeG`N_ArAyC|FuBlCgAlCuChDsBhDmGpIwChDcApBy@hDs@nBmBdEyCfDyExCkBdBkApBw@lCCdEVnBDpB`@lCrAdEvAnBbApBbAhD^dEDnBh@pBJlCn@dEBjCJt@PTbCjAbDnBjB|AxPtKxChDr@rAVtAbC|F~AjBJFl@W|D|AVCLO?WuAmCcDsIaAgDuCwHs@mC?sAvAmCFw@c@qB{@oBa@qB]eEZmCKsA_BqBeGaF}@oB?]V]bD~CrFrBfCJh@ZRlBzAbFj@dEZv@xApBt@nBxCbMxAdEnBvHlCdEpAjAt@VXAv@i@~AoB\\uAJeCFI`BjAt@J",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "ao22-old-head-post-office-simhachalam-hill|235093 13801 226112 235043 235097 238054 229192 226202 1476768376886 232186 240929 223271 226175": {
+  "cover": 0.942,
+  "from": "a trip's 32 fixes, ends from other trips",
+  "line": "ubmkBumb{Nu@KmAo@SHq@~D_BnBw@h@Y@u@WqAkAcBmCu@oBgAeEuB_G{C_NiDyGYuAQqB{AaFSqAi@[cDK}DaBoA}@mBsBW\\?\\Zv@bClC|DfDl@x@Xv@HrA[lC\\dE`CvHGv@wAhD?rArCvHdFxObCxFIRo@@gCoAYIm@PKG_BkBcC}FWuAs@sAyCiDyPuKkB}AcDoBcCkAQUKu@CkCo@eEKmCi@qBEoB_@eEcAiDcAqBwAoBsAeEa@mCEqBSsA?aFv@mCjAqBjBeBxEyCxCgDlBeEr@oBx@iDbAqBvCiDlGqIrBiDtCiDfAmCtBmCxC}F~@sAdGaN~@sAj@uAvD}F`CmCbEyGzBmC`DyGn@qBnNg[rQkb@`@iD@qBiB{NAiD[mCAeEs@yGr@eEDmCVqB?kCZmC@gL`@iDxAwHfCwOJqBz@wHdAyG`AkKvEoYt@iDpCoJj@iDnAeEv@qBdHwLlAKrFt@fCDnATbDBjBVfCDjBXrFHpAp@pDhDNhCd@rAVpBh@j@|D`A~OxAfCnAlGj@lAfAjAnBtDrInAlCl@v@dp@fr@bChDx@pB|DxGhHvHdI|GxEtE`DpArFlAjB|@fCn@vKpFvEbBxErCrFvBt@VnGjA|D|AvEnAfCtBhNpG`DfC`DdDtFvEvEpBvVlHdItCtKbD`J`Ej@n@hAlC`BrA",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ao22-old-head-post-office-simhachalam-hill|235093 13801 229252 4501 9851 23396 243845 240931 226117 223271 226175": {
-  "from": "bus trip AO22_4_SIMHACHALAM",
-  "line": "obmkBkmb{NsB_@WiCOUK?IFEj@Fj@GxDQl@[b@s@f@{@hAq@HqAk@gBcCuAeC}AsG{A}DkDyNy@qBuAmBUq@}@wFsAkEOaBUOgCAs@GcB{@aCs@sAcAQ[Aq@NqAWU_@L]rCNr@zDlDzCtBp@n@XjADv@S|AArAN~CXbB`BbERz@El@eBnCE`@Dr@XjAtApDVJ\\h@h@bCETdEtLnAtC~@x@GXkAJeFkCMB@\\xAjCSJ~AjDf@lD~B?_C?dAjOvAxLv@rDdClUjAlIdCjIrCzExBbDnFbHpB`CpDlD|EzDhDrBtFxDrGrD|E~BvF~A~IpBxI`DrCt@\\SlEk@hFeAnRcDp@c@LU`GsM~FqLh@{AFI`Dj@r@wF`@Ip@LJyAj@_DbAaUr@wInAgFD_@Ks@T[RCZy@~BaJbCwQ`@kEP_DHwDh@yGt@uMRwMr@aI~@ePh@wC~@kDnA}GlF}ShBoGj@sD\\{EdFkYLGLo@n@oD|@oH~CiQ~H_WlAkC@UxM_OzReNtBcBVKj@i@Pa@~A{AnEwDvA{@pCqAnBu@dKuChF}EfG_Df@a@`AgAHSKMgAkFo@iBwBuA{@WESHQ\\AHPrChBdAaFr@oA`@[bAWfFs@fMmCt@?dDXfGhA~@_@tCoCyM{Ks@eAHMDu@JMV?d@QhGuGtAeCxGgCTWlMtL~@n@zAl@ha@bM@|Ae@nBhAnAz@rAf@]vKpEzAwCpHvC",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.953,
+  "from": "a trip's 33 fixes",
+  "line": "ubmkBumb{Nu@KmAo@SHq@~D_BnBw@h@Y@u@WqAkAcBmCu@oBgAeEuB_G{C_NiDyGYuAQqB{AaFSqAi@[gCEu@Q}DeBqAiA_AoAQGMFIr@Zv@bClC|DfDl@x@Xv@HrA[lC\\dE`CvHEv@yAhD?rArCvHdFxO|B`FDVIRSDu@OgCmAW@ON?XfAhD~@nBVpBl@v@[v@?\\TrA^vHvAbM~ArIrBhSz@|FlAdE~AdEdApBpJ~MfClCjBvAbDbD`DdCbDfBjB|AxPrJ`DpAhN~CbItCbDz@pA~@|DzDrFnBnAFxEiAnGcCfCcCtIgLfH_NnBsIpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPnBaFt@uAxNuOfCiBpAo@~IsGfCqB`DaDnG{EdIiDjBSrFoBnGkFxEcCt@o@lAsAVw@E]m@gAx@k@\\g@GIkAEs@[q@qAKo@fAmE~AmBt@[hHeAnG}AfCa@pA?~Cb@Xj@DpAHRPDp@OlBeAlAa@PQJu@?qBKw@i@w@gCqBcCkC[y@?w@Zw@tEcFjBwAfCeC`DaCV?nBhA|D|D|DhDpAt@`DpAvKhD~IbCdItCzJvCzJlEj@n@hAlC`BrA",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ao31-dabbanda-old-head-post-office|223134 1677052967554 1677053062988 229100 226112 13801 229252 4501 9851 23396 243845 240931 226117 223271 226175": {
-  "from": "bus trip AO32_5_SIMHACHALAM, ends from other trips",
-  "line": "{pvkB}ij{NhCx@CbCNjESlCHnBEt@q@jCq@dEmA`Cm@pBQtBJbIfAhCz@jE?fAYzAIHUAaBa@mBw@YCe@x@_BdEwDfCeBrHeAfCe@NaJ`@mAb@wArAq@hAg@tBw@dGSt@g@bI}@fC_BjCO~@s@dKOxFh@?nATd@\\jObXv@p@hClAnFxBlHfDfDpAzDhAbPlBvMdAbNEja@}@jND|h@|JxFbB`ItAtDlA`C`@hPrAxDPtVi@|COFWr@XxXtQfCfB`A|@p@dAhEtL`FhKf@lDx@xL`@dE`AdIv@rD\\lCfB~PjAlIdCjIlG~J`JdLpDlD|EzDhDrBtFxDrGrD|E~BvF~A~IpBxI`DdCl@hBfAfBdC~@v@hDdAnAj@vEy@rDqAbEsBjBcBrIyKlDcGdBwD~AyFp@gEhA}KRaAPBdB{\\CYd@sC|@yD@QUm@@s@NQ~@WLYhByGfD{V`@oFbB{[f@gQt@_JXoHTwCtCgMbAqFbI_[`A_J~Gs`@|@oHfC{NvAoF~F}QlAkC@UxM_OzReNtBcBVKfFyE~CcCzCeBjBs@vKqCGYl@UbAy@dDcDfG_Df@a@`AgAHSKMgAkFe@}ASUmBkA{@WESPWTBHP~CtBf@lBjBfEp@gA`@kBVm@xByAjQ}FpAm@hGaBdA{@~@_@f@ExENrDTtEd@~WjDd@gAnD{LhFvAtClAhAnAz@rAf@]vKpEzAwC^NLFa@lE`@mE`DhAhBz@j@vAjE~@RyAFoB?Uc@a@Za@aBaAcA`@S\\Or@iAYi@?n@jB",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.922,
+  "from": "a trip's 27 fixes",
+  "line": "{fxkBcue{N?pBJv@xBpBbBnBvItP|BlCv@l@dCjApA|@lM~EnAz@tFvA~I|@jBDdInAfC@fCZnR?fC[~I?fC[bZBlBj@bIjAzJxBxEl@pAd@|Dh@dCfAbDv@|Dn@nG|AhH|@fCDnATfCFlBVvE?xEw@jBNpAO|D?dCYfC~@bDnBjB|AbOfJ`D~C`BjCVtAbC|F~@`AlAbCtB|Ft@vH^vHpAfL~ArIxBdTz@|FbCvHxAlCVv@vIbM~ChDpL`KbDfBjB|A`DpB`J`F`DtA~OzDbItCbDz@pA~@|DzDrFnBnAFjHgB`D}AbDkCtIgLxEqIxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBGcCXaAHw@?iDZmC?}FlAaN@eEb@aFb@sAtDmRlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuP~AeEdAqBxNuOfCiBpAo@~IsGbDiCdCiCnG{EdIiDjBSrFoBnGkFxEcCt@o@lAsAVw@E]wAkCu@mC?w@x@eE~AmBt@[hHeAnG}AfCa@pA?~Cb@Xj@DpAHRPDp@OlEyBJu@?qBKw@i@w@gCqBkBoBs@uA?w@Zw@xDeEf@y@?WOUyDwAw@e@i@u@G[Dw@jB{GZq@RKhBf@`DdBbDhApAt@`DfC`DdDxE`EpAt@`DpAvVlHdItCtKbD`J`Ej@n@~@pB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.994
  },
  "ao31-dabbanda-old-head-post-office|226175 223271 226117 240931 243845 23396 9851 4501 229252 13801 226112 229100 1677053062988 1677052967554 223134": {
-  "from": "bus trip AO32_4_SIMHACHALAM, ends from other trips",
-  "line": "ad_kBkdk{Nf@|@R]NqAAa@g@ObAmDs@YmFsAiDuAqPmDm@l@O\\d@P@t@GhA]lAuCmAiFwA_A`D_G}AgNyEx@aD}@c@n@wA|@Do@tByAjGsDzKqC]eF[wBsDuCnC_A^{@v@sGdBqAl@kQ|FyBxAWl@a@jBq@fAn@pABPO^[La@EuBdB_FvBcEzDwBlAGKwKpCkBr@{CdB_DbCqIbIyRbNyE`FmFjGe@f@SFmAjCeHtTq@vCgCzN}@nH_Hr`@aA~IcI~ZcApFuCfMUvCYnHu@~Ig@fQ{AjYV@s@hIoDhXsBzI?PQXMDiBrHa@|DmA~WE\\MAMp@kBtOs@tDaAdDeFtJ{A`CmF~GmBvBiBtAwEpByEpAgCZCMoAw@_Cq@o@]i@e@gBeCcAq@sDq@{IaD}J{BoCu@yBw@oDgBiHeEkIsF_HeFoDoDwCiDkK_OoAcCeBcFqAsH}AkO{@sGgA}FyAyMy@kKg@cEiA{CyCyGoEsLc@{@}A{A}YsRsAs@m@OsCNuVh@yDQiPsAaCa@uDmAaIuAyFcB}h@}JkNEka@|@cNDwMeAcPmB{DiAgDqAmHgDoFyBiCmAw@q@kOcXe@]oAUi@?NyFr@eKN_A~AkC|@gCf@cIRu@v@eGf@uBp@iAvAsAlAc@`Ja@d@OdAgCdBsHvDgC~AeEd@y@XBlBv@`B`@T@HIX{A?gA{@kEgAiCKcIPuBl@qBlAaCp@eEp@kCDu@IoBRmCOkEBcCiCy@",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.864,
+  "from": "a trip's 20 fixes",
+  "line": "ilckBanj{NoAd@oGhDoGjFsFnBkBRu@VoGpCkBrAcDfCaD`DgCpBsQfMkM~M_DzGoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfLuBrIc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWyBrIiAvAIVKlC}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIoA`Fu@nB}DvHaHnJcDdDkBlAoGlCwE~@u@?yE_BwEqEqAu@gN}E}Dw@qLaDmMyG}DuCoG}DwE{DgCmCwFuHaCmCmFsIaDkKwAoJ}AuPyAuHwAgLEqBWqBAoBQuAVw@o@sAQuAwAiDWsAmCiDcC}FWuAs@sAyCiDyPuKkB}AcDoBgC_AeCX}D?qANkBOyEv@wE?mBWgCGoAUgCEiH}@oG}A}Do@cDw@eCgA}Di@qAe@yEm@{JyBcIkAqAe@u@IiY?gCZ_J?gCZoR?gC[gCAeIoAkBEsFq@qAEoG}AoA{@mM_FqA}@aDaByCeDwIuPcEaFe@aF@}Fl@iDlAqBvAiD@oBVqBDqB~@}FzBmCjBcBjBWfCwAzDoAn@iAxA_G",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ao41-old-head-post-office-vuda-colony|1677054412722 243721 223272 243768 4501 9851 23396 243845 240931 226117 223271 226175": {
   "from": "bus trip AO41_4_SIMHACHALAM, ends from other trips",
@@ -90,19 +221,55 @@
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
  },
  "ao41-old-head-post-office-vuda-colony|226175 223271 226117 240931 243845 23396 9851 4501 243768 223272 243721 1677054412722": {
-  "from": "bus trip AO41_3_SIMHACHALAM, ends from other trips",
-  "line": "{c_kBmdk{N@FiB{@oEaB{AvCwKqEg@\\{@sAiAoAuCmAaV_HyB{@\\iAyBw@Ng@}@Eo@vA{CyAmGhHaBtAiIfI_A^wB_@b@wC|@uCPYkFoEgAyAgDjDsB`B}@b@yGhKgFr@cAViBmAsBk@u@Cm@h@YpFj@dA~CtBf@lB`CtFRTH^O^[La@EuBdB_FvBcEzDwBlAGKwKpCkBr@{CdB_DbCqIbIyRbNyE`FmFjGe@f@SFmAjCeHtTq@vCgCzN}@nHqF`[L@q@fE{@bIeCfJcD`NmA|GuC|K[fCc@bJi@|GWdFUrKg@`Iu@rQo@dHoDhXsBzI?PQXMDiBrHa@|DmA~WE\\MAMp@sAfLq@nE{AxFuGzLyGzImBvBiBtAwEpByEpAyHz@oMn@iM^gl@F{e@b@_g@nCcf@lHym@jK_KxAcSrD}x@nNW{B_AqFIoCi@{Cg@SoCi@QULiErAwCJa@h@oHS]sDg@JsDCwCwB?CsAM?CyHIeCLk@O}CFU`@A",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.926,
+  "from": "a trip's 5 fixes",
+  "line": "wmbkB_mk{NkBWqA?gC`@oG|AiHdAu@Z_BlBy@dE?v@t@lCvAjCD\\Wv@mArAu@n@yEbCoGjFsFnBkBRu@VoGpCkBrAcDfCaD`DgCpBsQfMkM~McC`FkGnRkBpIgCxOm@`F}Fd\\aB~MyGzV}BfL_AhDQtAc@rAc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJiGrI{D`EaDlB}D`BkBf@gCb@qADuKpAcD?gCZ}D?gCZ_bA?eCZcO?kBXgCDqATgCDiHt@aJ@uKzAeTpDsFn@yE`Aa|@rNwKxBwEn@kBd@qh@zIw@KYScCiCq@oBQmC]uAcE}FWw@f@qBLoB|@qBFmC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.894
+ },
+ "bk03-amaravathi-colony-town-koth-raod|1676131975482 1477289406496 240929 232186 8351 226202 223318 1534913708330 235037 243798 229193 240887 232094": {
+  "cover": 0.962,
+  "from": "a trip's 12 fixes",
+  "line": "ml`kBgzk{Ni@^UhCy@hCi@XsFoAcOgFsFoCsFkFaDwAqLeEoA_AYw@Dw@tB{G@[Ww@iBcBiHqCuKcC}DwAoGqDcDqAaDq@aDwByEsBgCu@qAQmGsBkBwAqAk@yPoQ}BiD_CeE{BmC{@oB{OuPkBwAyEuEu@[aDg@i@]Ks@CiDYw@gMaN{C}FyC{GyC_DqAa@oGi@wEgAwK}@aDkAm@e@Ys@m@cFYw@_CiCgCmAsFIkBYgCEqAUaDEoGq@kBEoGw@kMgC_PaBoA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCyEcFsAoB{CiDgIcMcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQ}@aFwCeDgCmAu@IwEHoGnBwKdE_D~CcEzGyDdE}DrCaDl@qA?aUaDkBGkBWsL?kBVgCFsFp@gCDkBVaD[cDAkBYiBJYj@}@hLi@jC_@hDClZc@dEYnBoA`FkHxOm@`@}DMkBe@mBSaDaA}Dw@sFq@eAgASmCQw@]o@s@[oGi@u@Qu@e@yEuEqLkDYDs@j@}B`Fo@pBiDdE{@lCkAnBWtAw@rA_AhDElCo@|FElCs@|FeD|FcC`Cu@JmB?kBYgCEkBWyE?eC]sF?gC[cD?kBWgCEkBYwK?kBYkBA",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "bk03-amaravathi-colony-town-koth-raod|232094 240887 229193 243798 235037 1534913708330 223318 226202 8351 232186 240929 1477289406496 1676131975482": {
+  "cover": 0.921,
+  "from": "a trip's 28 fixes",
+  "line": "wcykBc`s{NbD?dC\\xE?jBVfCDpATfCBt@KjBeBpD}F\\sA`@eEDmCn@}FDmC~@iDv@sAVuAz@sAjAiDhDeEn@qBzBaFb@k@RIr@DfC`AvEnAdC~Bh@bBPHxDv@nGh@r@Z\\n@Pv@RlCdAfArFp@|Dv@`D`AlBRfCj@|CFTKlHsOlAgDt@eEb@eEBi[^iDh@oB|@iLXk@r@KnA?lBXfC@jBXpA@jBWfCEjMqAlM?lMvApLhBjB?bD{@jBmAjBmC~CgDpBiDzD}DbOaG|DoAt@IvEHlBp@jBlBz@rAfA|F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrP`ClCrApBdInIpLtI`DhD~CdEjApBt@nBbBfLr@lCp@tAhBlB|DhBjSbCbIrApAd@jBRfCj@fCDjBVfCBlBXdC@pATfCDjBXrFHfCv@h@l@tAhDn@~FbAfAbDz@`D`@tQxA|D`At@j@fAtA`H|NnE|F|k@xm@xDbFj@nBtC`F|OtPfCvAbD|CbIlCpAPfCt@`DrA`JtE|DrArFbDrFvBt@V|Dn@vKrDnATfCtBhNpG`DfC`DdDtFvE`D~AvJxCj@hAbAWZ@|DjA",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "ch01-old-head-post-office-waltair-depot|226175 1477289406496 240929 235095 16091 243892": {
+  "cover": 0.975,
+  "from": "a trip's 9 fixes",
+  "line": "o__kBs`k{NgC[}DC_JmAmBEkBa@wV}IwEiAiN_FsFoCsFkFaDwAqLeEoA_AYw@?[zBsIDw@I[}AqBqBeEyU{VoEyGsDwHgJyOyCqIq@uA_DeEcDeDoAq@mBKi@]Ks@`@qBC[eBiDsAiDi@kCkBcF}@sAwDsIsFkKiJyOaBgD{AqBaDyGIy@H}FZw@rBmC`@sA@eEYmCF{G~@gDb@mC\\k@f@YpA_CD[E[wAmCQ{AFD",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "ch01-old-head-post-office-waltair-depot|243892 16091 235095 240929 1477289406496 226175": {
+  "cover": 0.903,
+  "from": "a trip's 11 fixes",
+  "line": "{|ekBuxt{NHpBvAlCDZEZqA~Bg@X]j@c@lC_AfDGzGXlCAdEa@rAsBlC[v@Iv@H~F`DxGzApBnAjCzJtPrFjKvDrIzAlClAhDPrAjB`F`CdE`ClCz@nB|GrIrAlCpDnJrHbMjFjKxCdE`U~UfBlCz@nBhBpBt@l@|DpBxEhBpAt@`DfC`DdDtFvEvEpB~OvEdC`ApARdItCtKbDjHdDlAx@b@l@x@pBj@l@fCx@|Db@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ch03-madhavadhara-vuda-colony-old-head-post-office|226171 229183 238007 235038 1442914054845 232186 226118 1477289406496 226175": {
-  "from": "bus trip P171_3_WALTAIR",
-  "line": "syikBovb{Na@`QwEMZsOv@KbDDnAiYOuB\\sCdAwERi@d@cJ|A@|AqJbDuM`GuZKuEt@gI`DqQ~@_B^oBD_AK{D@mAbA}IJuBKg@}@c@OSC[pF{TnBiRPqD\\aDjCPd@mEl@EtCmFx@SSsLQq@mBiPHIPBfKcBiGgTUyA_@eIdTE`KLzIvAnETtKThPl@|@Ix@UXyM\\eIo@y@?Sx@q@l@gN~H`@pAAn@^nBbC^BHXGPrDbC|FnCh@^\\FR^fWrCdIjBhAb@~DcF|@iBnEdBr@Bn@SjAjBh@j@pG~CdCv@`B`AjAz@lMtL~@n@zAl@j\\|JjIrCnHzBtFbCpDhBn@jB",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.904,
+  "from": "a trip's 22 fixes, ends from other trips",
+  "line": "oyikBovb{N?cFVoBDmCVoB?wHFw@|AwHb@k@`AYHQXeDDmCvAsI`FeT|DgTJuHz@sIfC_N\\uAz@oB`@mCUqBAsAr@}F\\cFKw@y@sAIy@vCgLjBoJJoBjAoJ^wHTsADqBFWj@[jBPt@YbEuGEeMmAgLFqAdAq@rFaAh@_@DW]qBaFuPc@aF?sAJk@h@MnR?fC[`D?nGjA|Dd@bD?dCZdI?fCZxEBjBVpAKh@k@b@qB@qIZmCE}F\\uADaFb@iDh@k@t@KfCZfCApA`@|D~DfChBzJ~EnA\\bDLvEp@xE`@fC`@`IlB`DoD|A{Bl@@fC`AdCh@fCtBhNpG`DfC`DdDxE`EpAt@`DpA`IfCj@hAbAWZ@pLhD|D|A~IpC`JtDpBrAEE",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ch03-madhavadhara-vuda-colony-old-head-post-office|226175 1477289406496 226118 232186 1442914054845 235038 238007 229183 226171": {
-  "from": "bus trip P091_2_WALTAIR",
-  "line": "{c_kBmdk{N@FiB{@oEaBm@dAyDeB^sAMQ_@?wBe@ODMX_ASq@rBmAd@a@b@sNaF_G}AuFgBqFqBsGeD_FyEmAq@}S{HwFuALb@?TQZo@Ra@K[q@@SNa@Qa@sC_Fq@[{FwAwUuCmCK_@VsBA{Mi@wDA{G]_An@_@fI[bN{@JiADiPm@uKUaG[{FcAk@BiDKiMALjCaJN{@LPnCp@rDpFtQeCj@{G`AfBxOEt@RrLy@RuClFm@De@lEkCQ]`DQpDoBhRqFzTBZNR|@b@Jf@KtBcA|IAlAJzDKxAYtA_A~AaDpQu@fIJtEaGtZcDtM}ApJm@lJuAKGDqAzF]rCNtBoA~XMdGuBEF{CtBFF{B",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.897,
+  "from": "a trip's 24 fixes",
+  "line": "yh_kBoak{N{JqAmBEkBa@wV}IwEiA{JiDaJeEsFkFaDwAcDaAYCu@`@yE|E[FYGuDyFaAoB}BsBi@kCeBkCs@o@aDkAuFaAyPuBeCOqA{@cDkA}DsBkBmAgCiCq@_@QHITKnB_AhDSlBi@ZyEDq@\\c@r@UtA?tH[lCAlC[r@mAr@qAFeC[yEAkBYeI?gC[aD?aJuAo]?s@L[j@AnBb@dEt@hDpCrIv@hDEVi@^oGdAi@j@Kv@Bv@lAjKDdM{BdEgAnAu@\\kBSWD[j@EpBWnBCpBmCvWaFhSBx@x@rAJv@CtAmAjKV`Fc@lC{@nBgCdMwAbMKvHaDrPaFfTw@dE{@|FEpBYdDIPaAXc@j@}AvHGv@?vHWnBElCWnB?bF",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "ds41-old-head-post-office-simhachalam-depot|226175 223271 240929 232186 1476768376886 226202 229192 238054 235097 235043 226112 13801 229252 229249": {
   "from": "bus trip HO12_7_SIMHACHALAM",
@@ -110,38 +277,533 @@
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
  },
  "ds41-old-head-post-office-simhachalam-depot|229249 229252 13801 226112 235043 235097 238054 229192 226202 1476768376886 232186 240929 223271 226175": {
-  "from": "bus trip HO12_7_SIMHACHALAM, reversed",
-  "line": "gbkkBu`}zNyNkDiDgAaM}GuFyDiDsB}E{DqDmDaJeL{FaJkCiIg@aCwCkX]mCw@sDwAyLeAkOg@mDaFiKiEuLq@eAaA}@gCgBeV}OwCcBe@}Gc@wDe@sC]sHeB}F}CsFu@wBk@eDc@cGPqDz@wClAgBxHwEzBoCbB}ChDiKrTmZfJePfKoSrCqEnHyJnGmKlI_RvBkEdBuEbRac@nBaF\\qBDiCOgBi@sCWwBq@}Ji@}O@_Br@yFXgOp@iNd@_DnCaNt@qFZsFvDgXD}A~DaWfH}V`BiEj@aA`F_GnAcA`Bi@d@AxWfBnGRr@JpAp@r@j@n@~@Tf@RdAn@rGLVl@ZvBh@lZxChCn@f@Vp@j@f@r@zEvK`CxEhE`FlHxH~A|BbAfCp@?`@HrA~@zRxRdCtCxHlN`D|E`B`BdAr@rBjBvCvC\\HpF|E|NdE|ExBjDxBJ^RBTSrDdApD|ApCjBlEfBrBn@jGhA~JtD^VfApBwCjLfT~HlAp@~ExErGdDfNxE~F|AxVvIbCJzBXpAZbFb@jAAh@iAIO",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.986,
+  "from": "a trip's 9 fixes, ends from other trips",
+  "line": "gbkkBm`}zNqAe@qLkCaDeAiHaEgCkA}DuCoG}DwE{DgCmCwFuH{CiDsEwHgCuHkBiL}AsP_BsIwAgLEqBWqBAoBQuAVw@o@sAQuAwAiDWsAmCiDcC}FWuAaBkCaD_DcOgJkB}AsF_DeAkAOgDo@eEKmCi@qBEoB_@eEcAiDcAqBwAoBsAeEa@mCEqBSsACeEHw@p@qBjAqBjBeBxEyCxCgDlBeEr@oBx@iDbAqBvCiDlGqIrBiDtCiDfAmCtBmCxC}FtBiDnEkK~@sAj@uAvD}F`CmCbEyGzBmC`Usg@rQkb@`@iD@qBiB{NAiD[mCAeEs@yGr@eEDmCVqB?kCZmC@gL`@iDxAwHfCwO|@cKnA_I`AkKt@aFl@cCrBiNt@iDpCoJj@iDtAeEpDaF|D{D|D{ArFCjBXfCBjBVfCDjBXxE@t@Rt@d@xCdDZv@n@~FbAfAbDz@`D`@tQxA|D`At@j@fAtAfC`FrDrIl@v@ps@xu@h@v@f@pBvFnJbN`MpA|@xEtEbIlCpAPfCt@bOhH|DrArFbDrFvBt@VnGjAdIvCnAT|DzCtFfCjBl@pAt@`DfC`DdDtFvEvEpBvVlHdItCtKbD`J`Ej@n@|AdDdCvA",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.913
+ },
+ "f016-r-k-beach-sabbavaram|12361 229132 240929 223271 226174 226117 234991 238050 235033 229185 237967 232148 1641462090785 1641462628886 229265 223321 10821 238058 238055 226207 240892 1765867051565 222984 243764 243723 1751890106184 222981 225857 23384": {
+  "cover": 0.866,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBpAt@xPdO`D~AnRvF`@d@?VOlC_E~Mi@j@qAH_PwBu@[aAmAeAl@u@LkBYaDEmBYwEBu@PmBdAwEvAsFxBwK~C_D`DgAjCEZVlC~AhDJlCbAnBJx@[jC?`Fs@vHEpBe@rAc@lCCxGr@`F@vHr@|F@lCZlC@dEr@dE?vOVpBDlCvAtHdBvGGRo@JcD?gC[kB?s@Je@j@gC`FuGjKu@pBc@lCCdEZnBnCzGjD`F\\v@nAhDJrAd@tAJv@H`FIvHYlCC`FSrAElCWnB?~FWnBGhDWpB?`Fu@xG?`Nb@hDr@jCnBdEnE~EfC|AjB^t@ZnGrDdIzDvElCfCxB~Aj@Ja@GuA_AeEQoBc@uAm@aF}@eEm@eE_AeEQqByAuHGy@FkCt@qBjAoB`CmCdJaN~CgDjBmCbB}A`AcCvDaFrBiDzCiD`AqBhBkCFy@QkCmAeM?mCJq@PKr@NfCrAfCfB`DjAfN|A|DCfCy@pAu@pAqAj@w@Zy@jBgLfAoJ~@aF^iD?yG_@qBqAeEyC_DaDcBqAa@u@k@s@uAHsAh@k@t@I`JtD|Dh@`D?fCZvE?fCZpAChHs@xE@h@Zb@bE@dEXnB@lCr@vH@dEZjC?rIXlC?`]q@xGElCo@|Fa@vHo@|FCpBWnBEpBo@hDEnBWpBAnBq@bFEnBStAE`FUrAEpBo@xGAhD[lCA|FUtAAnB_@dEo@dEKlCi@lCEnBo@`FAvHVnBDlChArINhDlAlCl@l@|DlAh@j@xFlZz@rAjBvAhBlBn@pBHv@?r`@WnBCdEYlC?|NlAfJILQ?q@O_PgG}DkAoAQaJ@wEp@aJz@{J?gC[wE?gC[aJ?eC[oG?gC[gN?oGr@gCDmGr@aJ`@cOhBeCDmBXaDB}Dp@kBDmBVkBB}D`@s@ZYn@E|NaCxGEhDo@pBEjCi@pBKlCUrAElCSrACpBUnBl@lCDdEZrA]x@yChDo@nBy@tAOnBYv@eC`CeCVcDxCu@\\iH?gCiAuDUc@h@e@rAi@x@mBlBu@VwEkAgCEcDgAwEm@gCk@wKCkBXgC@eC[sLCu@WaDcCu@[}DImBUYDmAfA[x@EjCs@`FAbFi@nBUhD{BdDwExCcDrCaDNkBXsb@@{Bd@W`CgAnBs@j@u@JuQBkBd@kBbAgCFgCZgCpAsF`Au@Zu@l@i@x@m@nBcC`FeN|NsAlBs@ZwED[Hk@j@gC`FgBdEsApB]rAQlCeA`FElCWnB?fLu@hDA~U[v@}ApBKv@Bfc@Xv@hEbFLv@?|FJv@pGvHVxGzHbJ]JkBAgCwAu@SaJAkBVgCLoA\\mBdAaDD}Dt@a`@?w@MYQgC}BgCUoA_@mB}@u@IqAT}D`CaBrAm@jAm@l@u@\\kBT[PkE~Es@`F{ErIq@jC}C~Fk@fDClC]dEa@tA{KbMEZVlCdB~MDtAn@hDDrAr@|F",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.635
+ },
+ "f016-r-k-beach-sabbavaram|12361 229132 240929 232186 1591092713923 226117 240931 243845 23396 9851 1720955296413 1720955437188 1720955583983 1720955714381 243764 243723 234732 222981 225857 23384": {
+  "cover": 0.895,
+  "from": "a trip's 36 fixes",
+  "line": "ykakBgfn{NDIcEfBcBfBsEfLw@rAUlCeElNO@yCkA]^}BrI@v@h@n@xEfBf@l@?Zg@x@aDhDw@\\YGm@s@iEuH}BsBi@kCeBkCs@o@}DsAoRsCkBKqAe@gCUyEkB}DsBkBmAaD_DWIQHi@zEg@rAKv@?hD[lCAdEWpB@vOz@dEzAdE|D|NPpBhCpIh@j@ZHt@EjB[bOoEt@?pAn@fAx@rAbEjAnB?x@{BhCsFxCoGjFsFnBkBReIhDoGzEeChCcDhCsQfM_NzNkC~FoFtPkBpIgCxOm@`F}Fd\\aB~MuBzGm@hDuBtHaBrI{A|FQtAc@rAc@`FAdEkAdMAxG[lC?hDWnBClCYlC?nBWpBEhDUrAEpBYlCmChSoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnBo@dEKpBqArIgBxGoDzGWv@Pl@tErDjArAF\\GZ_ArAWhDaApBOjCkJjKQZKx@?`FJ`@vNEfCZvE?t@Jt@j@~RtSJl@BpBn@nBD`Fn@pB@dEYlCC`FmA`FAxO[v@qDdEiBhDWhDaArAYx@ChSu@hDCnJo@nBAhD[pB{BdEWrAaApBEjCs@`FAbFi@nBUhD{BdDwExCgC`Cu@ZgCDkBXya@@oAt@eD`Fs@j@u@JwK?kBMaDj@gCnAsFFcDlBmGlAiBxA}AdEeBlCsKfLeD~Es@ZwED[Hk@j@gC`FgBdEsApB]rAQlC_AdEKhDWnBAdMaAnBKv@?bUKv@wCdEqL`MaDfBgCXcDdBoAnA}DnCm@v@Yx@QnB}@lCMrA[x@_DhCkB|@aDfCgCvAgCdEg@rAw@tAi@nBgBpBmCdEaDdEiBbBoANw@ZkE~Es@`F{ErIq@jCiDzG_@jCEhDm@`F{@tAeIrIi@v@EZVlCdB~MJpBh@lCDrAx@xGKb@}CE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.942
+ },
+ "f016-r-k-beach-sabbavaram|23384 225857 222981 1751890106184 243723 243764 222984 1765867051565 240892 226207 238055 238058 10821 223321 229265 1641462628886 1641462090785 232148 237967 229185 235033 238050 234991 226117 226174 223271 240929 229132 12361": {
+  "cover": 0.916,
+  "from": "a trip's 12 fixes, ends from other trips",
+  "line": "s_rkBkfjzNv@Ct@[d@u@B[g@eEEsAo@iDEuA{BqQBw@h@w@dIsIz@uAl@aFDiD^kChD{Gp@kCzEsIr@aFjE_Fv@[nAOhBcB`DeEbDaFh@qBvBmCx@oBfCeEhHuEpAk@`DiCh@y@NsAp@qBd@gDXy@fAqA|DoCzBmCJw@?oB]gEo@gDEsIaAqBKw@?ij@J_@~Ax@rFDjBp@pADjBp@fCDlBp@rFBt@Kh@k@F[DqBdAaFJqBVsA~AmC|CyG|BmCt@k@t@KfCCr@[dD_FrKgLdBmC|AeElAiAt@[rFaAbDmBrFGjBcAjBe@pREXIr@k@dDaFnAu@xa@AjBY`DObDsCvEyCzBeDTiDh@oB@cFr@aFDkCZy@lAgAXElBT|DHt@Z`DbCt@VhNBfCZzUB~IhBfCDfCfAfCd@jBKfC}BjBk@xEkDt@MhH?t@Kt@k@vKgLjBmCdDiDk@w@I[AiD[mCB}FRsABqBVoBDqBn@mCDkCn@qBDiD`CyGD}NXo@r@[|Da@jBClBWjBE|Dq@`DClBYdCEbOiBfCEpAUfCElGs@fCEnGs@fN?fCZnG?dCZ`J?fCZdI?dCZjHAxPmBdI?t@FvEtAbOxFr@FPOJu@Cw@q@aF?}NVqB@eEZkC?s`@Iw@o@qBiBmBkBwA{@sAyFmZi@k@}DmAm@m@mAmCOiDiAsIEmCWoB@wHn@aFDoBh@mCJmCn@eE^eE@oBTuA@}FZmC@iDn@yGDqBTsADaFRuADoBp@cF@oBVqBDoBn@iDDqBVoBBqBn@}F`@wHn@}FDmCp@yG?a]YmC?sIWoBCeEq@wHEiDYoB?iDe@{Fi@WqAPgCBkBVoG^gC[wE?gC[aD?mBYk@H[j@YlC?v@lAlCzA|FHxGc@dE_A`FgAnJqArIu@lCyC~CaDrAyEHgN}AgC{@on@w^aDyBuQaKyC_DcCaFsAcFwAuHEmCWqB?{NKw@g@uAAyG[mCAmCs@}F?yGu@_GByGb@mCd@sA`@wHh@qBQaFZkCKy@cAoBKmC_BiDWmCz@kCzBmCpA}@zJqCrFyBvEwAlBeAnA]t@EbDPpAT`DDx[bEv@Mh@k@~A}F@Y_@c@sFwAqLcEmB{@}DoBsFkFaDwAmMyEs@k@Yw@Dw@vBwHb@a@n@ITOpAaEPuAnAgDhAqAnAk@h@k@rEgLbBgBtKoE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.789
+ },
+ "f016-r-k-beach-sabbavaram|23384 225857 222981 234732 243723 243764 1720955714381 1720955583983 1720955437188 1720955296413 9851 23396 243845 240931 226117 1591092713923 232186 240929 229132 12361": {
+  "cover": 0.904,
+  "from": "a trip's 21 fixes",
+  "line": "ospkBc{mzNbCkCbDaFh@qBvBmCx@oBfCeEhHuEpAk@xDeDZy@LsAh@uAd@gDXy@l@w@fCqBdCkCj@y@n@cBj@KrF?dIv@l@Kz@gAZy@@}FJw@rAqBzAiDDqQRsADqBjAkC@eMVoBDmCdAaFJqBb@oBrAqBfBeE`BmCfC_Ct@KfCCr@[dD_FrKgLdBmCjAgDh@y@t@m@t@[|Do@pA_@jBwAt@KxECjBcApA_@t@IxP?t@Kr@k@dDaFnAu@xa@AjBYfCEt@[fCaCvEyCzBeDTiDh@oB@cFr@aFDkC`AqBVsAnBiDb@mCDiDn@oBBoJt@iDBiSXy@pAoBlF_Gh@sA`AuAZw@@_VVoBBaFXmCAeEkAmCEeEo@oBEiDo@qBE}F[w@_DmDoAq@oGEqAi@u@KaZAY]CeDf@mCdDeEVgD~F{GZw@LmClHkK~@mC@eEJw@t@oBfCeEKqB?wHKw@i@k@[IaDAu@Mi@k@KoBVqB@kCVqBBmCVoB@mCXqBJkC|@eETmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G`FsXfAoJfC{Nt@iDpFuPnBaF`BmClM}MfCiBpAo@~IsGbDiCdCiCbDgCjBsAnGqCt@WjBSrFoBnGkFrFyCzBiC?y@kAoBsAcEgAy@qAo@u@?cOnEkBZu@D[Ii@k@iCqIQqB}D}N{AeE{@eEAwOXmCBeEVqB?eEZoBp@qBNiBh@Mt@RnGfFzJ~E~TdCvKfCV@TK`FsG",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.939
+ },
+ "f016-r-k-beach-sabbavaram|23384 234735 240863 243767 226083 11701 243721 223272 243768 4501 1679402147956 23396 243845 240931 226117 229246 232186 240929 229132 12361": {
+  "cover": 0.971,
+  "from": "a trip's 30 fixes, ends from other trips",
+  "line": "s_rkBkfjzNpA?r@MPQFu@o@aFKqBi@kCEuAo@eE{@sI[oBYw@s@o@kB{@}DqAqAUsQ_H{JqBmBQkBi@{@}@wB}F_A{G\\oBEy@iBaFqBoBUuABsAfAiDb@y@zBkCZy@Fw@GsA[y@gA}@qAUkBXu@?s@]o@oAu@iDc@iD?aNXkC?gL]mCo@qBEoB[y@cAaAmAcCUiDeBgDs@k@YI_DOUQyAgDm@iDJoB]mCyAaFQqB{BaFTkC{BoJKqB[w@oBmCaAaFSqBy@sA?w@b@uAk@oBEqBaBiDS_D{@aA[w@IuANoBWy@eAsA]w@e@eEq@uAe@oBK{Ga@kC}BoJeAqBc@mCKkCm@mC]w@sBmC?[Xy@Bw@cDuP}@iDm@eE_AeEKoB_@mCyEwWaD_N_AmCyAwHyA}FuEkOjC{@bOsClBEvEq@jBGpAUfCEdTsCjSqDpLgBnRsDnc@kHjBe@vEo@vKyB`|@sNxEaArFo@dTqDtK{A`JAjBYjBElBYjBAjBYlBAjBYbO?dC[~aA?fC[|D?fC[bD?vEe@jB_@v@[jBJt@IhHsBbDsAt@k@hBqBhHoJlFmJxAiDbBwHpByODoBVqBBmCVoB@mCVoBBmCTuAJkC|@eETmCxAmClAeEhD}U^{GTsA@mCVqBDkCTuADiDVoB?iDZmC@yGjAeM@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{NpAaFtE}NnBaFhAqBdNyNfCiBpAo@~IsGfCqB`DaDnG{EdIiDjBSrFoBnGkFrFyCzBiC?y@kAoBsAcEcBmAu@[u@?cOnEkBZu@D[Ii@k@iCqIQqB}D}N{AeE{@eEAwOXmC?iDZmC?eEVoBBeEJq@PMVBjBj@nGfFtKfFdT|BnLhChCqCtAqBp@a@Z?|DpAnATfCtBpAj@r@DRMx@mBdAeE|@mCTmCv@sArEgLbBgBvEsBbDiAbAiAHy@{@oBkSi[cK{N_AmC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.772
+ },
+ "f017-gulivindada-r-k-beach|12361 229132 240929 232186 229246 226117 240931 243845 23396 9851 4501 243768 223272 243721 11701 1677053613724 1677053544736 240812 1677053259406": {
+  "cover": 0.898,
+  "from": "a trip's 40 fixes, ends from other trips",
+  "line": "y|akBsqo{NJ^hWn`@\\v@A\\a@v@q@l@cDhAwErBcBfBsEfLw@rAUlCwDbMAZ^n@xEhBt@j@\\x@GZiGxFkBvAyE|E[FYGs@s@cEuH}BsBi@kCeBkCs@o@kBw@aJaBkBq@}DEyEq@eCOqA{@cDkA}DsBkBmAaD_DWIQHIT]dEAdEq@vA]dD?hDYlC@vOz@dEzAdE|D|NPpBhCpIh@j@ZHt@EjB[bOoEt@?t@ZbBlArAbEjAnB?x@{BhCsFxCoGjFsFnBkBReIhDoGzEaD`DgCpB_JrGqAn@gChBeNxN_DzGoFtPkBpIgCxOm@`F}Fd\\aB~MyGzVsBjK_CnJc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJiGrI_DhDgCdBoGlCwE~@qADuKpAcD?gCZ}D?gCZ_bA?eCZcO?kBXmB@kBXkB@mBXkBDkBXaJ@uKzAeTpDsFn@kd@~HkBRwE`AkS~CwKxBwEn@iH|AmBPcZ`FoRrDyEn@cZhFeTrCgCDqATkBFwEp@mBDcOrCu@Zi@l@G\\Dv@|@lC|DzNbBrI~@lC`D~MxEvW^lCJnB~@dEl@dEt@lC|@`FAt@QPs@LuKCqAa@gCkBkBiBu@_@yEw@sF?u@Ju@j@aOxOYv@KvH[v@gApAaDfCqA`@gCNoGfEoAj@{JdKqAj@gCfB}DxDqA`@kBDkBp@kB?gCmAgCAu@M}DkDgCu@yEoCoA_@sFaAmMAqAu@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.99
+ },
+ "f017-gulivindada-r-k-beach|1677053259406 240812 1677053544736 1677053613724 11701 243721 223272 243768 4501 9851 23396 243845 240931 226117 229246 232186 240929 229132 12361": {
+  "cover": 0.942,
+  "from": "a trip's 34 fixes",
+  "line": "al|kByauzNu@J]^\\JtQ?rF`AnA^xEnCfCt@nAz@xEV|DlDfCNjBp@dC?RIZk@b@iDfAmCPkCn@aAlAk@bDOjBw@pA{@nAYlBaBnAk@nGgEfCOpAa@tE}Db@w@Pw@DwHjAmCD}Fp@sAjBeBlBw@t@KfC?fCZrFBvE`AfCdBfC`C|DhBpAz@XDpAQjBEt@Yh@e@Bm@cBsIk@qBm@eE_AeEKoB_@mCyEwWaD_N_AmCyAwHyA}FmByGyAeEBo@h@[~IqBrF}@lBEvEq@jBGpAUfCEdTsCbZiFxEo@nRsDnc@kHjBe@vEo@vKyB`|@sNxEaArFo@dTqDtK{A`JAhHu@fCEpAUfCEjBYbO?dC[~aA?fC[|D?fC[bD?vEe@jB_@v@[jBJt@InG_B|DeBt@m@hBqBhHoJlFmJxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDjGmRtAiDhAqBdNyNfCiBpAo@~IsGbDiCdCiCnG{EdIiDjBSrFoBnGkFrFyCzBiC?y@kAoBsAcEgAy@qAo@u@?cOnEkBZu@D[Ii@k@iCqIQqB}D}N{AeE{@eEAwOVqB@eEZmCOwAj@yF@eEZc@bCn@nGfFzJ~EjM|ApADnG|@`Dx@jB|@ZDl@WhE{Fp@a@pANfC`AnATfCnBV?TOpAaEPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAkSi[wIcM",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.985
+ },
+ "f017-r-k-beach-simhachalam-hill|12361 229132 240929 232186 1591092713923 226117 240931 243845 23396 9851 4501 229252 13801 235093": {
+  "cover": 0.946,
+  "from": "a trip's 30 fixes",
+  "line": "gebkBe|o{NpJ~MfSb[t@xAHx@[v@q@l@cDhAwErBcBfBsEfLw@rAUlCwDbMAZ^n@nGxC\\t@GZiGxFkBvAuExFUFg@]qD_GaAoB}BsBi@kCeBkCs@o@kBw@kHuAyPuBeCOqA{@cDkA}DsBkBmAaD_DWIQHIT]dEAdEq@vA]dD?hDYlC@vOz@dEzAdE|D|NPpBhCpIh@j@ZHt@EjB[bOoEt@?pAn@fAx@rAbEjAnB?x@{BhCsFxCoGjFsFnBkBReIhDoGzEeChCcDhC_JrGqAn@gChBeNxN_DzGoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfL_AhDQtAc@rAc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxGgEvHi@rAkGrIcDdDkBlAoGlCwE~@u@?sFqB}D_EqAu@gN}EiN_D}DwAuK{F}DuCoG}D}DaDyDcE_FyGaCmCeBmCeD}FcCsIwAoJ}AuPyAuHwAgLEqBWqBAoBQuAVw@o@sAi@mC_AqBi@iCFQn@?bDvAVCLO?WuAmCcDsIaAgDuCwHs@mC?sAvAmCFw@c@qB{@oBa@qB]eEVqB?sAq@sA}DiD_DiD[w@Hs@PK`@Nj@jApAfArFrBfCJh@ZRlBzAbFj@dEZv@xApB\\v@pDzNtB~FfA`F~@nB|@tAlBfBt@VXAv@i@~AoBp@_ERIlAn@t@J",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "f017-r-k-beach-simhachalam-hill|12361 229132 240929 232186 223273 240931 243845 23396 9851 4501 229252 13801 235093": {
+  "cover": 0.942,
+  "from": "a trip's 12 fixes",
+  "line": "aeakB_pn{Nr@rAIx@i@r@u@d@gCx@wErBcBfBsEfLw@rAUlC}@lCeAdEu@nB]`@m@KaDyAmBwAwEeB[AWJoBbDkBlBu@VoGyAoAi@gCEiNiBkBEkBeAcDkA}DsBkBmAgCiCq@_@QHITKnB]pBg@rAMpAi@ZyEDYHi@j@g@`F?dE[lCAlCy@nBDnJYlCChDq@dE?dEOnBNtA@hDPrAEZuChDgCfBkBv@gCn@uQ`Gq@j@OZBv@j@lCfExOz@dEEhDuBxGIv@Hx@~AdEZnBEtAyB`FoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfLuBrIc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJaHnJcDdDkBlAoGlC}Dv@oAFyE_BwEqEqAu@gN}EiN_DaDeAiHaEgCkA}DuCoG}D}DaDyDcE_FyGaCmCeBmCeD}FcCsIwAoJ}AuPyAuH{@{G[kCEqBWqBAoBa@eEYqBwAiDi@iCFQn@?bDvAVCLO?WuAmCcDsIaAgDuCwHs@mC?sAvAmCFw@WuAgAkCa@qB]eEVqB?sAq@sA}DiD_DiD[w@Hs@LGPF~@nApAfArFrBfCJh@ZRlBzAbFj@dEZv@xApB\\v@pDzNxAdEbBzG~@nB|@tAlBfBt@VXAv@i@~AoBp@_ERIlAn@t@J",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.937
+ },
+ "f017-r-k-beach-simhachalam-hill|12361 232190 240929 232186 243843 240985 6541 1480057591984 9851 4501 229252 13801 235093": {
+  "cover": 0.947,
+  "from": "a trip's 29 fixes",
+  "line": "msakBwbn{NaG|Nw@rAUlC}@lCm@jCmAhD]`@UAaC_A]^k@pBqA`F@v@h@n@xEfBf@l@?Zg@x@uEpEU?QOmFkJ}BsBi@kCeBkCs@o@aDkAuFaAyPuBeCOqA{@yEiBwEmCyEoEkBw@}Da@yECeC[gC?oGu@aDAmBYgCEkBYgCAkBYgCAkBYgC?}Do@u@BWP]t@c@lCaCtHiBlCwElDqAnAqBhDm@lCCdEZlC@jC`@hDjBvHpCrI?rALv@|AdEzBvHrAlCdKzNnAhDpA`Fz@vHB~MIx@yA|FwAvHAtH[lC?lR[pBsB`FeKpQwIlRkBhDaFtHqG`NsKvf@QtA_AlCgA|FwG`U[pBGdE[lC?tPWnBCtAVnBDlCvAjKjB`FbBpBnGvEpAn@jB|AzBjAJl@?tAgA|Fa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIoA`Fu@nB}DvHgBlCyD`FgClCgCdBoGlC}Dv@oAFsFqB}D_EqAu@gN}EiN_DaDeAiHaEgCkA}DuCoG}D}DaDyDcE_FyGaCmCeBmCeD}FcCsIwAoJ}AuPyAuHwAgLu@}Ne@mCqAiDo@iCFQn@?bDvAVCLO?WuAmCcDsIaAgDuCwHs@mC?sAvAmCFw@c@qB{@oBa@qB]eEVqB?sAq@sA}DiDiBqBM[Dq@LITHlA`ArFrBfCJh@ZRlBzAbFj@dEZv@xApB\\v@pDzNxAdEbBzG~@nB|@tAlBfBt@VXAv@i@~AoBp@_ERIlAn@t@J",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.994
+ },
+ "f017-r-k-beach-simhachalam-hill|235093 13801 229252 4501 9851 1480057591984 6541 240985 243843 232186 240929 232190 12361": {
+  "cover": 0.944,
+  "from": "a trip's 35 fixes, ends from other trips",
+  "line": "ubmkBumb{Nu@KmAo@SHq@~D_BnBw@h@Y@u@WqAkAcBmCu@oB}DeM{C_NiDyGYuAQqB{AaFSqAi@[gCEu@Q}DeBgCyBi@OIb@Zv@bClC|DfDl@x@Xv@HrA[lC\\dE`CvHEv@yAhD?rArCvHdFxO|B`FDVIRSDu@OgCmAW@ON?XfAhD~@nBVpBl@v@[v@?\\TrA^vHvAbM~ArIrBhSz@|FlAdE~AdEdApBpJ~MfClCjBvAbDbD`DdCbDfBjB|AxPrJjBt@~OzDbItCbDz@pA~@|DzDrFnBnAFxEiAnGcCfCcCtIgLxEqIlAmCx@mCpAuHd@cFn@eErBq`@lA{GKeB{BkA}DmCsF_EqAqAm@w@kBaFwAkKEmCWoBBuAVoB?{VFy@v@eEvGaUfA}F~@mCPuArKwf@pGaN`FuHjBiDvImRdKqQrBaFZqB?mRZmC@uHvAwHxA}Fb@eEWqBAeE]eEa@mCqAaFoAiDeK{NsAmCsCoJeAmCMw@?sA[uAeE_Na@qBEsAUuAEkCWqBBeE`@qB|@oB~@uApAoAvEmDhBmC`CuHn@iDh@k@ZEzDl@bDBjBXfC@jBXfC@jBXfCDlBX`D@rFp@bDBdCZ|D?xEd@vEnBtFnEzJ~EjM|ApAD`Dp@lBJhHjBV@TKhEwFp@a@pANfC`AnATlB~Ap@Nb@g@bAiDPuAnAgDhAqAnAk@h@k@bDwHvAeEE[y@sAUuAq@oB]y@m@m@aDgBgCwBqAU}D}AqAUu@k@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.994
+ },
+ "f017-r-k-beach-simhachalam-hill|235093 13801 229252 4501 9851 23396 243845 240931 223273 232186 240929 229132 12361": {
+  "cover": 0.99,
+  "from": "a trip's 28 fixes",
+  "line": "ubmkBumb{Nu@KaBgBK^AnBc@pB{BhCu@P[GkB{AcBmCu@oBgAeEuB_G{C_NiDyGYuAQqB{AaFSqAi@[gCEu@Q}DeBqAiA{@wAQCQJIr@Zv@bClC|DfDl@x@Xv@HrA[lC\\hD`@pBz@nBb@pBEv@yAhD?rArCvHdFxO|B`FDVIRSDu@OgCmAW@ON?XfAhDhAjCt@vH^vHpAfL~ArIxBdTz@|FlAdE~AdEdApBpJ~MfClCjBvAbDbD`DdCbDfBjB|AxPrJjBt@zJjCbDn@bItCbDz@pA~@|DzDrFnBnAFxEiAnGcCfCcCtIgLfH_NnBsIpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPxCwH?w@[oB_BeEIy@Hw@tByGDiD{@eEgEyOk@mCCw@N[p@k@tQaGfCo@jBw@fCgBtCiDD[SoB?mCOuANoB?eEt@aF?mCXmCEoJx@iD@uHZmCEyG\\uABiDb@aFXk@l@KnGj@nA?t@f@bDfDfChBzJ~E~TdCtFjAjBt@lAFTKhEwFp@a@pANfC`AnATlB~Ap@Nb@g@bAiDPuAnAgDhAqAnAk@h@k@bDwH^sAr@qA~@u@zJyDp@m@Zw@Iy@q@sAkSi[wIcM",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "f017-r-k-beach-simhachalam-hill|235093 13801 229252 4501 9851 23396 243845 240931 226117 1591092713923 232186 240929 229132 12361": {
+  "cover": 0.923,
+  "from": "a trip's 24 fixes, ends from other trips",
+  "line": "ubmkBumb{Nu@KmAo@SHq@~D_BnBw@h@Y@u@WqAkAcBmCw@oBeAeEuB_GoCcMuDuHYuAQqB{AaFSqAi@[gCEu@Q}DeBqAiA_AoAQGMFIr@Zv@bClC|DfDl@x@Xv@HrA[lC\\dE`CvHEv@yAhD?rArCvHdFxO|B`FDVIRSDu@OgCmAW@ON?XfAhD~@nBVpBl@v@[v@?\\TrA^vHvAbMdAdElCvWz@|FlAdE~AdEdApBpJ~MfClCjBvAbDbD`DdCbDfBjB|AxPrJjBt@~OzDbItCbDz@pA~@|DzDrFnBnAFxEiAnGcCfCcCtIgLfH_NnBsIpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPnBaFhAqBdNyNfCiBpAo@~IsGfCqB`DaDnG{EdIiDjBSrFoBnGkFrFyCzBiC?y@kAoBsAcEgAy@qAo@u@?cOnEkBZu@D[Ii@k@iCqIQqB}D}N{AeE{@eEAwOVqB@eEZmC?eEZoBp@qBNoBh@_@XHbD~CfChBvExBbDlBrFb@xPtBvEjApAh@V?TOhE{Fp@a@pANfC`AnATfCnBV?TOpAaEPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAwZ_e@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "f091-r-k-beach-simhachalam|12361 229132 240929 232186 1591092713923 226117 240931 243845 23396 9851 4501 229252 13801": {
+  "cover": 0.968,
+  "from": "a trip's 34 fixes, ends from other trips",
+  "line": "wqakBuao{NfAtAjJzN\\v@A\\a@v@q@l@cDhAwErBcBfBsEfLw@rAUlCwDbMAZ^n@xEhBt@j@\\x@GZkAhAqAn@u@n@sAdBgH~G[Fq@]_FsI}BsBi@kCeBkCs@o@eIsCaDEiNiBeCOqA{@cDkA}DsBkBmAaD_DWIQHg@zEAdEq@vA]dD?hDYlC@vOz@dEzAdE|D|NPpBhCpIh@j@ZHt@EjB[bOoEt@?vCvAtAtElAnBNn@mCrCsFxCoGjFsFnBkBReIhDoGzEaD`DgCpB_JrGqAn@gChBeNxN_DzGoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfLuBrIc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIoA`Fu@nB}DvHaHnJ}DzDyEhCwEvAgCb@u@?sFqB}D_EqAu@gN}EiN_D}DuAmGqDgCkA}DuCoG}DwE{DgCmCwFuHuCiDyEwHuB}Fk@mCqAsI}AsP_BsIwAgLEqBWqBAoBQuAVw@y@w@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "f091-r-k-beach-simhachalam|12361 229132 240929 232186 223273 240931 243845 23396 9851 4501 229252 13801": {
+  "cover": 0.96,
+  "from": "a trip's 25 fixes",
+  "line": "apakB}_o{NrKtPLZ?\\e@v@u@l@eI|CkBlAm@x@sEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBt@j@\\x@]v@_JtH}DfEw@\\YGm@s@iEuH}BsBi@kCeBkCs@o@kBw@cDq@oAi@gCEiNiBeCOqA{@cDkA}DsBkBmAaD_DWIQHc@~DCdEKr@QRs@JeC[mB@q@\\[r@]dE?dEWpBEhDy@nBDnJYlCChDq@dE?dEOnBNtA?lCRnBEZuChDgCfBkBv@gCn@uQ`Gq@j@OZBv@j@lCfExOz@dEEhDuBxGIv@Hx@~AdEZnB?v@Qx@mBdEoFtPkBpIgCxOm@`F}Fd\\aB~MyGzVaBrIqCfLc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIoA`Fu@nB}DvHaHnJcDdDaDlByElB}Dv@oAFsFqB}D_EqAu@gN}EiN_D}DuAmGqDgCkA}DuCoG}DwE{D_DiD_FyGaCmCeBmCgCeEgCuHqBeM}AuPyAuH{@{G[kCEqBSsAEmCa@eDQ_@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "f091-r-k-beach-simhachalam|12361 232190 240929 232186 243843 240985 6541 1480057591984 9851 4501 229252 13801": {
+  "cover": 0.982,
+  "from": "a trip's 23 fixes",
+  "line": "e`bkBsrn{NpAZjB`Al@l@nAhDTtAx@rADZwAdEcDvHw@rAUlC}@lCm@jCmAhD]`@UAaC_A]^k@pBqA`F@v@h@n@xEfBf@l@?Zg@x@aDhDw@\\YGm@s@iEuH}BsBi@kCeBkCs@o@kBw@kHuAyPuBeCOqA{@yEiBwEmCyEoEkBw@}Da@yECeC[gC?oGu@aDAmBYgCEkBYgCAkBYgCAkBYgC?}Do@u@BWP]t@c@lCaCtHiBlCwElDqAnAm@x@oAjCa@pBCdEZlC@jC`@hDt@hDfE`N?rALv@pAhDfCrIrAlCdKzNnAhDpA`F`@lC\\dE@dEVpBc@dEyA|FwAvHAtH[lC?lR[pBsB`FeKpQwIlRkBhDaFtHqG`NsKvf@QtA_AlCgA|FwG`Uw@dEGx@?zVWnBCtAVnBDlCvAjKjB`Fl@v@pApArF~D|DlCpAl@h@n@JrAgAzGa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIoA`Fu@nB}DvHaHnJcDdDaDlByElBwE~@u@?sFqB}D_EqAu@gN}EiN_D}DuAmGqDgCkA}DuCoG}DwE{DgCmCsAoBaCmCiGsIeD}FiB}FqBeMu@yGEqBa@iDyAuH{@{G[kCEqBSsAW{Ga@w@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.954
+ },
+ "f091-r-k-beach-simhachalam|13801 229252 4501 9851 23396 243845 240931 223273 232186 240929 229132 12361": {
+  "cover": 0.965,
+  "from": "a trip's 19 fixes, ends from other trips",
+  "line": "sdnkBsoa{Nx@v@[v@?\\TrA^vHjApIJpB~@dEz@|FDpBlCdTlAdE~AdEdApBxIbM~ChDpL`KbDfBjB|A`DpB`J`F`DtA~OzDbItCbDz@t@d@xEtErFnBt@Ht@InG_BvE{BlBmBtIgLxEqIxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPxCwH?w@[oB_BeEIy@Hw@tByGDiD{@eEgEyOk@mCCw@N[p@k@tQaGfCo@jBw@fCgBtCiDD[SoB?mCOuANoB?eEp@eEDeEr@}FCmCYuAv@eE?uHZmCE}F\\uABiD\\eEF[h@k@t@KxEd@|DvAnGfFtKfFdT|BnLhChCqCtAqBp@a@Z?|DpAnATlB~Ap@Nb@g@bAiDPuAjBaFl@k@nAWh@k@hFeMlAiAvEsBfCy@lA}@P[Hy@{@oBkSi[qJ_N",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "f091-r-k-beach-simhachalam|13801 229252 4501 9851 23396 243845 240931 226117 1591092713923 232186 240929 229132 12361": {
+  "cover": 0.97,
+  "from": "a trip's 21 fixes, ends from other trips",
+  "line": "sdnkBsoa{Nx@v@[v@?\\TrA^vHvAbMdAdEpBhSvAjKlAdE~AdEdApBxIbM~ChDfCpBxEvErF~CjB|A`DpB`J`F`DtA~OzDbItCbDz@t@d@xEtErFnBt@Ht@InG_B|DeBfCcCtIgLxEqIxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPnBaFhAqBdNyNfCiBpAo@~IsGbDiCdCiCnG{EdIiDjBSrFoBnGkFrFyCzBiC?y@kAoBsAcEgAy@qAo@u@?cOnEkBZu@D[Ii@k@iCqIQqB}D}N{AeE{@eEAwOXmC?iDZmC?eEVoBBeEJq@PMVBjBj@nGfFtKfFdT|BnLhChCqCtAqBp@a@Z?|DpAnATlB~Ap@Nb@g@bAiDPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}CbAiAHy@{@oBkSi[cK{N_AmC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "g035-kottavalasa-r-k-beach|12361 229132 240929 232186 229246 226117 240931 243845 23396 9851 4501 243768 223272 243721 11701 226084 237563": {
+  "cover": 0.976,
+  "from": "a trip's 25 fixes, ends from other trips",
+  "line": "ygbkBoap{N~@lCbKzNjSh[v@rAJZA\\a@v@q@l@cDhAwErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@nGlCf@f@?Xg@v@_JtH}DfEw@\\YGm@s@iEuH}BsBi@kCeBkCs@o@kBw@kHuAyPuBeCOqA{@cDkA}DsBkBmAaD_DWIQHi@zEg@rAKv@?hDWpBCdEYlCFnBGtA@pIz@dEzAdE|D|NPpBhCpIh@j@ZHt@EjB[bOoEt@?pAn@fAx@rAbEjAnB?x@{BhCsFxCoGjFsFnBkBReIhDoGzEaD`DgCpB_JrGqAn@gChBeNxN_DzGoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfLuBrIc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJiGrI{D`EaDlByElBoAZgCb@kBCcDt@wEd@cD?gCZ}D?gCZ_bA?eCZcO?kBXgCDqATgCDiHt@eI?aD\\u\\pFsFn@yE`Aa|@rNwKxBwEn@kBd@oc@jHoRrDyEn@cZhFeTrCkBBmBVkBFwEp@mBDsF|@{JzB}Dl@uKvC_[nGsF|AoGjAqLvCqAPqAd@}O~CqAd@qWrFqAd@oR|DsF|AaJfBcNdDg@Ki@oAAaF",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "g035-kottavalasa-r-k-beach|12361 229132 240929 232186 8351 226202 229192 238054 235097 235043 226112 13801 235094 243768 223272 243721 11701 226084 237563": {
+  "cover": 0.99,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCuKcC}DwAoGqDcDqAaDq@aDwBoGmC}Ds@iBZMOUgAqEaBuF{F}DiDsAoB{CiDsFsIy@oBqAqByPqQgCqBkBoBkBmC{JkKkBmCyEaFqD}F_@sA{BcFyC_DqAa@oGi@mGcBsFKoGaBm@e@Ys@g@cFYw@_D_DgC}@yECkBYgCEaDq@gCEkBYyEHkBh@qA|@qFxGaBlCWtAy@rAUpBaFpQQnBeEzVg@|F{@zGi@lCaAfLaFrXa@hDAfLYpBAfDWpBElCi@jCItAr@|F@dEZlC@hDhBzNApBa@hDsQjb@oNf[o@pBaDxG{BlCcExGaClCwD|Fk@tA_ArAeG`N_ArAyC|FuBlCgAlCuChDsBhDmGpIwChDcApBy@hDs@nBmBdEyCfDyExCkBdBkApBw@lCCdEVnBDpB`@lCrAdEvAnBbApBbAhD^dEDnBh@pBJlCn@dEBjCJt@PTbCjAbDnBjB|AbOfJ`D~CpAnBf@pBdBdE\\v@~@`A|@fBz@lC~@nB~@rI^vHvAbMxAvHz@pI?x@Yj@cCVk@j@uAzG_D`Fu@nBw@dEoA`Fc@bFCfDWpBA~UgBbMApBWnBKlCm@hDgAdEKrA[j@_DNeCZu\\pFsFn@yE`Aa|@rNwKxBwEn@kBd@oc@jHoRrDyEn@cZhFeTrCgCDuKnAmBDsF|@}D`A{JfBuKvC_[nGsF|AoGjAqLvCqAPqAd@}O~CqAd@qWrFqAd@oR|DsF|AaJfBmG|Au@Hw@M_BiAK\\AtA[j@kGlB}DxBeIhDgCt@sF|@gCDmGt@cD@kBr@oRDgC`AqAz@gCLu@X",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.986
+ },
+ "g035-kottavalasa-r-k-beach|237563 226084 11701 243721 223272 243768 235094 13801 226112 235043 235097 238054 229192 226202 8351 232186 240929 229132 12361": {
+  "cover": 0.979,
+  "from": "a trip's 34 fixes, ends from other trips",
+  "line": "er}kBumxzN@`F`@pAVRzNoD`JgBrF}AnR}DpAe@pWsFpAe@|O_DpAe@pAQpLwCnGkArF}A~ZoGtKwC|Dm@zJ{BrF}@lBEvEq@jBGlBWjBCdTsCjSqDpLgBtKyBlBSjBe@nc@kHjBe@vEo@vKyB`|@sNxEaArFo@t\\qFdC[~COZk@JsAxA}FZqBJmCVoB@qBfBcM@_VVqBBgDb@cFfAeE~@aFt@oB~CaFtA{Gj@k@bCWXk@?uA{@sIyAuHwAgLEqBWqBAoBa@eEYqBwAiDWsAmCiDcC}FWuAs@sAyCiDyPuKkB}AsF_DeAkAOgDo@eEKmCi@qBEoB_@eEcAiDcAqBwAoBsAeEa@mCEqBWoBBeEv@mCjAqBjBeBxEyCxCgDlBeEr@oBx@iDbAqBvCiDlGqIrBiDtCiDfAmCtBmCxC}FtBiDnCyGjD{GvD}F`CmCbEyGzBmC`Usg@rQkb@`@iD@qBiB{NAiD[mCAeEs@yGr@eEDmCVqB?kCZmC@gL`@iDxAwHfCwO`AkKdBeM`@aFfDeTjBoJpCoJj@iDfCwHbD}FbAsAh@qAj@[nA?rFp@fCDlBXdC@pATfCDjBXxE@t@Rt@d@xCdDZv@n@~FbAfAbDz@`D`@tQxA|D`At@j@fAtAnG~MdE~Fxl@tn@vGhL~BhDlGxG`JvH`DdD|DfBzJbC`DrA`JtE|DrArFbDrFvBt@VnGjAdIvCnATlB~Ap@Nb@g@bAiDPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}CbAiAHy@{@oBkSi[cK{NkAiDsAqBWw@}@uAgAkCiFkK",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "g035-kottavalasa-r-k-beach|237563 226084 11701 243721 223272 243768 4501 9851 23396 243845 240931 226117 229246 232186 240929 229132 12361": {
+  "cover": 0.983,
+  "from": "a trip's 27 fixes, ends from other trips",
+  "line": "er}kBumxzN@tAZv@fBlBZPt@B~IyB`JgBrF}AnR}DpAe@pWsFpAe@|O_DpAe@pAQpLwCnGkArF}A~ZoGtKwC|Dm@xPsDbDKvEq@jBGpAUfCEdTsCjSqDpLgBnRsDnc@kHjBe@vEo@vKyB`|@sNxEaArFo@t\\qF`D]dI?hHu@fCEpAUfCEjBYbO?dC[li@?pAInAHnR?fC[|D?fC[bD?tKqAfCMrFsArFgCdCiChHoJlFmJxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{NpAaFtE}NnBaFhAqBdNyNfCiBpAo@~IsGbDiCdCiCnG{EdIiDjBSrFoBnGkFrFyCzBiC?y@kAoBsAcEcBmAu@[u@?cOnEkBZu@D[Ii@k@}A}Fi@sASqB}D}N{AeE{@eEAwOXmCBeEVqB?eEZoBp@qBNiBh@Mt@RhH`GzJlEdT|BnLhChCqCtAqBp@a@Z?|DpAnATlB~Ap@Nb@g@bAiDPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}CbAiAHy@{@oBkSi[cK{N_AqB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "gc21-old-head-post-office-rtc-complex-vsp|226175 1477289406496 226118 232186": {
+  "cover": 1.0,
+  "from": "a trip's 4 fixes",
+  "line": "ux~jB{~j{NqAGsFgAyEG_JmAmBEkBa@wV}IwEiAqLcEkHkDsFkFaDwAcDaAYCu@`@yE|E[FYGuDyFaAoB}BsBi@kCeBkCs@o@kBw@kHuAyPuBkBEkBeAyEiBkBoAyE}Ee@y@?W~@_A\\s@VuA@sA",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "gc21-old-head-post-office-venkojipalem|226175 1477289406496 240929 235095 16091 243892 237961 226202": {
+  "cover": 0.734,
+  "from": "a trip's 12 fixes",
+  "line": "sv`kBmqk{NkBc@iN_FsFoCsFkFaDwAqLeEoA_AYw@?[fCoJ@[K[cBqBw@oBqAqBaU_ViCeE}A}A{CmHgJyOwDkKmBkC?YLU~A}A|@iD@}Fi@iD`AyGBsIuBuPu@iD_AmCkBqIm@cFyAeEIw@HiDXw@~BiDVw@t@sI[w@cCiDeIoIu@[o]qHmBKsFgAeI_AgCEkBWgCC}Da@mGwCwKcC{JqDqAYWBQN]nAk@bFuBbMQpB_AdEsHrf@KRi@HsFs@kBA",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "gc21-old-head-post-office-venkojipalem|226202 237961 243892 16091 235095 240929 1477289406496 226175": {
+  "cover": 0.789,
+  "from": "a trip's 13 fixes",
+  "line": "orhkBujs{NxAgLtBiLrD{V\\oAPOr@@fCn@dItCdIfBdCz@pA~@jBv@|D`@fCBjBVfCDpATrFb@vD`AJPEt@c@lC_AfDGx@?`FVnBDpBZj@bCTvE|AbDd@pACh@[RqA~@kCRuAdAkC~AmCNmCXk@XIt@F`Dl@t@^|D`EjBlC~CnCZt@?rA{@vH[v@uBlCYv@IdEHx@fAjCb@hDfCfLxAbFpCdTCvH_AxGkExGqApAcAj@Ij@Zx@jBjC`ClClBhDjDnJrHbMtDvHnExG`U~UfBlCz@nBhBpBt@l@|DpBxEhBpAt@xPdOvEpBvVlHdItCzJvCzJlEt@n@",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "gh04-r-k-beach-vudacol-ph2|12361 229132 240929 223271 226174 226117 234991 238050 235033 229185 237967 232148 1641462090785 1641462628886 229265 223321 10821 1725536977696 1780031204940": {
+  "cover": 0.964,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCm@jCmAhD]`@m@KqAm@WGQHoBrGYtA@v@h@n@v@\\jMrEbDvAvEtEjHtD\\l@]x@{BjCs@dEi@j@[HoA?qAUgCAkBY}DQqAVgCpAq@NQEISEqAYk@{Dg@}Dd@sFvAi@j@IZA`FKv@eFbFmAfD`@hDtAlCJlCbAnBJx@[jCP`Fi@pBa@vHe@rAc@lCCxGt@~F?xGr@|F@lCZlC@xGf@tAJv@?zNVpBDlCvAtHdBvGGRo@JcD?gC[kB?s@Je@j@oGfLmCdEu@pBc@lCCdEZnBnCzGtBjCrAlCnAhDJrAd@tAJv@H`FIvHYlCC`FSrAElCWnB?~FWnBGhDWpB?`Fu@xG?`N~@|FfC|FhFtFlBfAjB^t@ZnGrDjMnGlBnAjBbB~Aj@Ja@GuA_AeEQoBc@uAm@aF}@eEm@eE_AeEQqByAuHGy@FkCt@qBjAoB`CmCdJaN~CgDjBmCbB}A`AcCvDaFrBiDzCiD`AqBhBkCFy@QkCmAeM?mCJq@PKr@NnGzD`DjAfN|A|DCfCy@pAu@pAqAj@w@Zy@jBgLfAoJ~@aF^iD?yGaByGeAmBcBoAaDcBqAa@u@k@s@uAHsAh@k@t@IzJ~DbD^|D@jBXvE?lBVnABjHu@dCAlBUVDXj@DnBTtA@dEXnB@lCr@vH@dEZjC?rIXlC?`]q@xGElCo@|Fa@vHo@|FCpBWnBEpBo@hDEnBWpBAnBq@bFEnBStACdEoAvO?lC[lC?`FWpBEjCUtAErAo@dEEpBo@hDEnBq@|F@vHTrADlChArIDlClB`Ep@d@bD|@h@j@xFlZz@rAjBvAhBlBn@pBHv@?r`@WnBCdEYlC?|Np@`FAbC^\\t@Xv@C|DkD|DYrFmF`DgBt@KlB@t@\\rFlFt@JfCBt@ZtKdLtAnBfBpB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.5
+ },
+ "gh04-r-k-beach-vudacol-ph2|1780031204940 1725536977696 10821 223321 229265 1641462628886 1641462090785 232148 237967 229185 235033 238050 234991 226117 226174 223271 240929 229132 12361": {
+  "cover": 0.893,
+  "from": "the timetable's points",
+  "line": "i`{jBaiyzNkMaNgCwAiHsHqAs@qLCu@JcDpCoALw@\\cI`Iw@BcAq@OiCq@aF?}NXmCBeEVoB?qYUoBTqBIw@o@qBiBmBkBwA{@sAyFmZi@k@cD}@q@e@mBaEEmCiAsIEmCUsAAwHp@}FDoBn@iDDqBn@eEDsATuADkCVqB?aFZmC?mCnAwOBeERuADoBp@cF@oBVqBDoBn@iDDqBVoBBqBn@}F`@wHn@}FDmCp@yG?a]YmC?sIWoBCeEq@wHEiDYoB?iDe@{Fi@WqAPaDDqAToG^gC[wE?gC[}DCgC[kBo@u@XgBhBGTFRnElCzAbC`BxGB|Fc@dE_A`FgAnJkBfLo@tAiBlB}DhBu@H}DCmMyAgC{@on@w^aDyBuQaKkBgBsAmBWOkBJmM?u@Ls@j@eI~MgAlCg@hD?hDZnB`AlCbBhDfCxCp@OjHsHh@w@Jy@?gLJw@fAmC`IsIh@w@F[Ow@mC_GgAeEwAuHEmCWqB?{NKw@g@uAAyG[mCAmCs@}F?yGu@_GByGb@mCd@sADqBTsAEuAt@mCQaFZkCKy@cAoBKmCuAmCUoB[y@}@sAOu@`@[jBO|DsCxEwAp@c@Zu@D}FXo@r@[bDe@zD^j@ZVhBh@RfCoAjBc@|DPjBXjB?v@MbAgAViDpCaFF[GYaCyAsFoFkSoHeAkAGw@lCiJRKV@lBn@VCb@g@`AmCl@kC|@mCTmCv@sAhFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAkSi[cK{NkAiDsAqBWw@}@uAgAkCiFkK",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.478
+ },
+ "gh13-appikonda-part-r-k-beach|12361 229132 240929 223271 226174 226117 234991 238050 235033 229185 237967 232148 1641462090785 1641462628886 229265 223321 10821 232197 1477290115268 226251 232237 238102 241036 235134 238100": {
+  "cover": 0.925,
+  "from": "a trip's 54 fixes, ends from other trips",
+  "line": "mdbkBi{o{NvIbMjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBjBjAfCfCjBvAnGlG|D`BnRvF`@d@ElBIv@_E~Mi@j@[Hu@?mMiBqLuAaDEmBYeIAaDq@wE_@cDd@oG|AcIlAqAfAi@x@y@dE?v@`AhDhBhDTnBtAlCJlCbAnBJx@[jC?`Fs@vHEpBe@rAc@lCCxGt@`F?vHr@|FDhDVpB@xGf@tAJv@?zNVpBDlCvAtHrAbFbC`FxC~CtQ`K`DxBvVrNrFrDxEbCnGzD|DpApLrA|DBt@I`DsAlBgBz@sAd@qBpAsIfAoJ~@aF^iDB}FIw@kB{GiCgD?]L[hBmBt@WlBT|D@jBXvE?fCZnG_@pAU`DEpAQVDXj@DnBVpB?hDXnBDhDn@zG@dEZjC?rIXlC?`]q@xGEhDo@`Fa@vHo@|FCpBWnBEpBo@hDEnBWpBAnBq@bFEnBStAE`FUrAEpBo@xGAhD[lCA|FUtAAnB_@dEo@dEEpBo@hDEnBo@`FAvHVnBDlChArINhDbBdDtEbBh@j@xFlZz@rAjBvAhBlBn@pBHv@?r`@[jCAdEWpB@xOz@|F\\pAdAvA~@nBjD~FnAhDJdEVnB?rIYlC?pQ[jC?pYYjC?dEIx@oCbMa@lCEnBWpB?bd@YlC?xG[lC?lC[jC?`FWpBElCWnB?dEf@bEPPr@Lj^?fCZ|D?jBUjBTzf@?fCZx[?fCZhHIpAHvr@?hHp@jBUhH?fCZdI?nGs@vEGjHmA|DEdCk@bDa@hHC|Du@xEEvEq@lBEdCq@fCElBY`D?fCZdTBxEl@|DdBlGnDlBTt@VjBz@fClBfC`@fBjAZt@Ev@{@pBWrA_AlCmAlC[nBBn@h@ZjBP|Dx@pAp@h@r@rA~FPnBZx@l@v@t@j@`Dp@`D|A|DnEv@j@jBd@vE@v@LvEhCfCxBpAt@rF`AfCNrFjCpAz@`Dp@t@\\|DzCt@ZjB?fCk@fCQpAq@nGkGt@KfCCz@q@n@A",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.938
+ },
+ "gh13-appikonda-part-r-k-beach|238100 235134 241036 238102 232237 226251 1477290115268 232197 10821 223321 229265 1641462628886 1641462090785 232148 237967 229185 235033 238050 234991 226117 226174 223271 240929 229132 12361": {
+  "cover": 0.892,
+  "from": "a trip's 19 fixes, ends from other trips",
+  "line": "qemjBg~ozNkBr@gCBu@JoGjGqAp@gCPgCj@kB?u@[}D{Cu@]aDq@qA{@sFkCgCOsFaAmBkAkBcBwEiCw@MwEAkBe@w@k@}DoEaD}AaDq@u@k@m@w@[y@QoBsA_Gi@s@qAq@}Dy@kBQi@[Co@ZoBlAmC~@mCVsAz@qBDw@[u@gBkAgCa@gCmBkB{@u@WmBUmGoD}DeByEm@eTCgC[aD?mBXgCDkBj@gCJwEp@}DBgCZ}DBqATkBDgCZaDp@}DDkHlAwEFoGr@eI?gC[iH?kBTiHq@s~@?gC[y[?gC[{f@?kBUkBT}D?gC[gT?kB]kB?gCXi@[g@cE?eEVoBDmCVqB?aFZkC?mCZmC?yGXmC?cd@VqBDoB`@mCnCcMHy@?eEXkC?qYZkC?kSXkC?{GWoBKeEoAiDqHeM]sA{@}FAyOVqB@eEZkC?s`@Iw@o@qBiBmBkBwA{@sAyFmZi@k@}DmAm@m@mAmCOiDiAsIEmCWoB@wHn@aFDoBh@mCJmCn@eE^eE@oBTuA@}FZmC@iDn@yGDqBTsADaFRuADoBp@cF@oBVqBDoBn@iDDqBVoBBqBn@}F`@wHn@}FDmCp@yG?a]YmC?sIWoBCeEq@wHEiDYoB?iDWqBEoBYk@WEmBTeC@kHt@oACmBWwE?gC[qA@q@ZQXWrA}ApB[v@Dx@~AxGB|Fc@dE_A`FgAnJqArIu@lCkBbCyCvAkB`@cD?}D_@iH}@aDkAoG{DyEcCsFsDwVsNaDyBuQaKyC_DcCaFsAcFwAuHEmCWqB?{NKw@g@uAAyG[mCAmCs@}F?yGu@_GByGb@mCd@sA`@wHh@qBQaFZkCKy@cAoBKmC_BiDWmCD[fAkC~CaDlMwDlGaCdA}@NmCRsABiDRqBWw@{AqBIsAZw@tEcF\\m@]_@yEcBs@o@Yw@Dw@jB{GJmAJITDfCdAj@QpAgDl@kC|@mCTmCv@sArEgLbBgBvEsBbDiAp@m@Zw@Iy@q@sAkSi[wIcM",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.86
+ },
+ "gv99-kailasagiri-rtc-complex-vsp|1373208697096 238009 237961 235099 12361 229132 240929 232186": {
+  "cover": 0.971,
+  "from": "the timetable's points",
+  "line": "ugikBqpu{NFAa@qAEqBG[i@m@qAc@gCEoAUmBAk@JgCzCcBhDyCdEu@rBg@jCaBjCiBdBu@Ja@Kx@kHDsAXw@|AqBVqBh@w@lM}M`DwAtFw@dCBnG|@t@Zl@n@t@nB`@pBd@|FZn@xCrCdChB|DlCfCpAxElAdItCdIfBdCz@pA~@jBv@|D`@fCBjBVfCD`J~@vE`AfCPhH|AfCx@|Dl@dIfBpAv@`DhDjBlCxE~ExEbBdCbBlBz@`BhCjAdEpC|F`AhDjEfLt@lCpAlC`AhDxKjZjDzGfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhA{JxDm@^c@l@eFdMw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCuKcC}DwAoGqDcDqA}DgAeCaByEsBgCu@wAQDF",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "h012-gollala-endada-old-head-post-office|226175 1477289406496 240929 232186 8351 226202 226115 243888 243841": {
-  "from": "bus trip H012_13_MADDILAPALEM, ends from other trips",
-  "line": "yc_kBedk{NHNi@hAkA@cFc@qA[{BYcCKgZaKkCrJfBRpC}I_G}AgNyEsGeD_FyEmAq@gT_IvCkLgAqB_@W_KuDkGiAsBo@mEgBqCkBqD}AsDeAURSCK_@kDyB}EyB}NeEqF}E]IkGcGeAs@gCoCwE}HaAsB{CkFeCuCuTkTq@U{@Ak@UaBMSIAwEmHyHiEaFaCyE{EwKgAsAy@c@iCo@mZyCwBi@m@[MWo@sGSeAUg@o@_As@k@qAq@s@KoGSyN}@}NqAmAUXkBeGiAbBsKoFiA~Ish@~@cI\\iFNeFPgBfAcHfCsMyAs@wAiA}@wAe@wBu@mA{AoB_@[}AAyBNmCOYDWX_BnC_AhCOJa@AeCyAaAcAWiAZ{EQeAUi@k@q@{BaB]s@Ba@i@BuD`A]G_F_CaCo@}Ck@aB}@aK{Hm@UcCUeCKyGFsAMKIaA{Cw@iHVkCbAiDb@}@xAyA_FuFc@v@qMwA[j@i@{Aw@kAmCaAsBWD}DCk@Ue@R}A",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.96,
+  "from": "a trip's 20 fixes, ends from other trips",
+  "line": "ey`kBaek{N\\Rr@Dr@[fB{FJu@KUo@[wEiAiN_FsFoCsFkFaDwAqLeEw@e@i@u@Aw@pBsIQw@mAqAeIcDuKcC}DwAoGqDcDqAaDq@aDwByEsB}DqAaDo@}DiAqAy@oRiSuEyGy@qBoBiDqQmRkBwAyEuEu@[aDg@i@]Ks@CiDYw@gMaN{C}FyC{GyC_Du@[sFg@gCoAyEEoGq@aDEu@SeA}@MmCo@oBOqB{BiCgCmAsFIkBYgCEkBWgCCqAUiHa@iH_AmB}@eCO}CaAKQDgD\\gDdA_GfAqIxA{GhAsIb@sAt@aFJqBjAsIDqIxBgLl@eEb@uAHw@Kw@_DqCmB}EkBcCgAu@u@IqAT}DBs@JgDnFWPu@?kBkAk@s@Ky@?aFKw@gAqBiBsAu@YwEEsF_CkHeBu@]qLyI_JeAoGAu@]m@s@Yy@c@eE?eEb@gDXy@vAoB?y@gFyGqAgAgCe@mA?{ClCkD_D_D_A[e@EmBi@oBGqB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "h012-gollala-endada-old-head-post-office|243841 243888 226115 226202 8351 232186 240929 1477289406496 226175": {
-  "from": "bus trip H012_12_MADDILAPALEM, ends from other trips",
-  "line": "y{nkBixy{NS|ATd@Bj@}@I?G?F|@HE|DrBVlC`Av@jAh@zAhAsBz@kAfBGbBXvAp@fIdJyAxAc@|@cAhDWjCv@hH`AzCJHrALfACv@SnEAnAF~Cd@zA}BZK|DtCdAfAbCxAjB|AsAxBGVdGrA~E~B\\FtDaAt@AFr@jCvBdA|ANjA?j@WxB?dAJd@p@x@tChBV?JIbAiCxAkC\\]j@C~BN`ESr@ThB~Bv@pAd@tBz@vArAdAvAp@kC`NgAbHQfBOdF]hF_AbI_Jrh@nFhAw@hF`GpAJHy@pFfKhAfTpArGVv@JhAb@vAhA\\h@d@rAVtBN|BNp@Xn@b@ThBb@vXlCnCh@tAj@`Az@`@p@lE|J|BpEp@dAfN`OdArAP`@vC`Cb@RfPpPbEtDpBlC`E`IpFhIvOdOjC~Bh@P{Bnr@a@nHAbATlBjBrH@f@~HfZr@zBV^l@HfAU`RiFLMTBHPrChBdAaFr@oA`@[bAWfFs@fMmCt@?dDXfGhA~@_@f@E|FPdJx@lDcKxAkGzBr@hAqDjJrCiB|G~FbBd@_BhFvAtClAhAnAz@rAf@]vKpEzAwCpHvC",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.905,
+  "from": "a trip's 28 fixes",
+  "line": "e}nkBuxy{NFpBh@nBDlBZd@~C~@jD~CzCmClA?fCd@pAfAfFxG?x@wAnBYx@c@fD?dEb@dEXx@l@r@XRv@JlGIpAb@vE`@v@ZjBvAr@DbDqEnGyGr@i@R?bBtD|BlCnGvEpAn@bAjALv@Iv@_AlCEv@Zx@dBnBfApBJv@B|FF\\j@r@jBjAt@?l@k@pCuEr@K`D?fCYt@Xl@d@jBbC|AdEnDhDJv@Iv@c@tAm@dEyBfLEpIkArIKpBu@`Fc@rAiArIyAzGgApIeA~F]fDEfDJPlFdAlBr@jBFvEp@lBDjBVjBBlBXdC@pATfCDjBXrFHpAp@xCdDZv@n@~FbAfAbDz@`D`@tQxA|D`At@j@fAtArDvH|@rAn@pBbBjCho@jq@~CdE`AlCxC`FhHvH`JvH`DdDpAp@lGpBpAPfCt@xErB|DrCnATxE~AvErCnGfCt@VnGjAdIvCnATfCtBhNpG`DfC`DdDtFvE|DdBzJ`D",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "jn02-r-k-beach-tungalam|12361 229132 240929 223271 226174 226117 234991 238050 235033 229185 237967 232148 1641462090785 1641462628886 229265 223321 10821 238058 1780031335821": {
+  "cover": 0.928,
+  "from": "a trip's 27 fixes",
+  "line": "gebkBe|o{NpJ~MjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBpAt@`DfC`DdDtFvE`DvArFlBzJpC`@d@ElBIv@_E~Mi@j@[Hu@?mMiBqLuAgCAgC]eIAaDq@wE_@cDd@oG|AcIlAw@j@cAtAy@dE?v@`AhD|AlC`@jCtAlCJlCbAnBJx@[jC?`Fs@vHEpBe@rAc@lCCxGt@~F?xGr@|F@lCZlC@xGf@tAJv@?zNVpBBpBLrAAZi@fAhAXNP\\lBbB~FhC`FbCbCtQ`K`DxBnn@v^fCz@fN|A|DCpA]fCqA|BiCt@mCpAsIfAoJ~@aFb@eEC}F_@qBqAeEyC_DaDcBqAa@u@k@s@uA?w@Zu@r@[t@DdInD|Dh@`D?fCZvE?fCZpAChHs@xE@VHXj@DrATtAD`FTrADhDp@vH?hDZjC?rIXlCA|]o@|FElCo@|Fa@vHo@|FCpBWnBEpBo@hDEnBWpBAnBq@bFEnBStAE`Fo@xGEpBUrAAhD[lCA|FUtAAnB_@dEo@dEKlCi@lCEnBo@`FAvHXlCBjCh@lC^hDNhDlAlCl@l@|DlAh@j@xFlZz@rAjBvAhBlBn@pBHv@UpBTnB?pY[jCAdEWpB?|NlAfJILQ?q@O_PgGsF{A{J?wEp@aJz@oG?eC[eCBYZKxF_AlCa@pBEdEo@nBEhD_@hDu@dEeAlCErIs@nBk@lCU|Ei@\\kB@w@KoAi@kBKqAq@kBiBw@YeCXmBp@oA@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.994
+ },
+ "jn02-r-k-beach-tungalam|1780031335821 238058 10821 223321 229265 1641462628886 1641462090785 232148 237967 229185 235033 238050 234991 226117 226174 223271 240929 229132 12361": {
+  "cover": 0.968,
+  "from": "a trip's 31 fixes",
+  "line": "e}_kBmxwzNHiDj@mCr@oBDsIdAmCXqB`@gDJeEbAiDJaF`B_G@eEJk@h@KlB?dCZnG?`J{@vEq@`JAnAP|DjAbOxFr@FXi@?sAq@aF?}NVqB@eEZkC?s`@Iw@o@qBiBmBkBwA{@sAyFmZi@k@}DmAm@m@mAmCOiDiAsIEmCWoB@wHn@aFDoBh@mCJmCn@eE^eE@oBTuA@}FZmC@iDTsA^wHTsADaFRuADoBp@cF@oBVqBDoBn@iDDqBVoBBqBn@}F`@wHn@}FDmCp@yG?a]YmC?sI[kC?iDq@wHEiDUsAEaFUuAEsAYk@s@K}D?iHr@qABgC[wE?gC[aD?mBUYDeC~BMZ?\\hCfDpAdEb@lC?`Fc@dE_A`FgAnJqArIu@lCyC~C}DxAwE?mMyAaDkAoG{DyEcCsFsDwVsNaDyBuQaKyC_DcCaFsAcFwAuHEmCWqB?{NKw@g@uAAyG[mCAmCs@}F?yGq@cFQgDj@_Gn@oBDqBr@wH?aFZkCKy@cAoBKmC_BiDWmCD[fAkC~CaDvK_DrFyBvEwAfCqArFIlBX`DDx[bEv@Mh@k@`BwGKUo@[wEiAiN_FmGkDyEoEaDwAqLeEw@e@i@u@G[Dw@vBwHb@a@n@ITOpAaEPuAnAgDhAqAnAk@h@k@bDwH^sAr@qA~@u@zJyDp@m@Zw@Iy@q@sAkSi[cK{N_AmC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "jn08-gangavaram-colony-r-k-beach|12361 229132 240929 1477289406496 223269 226117 234991 238050 235033 229185 237967 240993 1641462090785 1641462628886 229265 223321 238105 241037 223364 226250": {
+  "cover": 0.909,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzN|T|]Hx@IZi@r@u@d@gCx@wErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBpAt@vEzDrHfI|Bp@\\n@uAfD}@pAk@XyEsBsFkFaDwAgCy@u@K[JkBjBcChDQZIv@r@tAjBnBfCpBh@v@Jv@?pBKt@gFdC}DjAsFxB{JpCmBfAkBxAsCXDj@hBhDTnBtAlCPbC|@xBJx@[jCP`Fi@pBa@vHe@rAc@lCCxGt@`F?vHr@|F@lCZlC@xGf@tAJv@BxORrADlClAxGKj@QH_DBq@JqAbBi@tAsKlRwAnBu@pBc@lCCdEZnBpAhD|@pBtBjCrAlCnAhDJrAn@pB@tPYlCC`FSrAElCWnB?~FWnBGhDWpB?`Fu@xG?`N~@|Ft@pBdBhDzD`EjBlA|DjAnGrDjMnGlBnAjBbBlAf@PBHKEkB_AeEQoBc@uAm@aF}@eEm@eE_AeEQqByAuHGy@FkCt@qBjAoB`CmCdJaNvDeEhD}FfGuHrBiDzCiD`AqBhBkCFy@QkCmAeM?mCJq@PKr@NnGzD`DjAfN|A|DCpA]fCqA|BiCt@mCpAsIfAoJdA}F\\iD?aFQsAgAeEqAiCcBoAmGyCeAqAKw@Jw@h@k@t@I`JtD`Dd@|DBfCZvE?lBVnABjHu@dCAlBUVDXj@DnBVpB?hDXnB@lCr@vH@dEZjC?rIXlC?xOHrAIrIq@xGElCo@|Fa@vHo@|FCpBWnBEpBo@hDEnBWpBAnBq@bFEnBStAE`FUrAEpBo@xGAhD[lCA|FUtAAnB_@dEo@dEKlCi@lCEnBo@`FAvHVnBDlChArINhDlAlCl@l@|DlAh@j@xFlZz@rA|DhDh@v@Vx@h@j@t@J~O?hHlAnG|CrFnE~IbFfCt@`JfBlGlCzJxGjHvFjBjBvExCbDzCpAz@t@XnADlBd@jBxA`D`BlB`Bt@Jt@Cj@[fEyFxDeEdDcFlGyGz@qBbBoBF[m@uAKw@?sIJu@PQr@K|D?t@JxEpEt@d@t@RrF\\t@KpAg@pAOtEqFrAqBzJkKxDaFbBiDVmCnBkCn@qBxFsINsAXw@tIoJlFgLhEcFn@oBHw@?iLKm@aBqAgCOu@[kBiBkB_AoGsGi@OIf@Zx@rE`FVv@EZkCbEK\\",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.258
+ },
+ "jn08-gangavaram-colony-r-k-beach|226250 223364 241037 238105 223321 229265 1641462628886 1641462090785 240993 237967 229185 235033 238050 234991 226117 223269 1477289406496 240929 229132 12361": {
+  "cover": 0.909,
+  "from": "the timetable's points",
+  "line": "qfujBq|~zN?_NJq@PIr@^fClCfClBjBj@pAx@nAX`BpAJl@?hLIv@]rAaAtA{@nBqDdEyCzGyHrIeAfDyFrIo@pBy@rAWpBmBhDk@rAyD`F{JjKoCxDcBV}DvDu@ZqA@}D][Iq@k@Q[Kw@CqIGQ_Bk@wCmCK^?|FKv@mDfE[v@ArIKv@SZiArAi@tAcBlCkGxGqGrIeCjCqAt@aD?kBcAcDqAgCkBaDa@qAu@aD{CsFoDkBkBwKqIoG_EmGmCaJgBgCu@_JcFsFoEoG}CiHmAcRDeAsCiBmBkBwA{@sAyFmZi@k@}DmAm@m@mAmCOiDiAsIEmCUsAAwHp@}FDoBn@iDDqBn@eEDsATuADkCVqB?aFZmC?mCnAwOBeERuADoBp@cF@oBVqBDoBn@iDDqBVoBBqBn@}F`@wHn@}FDmCp@yG?a]YmC?sI[kCAeEs@wHAmCYoBAeEUuAEoBYk@WEmBTeC@kHt@oACmBWwE?kBY}DAcD_@_JuDu@Is@Z[t@?v@r@tAt@j@pA`@vEhCl@h@t@nApAdE^pBB|Fc@dE_A`FgAnJqArIe@pB{@rAmBfBaDrAu@HcD?}D_@iH}@gC{@on@w^aDyBuQaKkBgBkB_C}DUkB_@qAi@gCAs@Je@j@oGfLmCdEu@pBg@hD?hDZnBnCzGtBjCrAlCnAhDJrAd@nAJFJG`AkBDyO~@kC`AqBByGJy@hCgDVeEdF_GP[Jw@Kw@oBeEsAcFqAyGKiDSsACyOKw@g@uAAyG[mCAmCs@}F?yGu@_GByGb@mCd@sADqBTsAEuAt@mCQaFZkCKy@cAoBKmCuAmCUoB[aAd@o@v@oB~CaDvK_DrFyBvEwAxEyBfCgDtJgKFUGQsEoEgN{FqAUu@[eAkAGw@lCiJRKV@~B~@\\_@lAiDl@kC|@mCTmCv@sAhFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAkSi[cK{NkAiDsAqBWw@}@uAgAkCiFkK",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.255
+ },
+ "k092-devarapalle-r-k-beach|12361 229132 240929 232186 8351 226202 229192 238054 235097 235043 226112 13801 235094 243768 223272 243721 11701 226084 237563": {
+  "cover": 0.96,
+  "from": "a trip's 29 fixes, ends from other trips",
+  "line": "srakBmco{NhLpQp@rAHx@[v@q@l@cDhAwErBcBfB_AjC{BdEWtAw@rAUlC_DjKq@fAs@?kBkAqCkCWPo@BsF{BuKcC}DwAyEsCaDwAyEiAaDwBgCqA}DwAmBQyJcDkScT}BiDaGkKqQmRkBwAyEuEu@[aDg@i@]Ks@CiDYw@gMaN{C}FyC{GyC_Du@[sFg@gCoA}DAkHu@eCCw@Kk@k@u@oBg@cFYw@_D_DmBw@mGMqAUgCEqAUaDEiHu@mBHkBv@cCbCcDdEiApBgCvHgA`F_AlCqA|FgCzNuAnJa@`FeBdMaAjKgFnY]hD?jK[lC?jCWpBElCs@dEr@xG@dEZlC@hDhBzNApBa@hDsQjb@oNf[o@pBaDxG{BlCcExGaClCwD|FkDzGoCxGuBhDyC|FuBlCgAlCuChDsBhDmGpIwChDcApBy@hDs@nBmBdEyCfDyExCkBdBkApBw@lCCdEVnBDpB`@lCrAdEvAnBbApBbAhD^dEDnBh@pBJlCn@dENfDdAjArF~CjB|AbOfJ`D~CpAnBf@pBdBdE\\v@~@`A|@fBz@lC~@nB~@rI^vHvAbMxAvHz@pI?x@Yj@cCVk@j@uAzG_D`Fu@nBw@dEoA`Fc@bFCfDWpBA~UgBbMApBWnBKlC[pByA|FUlBi@ZgCDeCZu\\pFsFn@}`@bHeIjAyE`A}ObCwKxBwEn@kBd@oc@jHoRrDqLfBkSpDeTrCkBBmBVkBFwEp@mBDsF|@{JzB}Dl@uKvC_[nGsF|AoGjAqLvCqAPqAd@}O~CqAd@qWrFqAd@oR|DsF|AaJfB_OnDc@SQs@A_G",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "k092-devarapalle-r-k-beach|237563 226084 11701 243721 223272 243768 235094 13801 226112 235043 235097 238054 229192 226202 8351 232186 240929 229132 12361": {
+  "cover": 0.968,
+  "from": "a trip's 25 fixes, ends from other trips",
+  "line": "er}kBumxzN?dEJx@h@j@XFt@EpLuC`JgBrF}AnR}DpAe@pWsFpAe@|O_DpAe@pAQpLwCnGkArF}A~ZoGtKwC|Dm@zJ{BrF}@lBEvEq@jBGlBWjBCdTsCjSqDpLgBnRsDnc@kHjBe@vEo@vKyB`|@sNxEaArFo@t\\qFdC[fCEh@[TmBxA}FZqBJmCVoB@qBfBcM@_VVqBBgDb@cF~C_NrAmCxAoBZy@dBmJr@iAbAWPSJs@AuA{@yG_AeE{@{G[kCEqBSsAEmC{@wHwAiDWsAmCiDcC}FWuAs@sAyCiDyPuKkB}AsF_DeAkAOgDo@eEAuAJw@|@uAH[]w@{BmCSoBcAiDcAqBwAoBsAeEa@mCEqBWoBBeEv@mCjAqBjBeBxEyCxCgDlBeEr@oBx@iDbAqBvCiDlGqIrBiDtCiDfAmCtBmCxC}FtBiDnCyGjD{GvD}F`CmCbEyGzBmC`DyGn@qBnNg[rQkb@`@iD@qBiB{NAiD[mCAeEs@yGr@eEDmCVqB?kCZmC@gL`@iDxAwHfCwOJqBz@wHdAyG`AkKvEoYt@iDpCoJj@iDnAeEv@qBdHwLlAGlGp@fCDlBXdC@pATfCDjBXxE@jBb@h@Z~BzDz@zGbAfAbDz@`D`@nG`@~I~@bDv@lAf@PNhGrN`BlCxPpQlBlCx[~\\zJtPhHvH`JvH`DdDpAp@lGpBpAPfCt@`DrA`JtE|DrArFbDrFvBt@VnGjAdIvCnATfCnBV?b@g@bAiDPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAkSi[wIcM",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "kg01-kailasagiri-railway-station-vsp|1373208697096 238009 237961 235099 12361 229132 240929 232186 229246": {
+  "cover": 0.934,
+  "from": "the timetable's points",
+  "line": "ugikBqpu{NFAa@qAEqBYs@WO[?oAd@gCFgC_Bs@OSDgCzCcBhDyCdEu@rBg@jCaBjCiBdBu@Ja@KfA{KnBmCVqBh@w@pLcMv@k@|DwA`Da@fC?VFb@j@Px@NjCh@^t@_@nCyCh@Nr@pAr@lCj@xGZn@xCrCdChB|DlCfCpAxElAdItCdIfBdCz@pA~@jBv@|D`@fCBjBVfCD`J~@vE`AfCPhH|AfCx@|Dl@dIfBpAv@`DhDjBlCxE~ExEbBdCbBlBz@pBdDz@hDpC|F`AhDvB~FHnBKpBd@r@jB~@l@t@xNla@jDzGfAjC|@tAVv@rApBjAhDbKzN|T|]HZIx@cAhA{JxDm@^c@l@eFdMw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCuKcC}DwAoGqDcDqA}DgAeCaBoGmC}Ds@[@}@j@QIUiAa@e@u@Oi@XKr@DjK]tAErAStAE`Fq@vAYhCCdEYlCFnBGtA@pIz@dEzAdE|D|NPpBhCpIh@j@ZH~Ca@\\S",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "kg01-kailasagiri-railway-station-vsp|229246 232186 240929 229132 12361 235099 237961 238009 1373208697096": {
+  "cover": 0.97,
+  "from": "a trip's 22 fixes",
+  "line": "qfdkBqyj{N]ReC`@u@Ii@k@sAeEgA}F}D}N{AeEoA}FPmC?qIXmCBeEVqB?eEZkC?eEJo@z@o@Pm@IeEJu@h@[t@?r@ZZt@?nB[x@yAnB?ZL\\dChCfChBzJ~E~TdCbDn@vErAr@DhCqCtAqBp@a@Z?|DpAnATlB~Ap@Nb@g@bAiDPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}CbAiAH[Iy@}T}]_BoBcHkKkAiDsAqBWw@}@uAgAkCkD{GyKkZaAiDqAmCu@mCkEgLaAiDqC}FkAeE}BiC}DmCgCiAkBk@qAqAeIiKeCgBk^yHcOuB}D_@mBCkBWgCC}Da@mGwCwKcC{JqDgCq@gCqA}DmCeCiByCsC[o@e@}Fm@mCwAoBqAu@sFw@eCC}Dd@}DvAcDzCgF~FKv@@`FHTPHTIlBeCpAu@|UC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "km02-amaravathi-colony-old-head-post-office|1676131779427 1677054681896 8431 243798 235037 1676128272864 223318 226202 8351 232186 240929 1477289406496 226175": {
   "from": "bus trip KM02_13_MADHURA WADA, reversed",
   "line": "snzkBocs{NxTl@BcEU}BAkApAaGzDsKhAsDzBgFpC}CvBgBFOlDwA\\g@z@aGZmLXiER}AxAaDlDkEvCwIZgCT_E`A_EL}@bFK^IDiBdAFd@sFx@gCzAO|EU`F@bHp@bIHhFPtCRjTrDjNz@~B\\BIfDrAlFxDnBhAtE`AbJt@vENpAArTyAzKO`G`@lRnCdCPfBKtA]xAw@|@s@zFmGvDcHlBeBrTeIvAWl@Cp@@`BPvAd@pAz@fAnAn@xAZjB~BrUf@nBvCnGbAfAlAt@nA`@zAP|EAzBFxA\\fAd@rAlArLzQ|N`QrClCdIlF`BtAhG`Ij@bAr@tBhBrLd@tBf@jAbAxAlAdA|Az@pBf@lRvBfPvC|NpAxN|@nGRr@JpAp@r@j@n@~@Tf@RdAn@rGLVl@ZvBh@lOxAvD|@pGf@^Hf@Vp@j@f@r@zEvK`CxEhE`FlHxH@vERH`BLj@Tz@@p@TzHnHxJzJdCtCxHlN`D|E`B`BdAr@rBjB`LlKpAVpHzB~Bb@|ExBjDxBJ^RBTStCv@|CjAbEjCpAj@nFjBjGhA~JtD^VfApBwCjLfT~HlAp@~ExErGdDfNxE~F|AxVvIbCJzBXpAZbFb@vCCbATENDOcAUs@}A",
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
  },
+ "km02-amaravathi-colony-old-head-post-office|1677054681896 8431 243798 235037 1676128272864 223318 226202 8351 232186 229246 1477289406496 226175": {
+  "cover": 0.868,
+  "from": "a trip's 26 fixes, ends from other trips",
+  "line": "eaykBqyt{NjB{@r@u@Xw@x@}F?sIVoBJiDfCaFfDcFtAeEt@gDPiDbBoJCqBo@oBIqB?Y`@[jB[lBEhHmA|DCfC[jB?jBXfC@fCZdI?jBX`DDzJzA`JbBhH`@pATfCDfCb@dCv@|DtCfCvAbDpA`Db@`D@lBXfC@jBXpA@jBWfCEjMqAlM?lMvApLhBpABt@IfCu@jBmAjBmC~CgDpBiDzD}DbOaG|DoAvEIjBZv@^jBlBl@v@Xv@z@`F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrP`ClCrApBdInIpLtI`DhD~CdEjApBt@nBbBfLr@lCp@tAlAnAbDfB`Dp@pAd@`DLjH|@pLpB`DfA|D@jBXfCDpATfCBjBVfCDpATlGLpAp@xCdDZv@n@~FbAfAbDz@`D`@nG`@~I~@fCl@t@^lApAjAnBtDrInAlCl@v@dp@fr@hCdEfBpBh@pBzBhDlGxG`JvH|DdE^v@EtHHlCa@pBErAStAE`Fq@vA]dD?hDYlC@vOz@dEzAdE|D|NPpBhCpIh@j@t@HfCa@bOoEt@?jBz@Z?h@i@dAgDhBeBbImAnG}AbDe@vE^`Dp@pA@jBMbDPpAT`DDpLtAlMhBt@?ZIh@k@tEwOh@u@t@[t@DdItCzJvCdInDt@\\j@n@~@lC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "km02-amaravathi-colony-old-head-post-office|1677054681896 8431 243798 235037 1676128272864 223318 226202 8351 232186 240929 1477289406496 226175": {
+  "cover": 0.924,
+  "from": "a trip's 32 fixes, ends from other trips",
+  "line": "eaykBqyt{NjB{@r@u@Xw@x@}F?sIVoBJiDfCaFfDcFtAeEt@gDPiDbBoJCqBo@oBIqB?Y`@[jB[lBEhHmA|DCfC[jB?fCZfCBjBv@jB_@xE?jBX`DDzJzA`JbBhH`@pATfCDfCb@dCv@|DtCfCvAbDpA`Db@`D@lBXfC@jBXpA@jBWfCEjMqAlM?lMvApLhBpABt@IfCu@jBmAjBmC~CgDpBiDzD}DbOaG|DoAvEIjBZv@^jBlBl@v@Xv@z@`F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrP`ClCrApBdInIpLtI`DhD~CdEjApBt@nBbBfLr@lCp@tAhBdBfCpApA^nRbCxP|CrF`@nATfCDlBXdC@pATfCDpATlGLpAZh@Zh@jAdArAZv@n@~FbAfA|D`AjHv@lG`@nG~@pA\\t@j@fAtA`H|NnE|Fho@jq@h@v@VtAlEtHhHvHdI|GxEtEbIlCpAPfCt@`DrA`JtE|DrArFbDrFvBt@VnGjAdIvCnATfCtBhNpG`DfC`DdDxE`EpAt@`DpAvVlH`DbAlB~@jMtD`J`Ej@n@hAlCj@l@fCx@|Db@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "km02-amaravathi-colony-old-head-post-office|226175 1477289406496 240929 232186 8351 226202 223318 1676128272864 235037 243798 8431 1677054681896": {
+  "cover": 0.904,
+  "from": "a trip's 34 fixes, ends from other trips",
+  "line": "ux~jB{~j{NqAGsFgAyEG_JmAgCKoGqByPgGwEiAiN_FsFoCsFkFaDwAmMyEs@k@Yw@Dw@pBwHQw@iBcBiHqCuKcC}DwAoGqDcDqAaDq@aDwByEsByEkAu@_@oAWqA{@qAOu@[kBsAcDgDkBwAqDoDi@iAeBqBeBmC_CeE_BoB{@qBwPqQgCqB}D{Du@[aDg@i@]WaEcBiDuJkK{C}FyC{G_CkCu@k@gCYkBeA}D]}DCoGq@eCCw@Kq@k@]w@y@{GYw@_D_DmBw@sFIkBYgCEqAUaDEqAUiHa@oGw@oAYmBu@kBEaDq@_PaBoA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCyEcFkBkC_DiDkHgLcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQ}@aFwCeDgCmAu@IwEHoGnBwKdE_D~C{EvH}D`EaDzB}Dp@eI{@qLiBkBGkBWsL?kBVgCFsFp@gCDkBVaD[gC?gC[gCAaDc@cDqAgCwA}DuCeCw@gCc@gCEoGq@kBEaJcB{J{AaDEkBYeI?kBWcDEkBYkB?gCZ}DBiHlAmBDgBZ[ZClBJx@f@rABpBcBnJQhDu@fDuAdEgDbFgC`FKhDWnB?rIs@dEErAGZi@n@mB`A",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
  "km02-amaravathi-colony-old-head-post-office|226175 1477289406496 240929 232186 8351 226202 223318 1676128272864 235037 243798 8431 1677054681896 1676131779427": {
   "from": "bus trip KM02_13_MADHURA WADA",
   "line": "ad_kBkdk{Nr@|AbATENDOcAUwCBcFc@qA[{BYcCKyVwI_G}AgNyEsGeD_FyEmAq@gT_IvCkLgAqB_@W_KuDkGiAoFkBqAk@cEkC}CkAuCw@URSCK_@kDyB}EyB_Cc@qH{BqAWaLmKsBkBeAs@aBaBaD}EyHmNeCuCyJ{J{HoHq@U{@Ak@UaBMSIAwEmHyHiEaFaCyE{EwKg@s@q@k@g@W_@IqGg@wD}@mOyAwBi@m@[MWo@sGSeAUg@o@_As@k@qAq@s@KoGSyN}@}NqAgPwCmRwBqBg@}A{@mAeAcAyAg@kAe@uBiBsLs@uBk@cAiGaIaBuAeImFsCmC}NaQsL{QsAmAgAe@yA]{BG}E@{AQoAa@mAu@cAgAwCoGg@oB_CsU[kBo@yAgAoAqA{@wAe@aBQq@Am@BwAVsTdImBdBwDbH{FlG}@r@yAv@uA\\gBJeCQmRoCaGa@{KNsTxAqA@wEOcJu@uEaAoBiAmFyDgDsACH_C]kN{@kTsDuCSiFQcIIcHq@aFA}ET{ANy@fCe@rFeAGEhB_@HcFJM|@aA~DU~D[fCwCvImDjEyA`DS|AYhE[lL{@`G]f@mDvAGNwBfBqC|C{BfFiArD{DrKqA`G@jAT|BCbEyTm@",
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
  },
+ "kv03-pendurthi-r-k-beach|11701 243721 223272 243768 4501 9851 23396 243845 240931 226117 229246 232186 240929 229132 12361": {
+  "cover": 0.993,
+  "from": "a trip's 22 fixes",
+  "line": "{{wkBi~yzNdTaElBEvEq@jBGpAUfCEdTsCjSqDpLgBnRsDnc@kHjBe@vEo@vKyB|OcCdI}AjBSjd@_IrFo@dTqDtK{A`JAhHu@`Ja@jBYbO?dC[~aA?fC[|D?fC[bD?hH{@XIl@q@xA^pAGnG_B|DeBt@m@hBqBhHoJlFmJxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPnBaFhAqBdNyNfCiBpAo@~IsGbDiCdCiCnG{EdIiDjBSrFoBnGkFrFyCzBiC?y@kAoBsAcEgAy@qAo@u@?cOnEkBZu@D[Ii@k@iCqIQqB}D}N{AeEmAyGNqB?qIXmCBeEVqB@aFXsAp@qBDsAZc@lARnGfFzJ~EjM|ApADnG|@hHjBV@TKnEwFj@a@pANfC`AnATfCnBV?TOpAaEPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAkSi[wIcM",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "kv03-pendurthi-r-k-beach|12361 229132 240929 232186 229246 226117 240931 243845 23396 9851 4501 243768 223272 243721 11701": {
+  "cover": 0.952,
+  "from": "a trip's 25 fixes",
+  "line": "msakB{an{Nm@x@sEfLw@rAUlCwDbMAZ^n@xEhBt@j@\\x@GZiGxFkBvA}DfEw@\\YGm@s@iEuH}BsBi@kCeBkCs@o@sFoBkBMqReCeCOqA{@cDkA}DsBkBmAaD_DWIQHg@zEAdEq@vA]dD?hDYlC@vOz@dEzAdE|D|NPpBhCpIh@j@ZHt@EjB[bOoEt@?t@ZbBlArAbEjAnB?x@{BhCsFxCoGjFsFnBkBReIhDoGzEaD`DgCpB_JrGqAn@gChBeNxN_DzGoFtPkBpIgCxOm@`F}Fd\\aB~M_AlCcBvHuBtH}BfL_AhDQtAc@rAc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJiGrI{D`EaDlB}D`BkBf@gCb@kBCcDt@wEd@cD?gCZ}D?gCZ_bA?eCZcO?kBXgCDqATkB@mBXkBDkBXaJ@uKzAeTpDsFn@yE`Aa|@rNwKxBwEn@kBd@oc@jHoRrDeIjAwVlEeTrCkBBmBVkBFwEp@gCDkS`E",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "mk03-anandapuram-collector-office|229132 240929 232186 8351 226202 223318 1534913708330 235037 243798 8431 1457005959824 237962 229191": {
+  "cover": 0.967,
+  "from": "a trip's 5 fixes, ends from other trips",
+  "line": "msakBwbn{NaG|Nw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCgCw@kBQaDy@}DwAoGqDcDqA}DaA}D}CoAUsFuBmBUiHuBu@k@oRiS}BiDaGkKoWsXaDwB}Ds@i@]Ks@CmC{@qBeLcM{C}FyC{GyC_Du@[oGo@sFgAwK}@aDkAm@e@Ys@m@cFYw@_CiCgCmAsFIkBYgCEqAUaDEqAUiHa@oGw@kMgC_PaBoA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCyEcFsAoB{CiDgIcMcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQ}@aFwCeDgCmAu@IwEHoGnBwKdE_D~C{EvH}D`EeCjBw@ZeC`@qA?aUaDkBGkBWsL?kBVgCFsFp@kB@cDZeC[gC?mBWaDEaDc@yEoBoGoEeCw@gCc@gCEqAUiHa@aJcB{J{AaDEkBYeI?gC[gCAkBYkB?gCZ}DBiHlAmBDoAT}D?gCa@u@Y_PeHmGuAw@ImG?gC[}DAkBYiN?cOpB{U?gC[wECgCa@cDeA}DiCsFmCwE}@sFi@kHsAwa@uKaDe@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.721
+ },
+ "mk03-anandapuram-r-k-beach|12361 229132 240929 232186 8351 226202 223318 1534913708330 235037 243798 8431 1457005959824 237962 229191": {
+  "cover": 0.976,
+  "from": "a trip's 20 fixes, ends from other trips",
+  "line": "_gbkBs`p{NHv@Zx@bKzNjSh[z@nBIx@cAhAcDhAwErBcBfBo@nBsEjK]lC}@lCeAdEy@lBk@Vw@OeCiAmBwA}DaBsF}AmGuA}DwAoGqDcDqAaDq@aDwByEsB}DqAaDo@sFiBuF{FaI}G{@mBuCeEyGgLyPqQ}DiDaDeEcDiDeCoByEaFsAmCwCiD_H}NyC_Du@[sFg@gCoA}DAmBYkBEgC[aDkAm@e@Ys@g@cFYw@_D_DmBw@mGMmBq@eCEmBWiHCqAUkBE}Dq@qAEkMgCyEa@aDq@cDMoA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCyEcFkBkCcCmCgIcMcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQ}@aFwCeDgCmAu@IwEHoGnBkB~@kHdC_D~C{EvH}D`EeCjBw@ZeC`@qA?aUaDkBGkBWsL?kBVgCFsFp@kB@cDZeC[gC?gC[gCAaDc@yEoBoGoEeCw@gCc@gCEqAUiHa@aJcB{J{AaDEkBYeI?gC[kB?gC[kB?gCZ}DBiHlAmBDoAT}D?gCa@u@Y_PeHmGuAw@ImG?gC[}DAkBYiN?cOpB{U?gC[wECgCa@cDeA}DiCsFmCwE}@{JeAqAe@aDm@g_@yJ}De@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.993
+ },
+ "mk03-anandapuram-r-k-beach|229191 237962 1457005959824 8431 243798 235037 1534913708330 223318 226202 8351 232186 240929 229132 12361": {
+  "cover": 0.879,
+  "from": "a trip's 17 fixes, ends from other trips",
+  "line": "s|~kBe~x{N|Dd@va@tKjHrArFh@vE|@rFlC|DhCbDdAfC`@rFBjBVpABt@Ir@[Xo@BeEJw@`GyGr@i@P?Jh@?vOJt@h@ZfC?|Dq@jBKxE{@h@k@`@mC^g@N?VxCbAfAv@J|D?dCZ|D?fCZrF?v@HlGtA~OdHt@XfC`@|D?nAUlBEhHmA|DCfC[jB?fCZfCBjBVdI?jBX`DDzJzA`JbBhH`@pATfCDfCb@dCv@nGnExEnB`Db@`D@fCZfCBjBVpAAjBYlBAjMqAlM?lMvApLhBfCEfCu@jBmAjBmC~CgDpBiDzD}DbOaG|DoAt@IvEHlBp@jBlBz@rAfA|F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@bDfDj@v@l@rAbHjK`ClCrApBdInIpLtI`DhDzD`FdBdE~B|Nt@nB`BlBbDfBpA^nRbCjB^pAf@dCJbDhA`DDrFp@fCDlBXdC@pATfCDjBXrFHpAp@xCdDZv@n@~FbAfAbDz@`D`@nG`@~I~@fCl@t@^lApAjAnBzG|Nrr@|t@lH~M`IrI`JvH|DdE^v@ApAFPvCZjBg@t@CfCd@vElB`JtE|DrArFbDhHnCnGjAdIvCnATlB~Ap@NTOZs@t@mCPuAd@oAb@SnAJh@[ViCv@sAhFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAg]qh@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.98
+ },
+ "mk03-boravanipalem-collector-office|237962 1457005959824 8431 243798 235037 1534913708330 223318 226202 8351 232186 240929 229132": {
+  "cover": 0.944,
+  "from": "a trip's 4 fixes, ends from other trips",
+  "line": "ip|kBwbx{NEEz@f@bDdAfC`@vEBfCZfCMh@k@Jw@?iDm@yGBw@h@k@|D{@t@IfCBpATfCDXFh@j@TlCh@lCD`FZt@p@ZrFw@r@]PWTqBXw@l@w@h@_@J^@dEHZh@j@t@JbD?dCZbD?fCZlG?v@HlGtA~OdHt@XfC`@|D?nAUlBEhHmA|DCfC[jB?fCZfCBjBVdI?jBX`DDzJzA`JbBjBDnGp@fCDfCb@dCv@|DtCfCvAbDpA`Db@`D@lBXfC@jBXpA@jBWfCEjMqAlM?lMvAjMlBpACjBa@fCmAfCgD~CgDhCgEfCiCpAs@xEaBhH}CfCs@vEIjBZv@^jBlBl@v@Xv@z@`F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrP`ClCrApBdInIpLtI`DhD~CdEjApBt@nBbBfLr@lCp@tAlAnAbDfBpA^nRbCxP|CnADrFp@fCDlBXdC@pATfCDpATlGLpAp@xCdDZv@n@~FbAfAbDz@`D`@tQxA|D`At@j@fAtAfC`FrDrIl@v@dp@fr@vGhLnE|F|DdEdI|GxEtEbIlCpAPfCt@`DrA`JtE|DrArFbDhHnCnGjAdIvCnATfCnBV?b@g@bAiDPuAnAgDhAqAnAk@h@k@`G}N",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.908
+ },
+ "mk04-r-k-beach-vambay-colony|12361 229132 240929 232186 8351 226202 223318 1534913708330 235037 243798 240986": {
+  "cover": 0.948,
+  "from": "a trip's 26 fixes",
+  "line": "mdbkBi{o{NEE|IhMjSh[p@rAHx@[v@q@l@cDhAwErBcBfBsEfLw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCeIgBmGsBoGqDcDqAaDq@aDwByEsBgCu@qAQmGqBqAq@wEaEmMaNkGoJsBeEqQmRgCqB}D{Du@[aDg@i@]OeDYw@eHwH{@oB{BmCiDyGq@qBcAqByC_DqAa@oGi@wEgAwK}@aDkAm@e@Ys@g@cFYw@_D_DmBw@sFIkBYgCEqAUaDEqAUkBEqAUkBEgC[gCe@oAi@mBEmGmAoGw@qAEgCs@kBEwEuBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCyEcFsAoB{CiDgIcMcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQq@eEw@sAeCcCgC_A}DAu@HoGnBsF|BgCv@u@d@kBlB}EvHuE|EaDzBaDl@qA?aUaDkBGkBWsL?kBVgCFsFp@gCDkBVaD[gC?mBWaDEaDc@w@Wq@_@Wo@fAyG\\eEBqB^iDZoBb@uAhBgLQw@iBcB}DYcDsCeCsAgCScDgAaDAkB[",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.912
+ },
+ "mk05-boravanipalem-r-k-beach|12361 229132 240929 232186 8351 226202 223318 1534913708330 235037 243798 8431 1457005959824 237962": {
+  "cover": 0.934,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCuKcC}DwAoGqDcDqAaDq@aDwBoGmC}Ds@iBZMOUgAqEaBuF{F}DiDsAoBqDeE}EwHsBeEqQmRgCqB}D{Du@[aDg@i@]Ks@CmCYw@aCmCsAqBqF}FaAoBwAqB_@sA{BcFyC_DqAa@oGi@mGcBsFKoGaBm@e@Ys@g@cFYw@_D_DmBw@mGMqAUgCEaDq@gCEkBYcD?}D]kBk@gCSeI}AmG}@mBE}Dc@oA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCsF_GsAoBaCmCgIcMcDgDqAq@eCe@kH?u@GgC{@gBcBkDwHg@qB}AqQ}@aFwCeDgCmAu@IwEHoGnBwKdE_D~C{EvH}D`EeCjBw@Z}Dd@iH{@qLiBkBGkBWsL?kBVgCFsFp@gCDkBVaD[gC?gC[gCAaDc@cDqAgCwA}DuCeCw@gCc@gCEqAUiHa@aJcB{J{AeCCgC[eI?kBWgCCgC[kB?gCZ}DBiHlAmBDoAT}D?gCa@u@Y_PeHiH{AiHCmBW}DCeC[iN?cOpB{U?gC[sFIkB[cDeA{@g@DD",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.993
+ },
+ "mk05-boravanipalem-r-k-beach|237962 1457005959824 8431 243798 235037 1534913708330 223318 226202 8351 232186 240929 229132 12361": {
+  "cover": 0.898,
+  "from": "a trip's 23 fixes, ends from other trips",
+  "line": "ip|kBwbx{Nt@`@bDdAjBZrFHfCZzU?bOqBhN?dCZ|DBlBVhHBhHzA~OdHt@XfC`@|D?nAUlBEhHmA|DCfC[jB?fCZfCBjBVdI?jBX`DDzJzA`JbBjBDnGp@fCDfCb@dCv@|DtCfCvAbDpA`Db@`D@lBXfC@jBXpA@jBWfCEjMqAlM?lMvAjMlBpACjBa@fCmAfCgD~CgDhCgEfCiCpAs@jSsHvEIjBZv@^jBlBl@v@Xv@z@dE|ApQZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrP`ClCrApBdInIpLtI`DhD~CdEjApBt@nBbBfLr@lCp@tAhBdBfCpApA^nRbCxP|CrF`@|Dp@fCDnATrFBfCZrFHpAp@xCdDZv@n@~FbAfAbDz@`D`@tQxA|D`AnAhAhBjCnDrIdBhD|e@tg@|DfDnE~F~GbM~BhDfChC|DrCdCfCpA|@|D~D`DxATXTpALNbCi@v@BjB`@vElB|DxB~@Fl@r@rFrBrFbDhHnCnGjAhHhCZHj@QpCjCp@Nb@g@bAiDPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}CbAiAHy@{@oBkSi[cK{NkAiDsAqBWw@}@uAgAkCiFkK",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "ng01-town-koth-raod-ysr-nagar|1676131975482 1477289406496 240929 232186 8351 226202 223318 1534913708330 235037 243798 240986 243894": {
+  "cover": 0.856,
+  "from": "a trip's 11 fixes",
+  "line": "ml`kBgzk{Nc@EEJUbDk@nB_@j@q@BkBg@k@e@Ku@HsAh@qBBw@Mo@i@_@sFmBgCk@aDwAaD{CmBwA}DcE}DeCkMwFmBwAsFwBkM}C}DwAyEsCaDwAyEiAaDwByEsBgCu@qAQyJcDkScT}BiDaGkKqQmRkBwAyEuEu@[kEq@Kk@CeEYw@gMaN{C}FyC{GyC_DqAa@oGi@wEgAwK}@aDkAm@e@Ys@g@cFYw@_D_DmBw@sFIkBYgCEqAUaDEoGq@kBEoGw@kMgC_PaBoA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCyEcFsAoB{CiDgIcMcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQq@eEw@sAeCcCgC_A}DAu@HoGnBsF|BgCv@u@d@kBlB}EvHuE|EaDzBaDl@qA?aUaDkBGkBWsL?kBVgCFsFp@gCDkBVaD[gC?gC[gCAaDc@iBw@QUCu@dA}FDuATsADmCz@yGb@uAbBkKb@sAvBcMr@qBj@iDb@eEAkC[k@gSoEiHw@kBGgCq@oGEu@[qAmAu@[u@CkBTmBUgCCmAc@Q?GLO`Ci@d@u@VgCDkBt@qAXyE@eCZoG?kBTqAQkBEcDq@aIEUIsBaCuAoBgBqB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.961
+ },
+ "ng01-town-koth-raod-ysr-nagar|243894 8431 243798 235037 1534913708330 223318 226202 8351 232186 240929 1477289406496 1676131975482": {
+  "cover": 0.883,
+  "from": "a trip's 10 fixes, ends from other trips",
+  "line": "kkykBolx{N?pBZlC@jCZt@VPvEjAnG|CnGhCfC`@`DBjBYlBEhHmA|DCjBWzDIrA^fCDjBVdI?jBX`DDzJzA`JbBhH`@pATfCDfCb@dCv@nGnExEnB`Db@`D@lBXfC@dCZpAAjBYlBAjMqAlM?lMvApLhBfCEfCu@jBmAjBmC~CgDpBiDzD}DbOaG|DoAvEIfCf@fC`Cl@v@Xv@z@`F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrPrMvO|MtJ|D`E~CdEjApBt@nBbBfLr@lCp@tAhBdBfCpApA^nRbCxP|CrF`@|Dp@fCDnATrFBfCZrFHpAp@xCdDZv@n@~FbAfA|D`A~OxAfCnAlGj@lAfAjAnBxCzGvAnBVtAh@v@dp@fr@zJtPhHvHdI|GxEtEbIlCpAPfCt@xErBjBjA|DhB|DrAvErC|DdBfCx@nGjAdIvCnATfCtBhNpG`DfC`DdDtFvEvEpB~OvEfAt@b@E",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.924
+ },
+ "ng02-town-koth-raod-vambay-colony|1676131975482 1477289406496 240929 232186 8351 226202 223318 1534913708330 235037 243798 240986": {
+  "cover": 0.965,
+  "from": "a trip's 27 fixes",
+  "line": "ml`kBgzk{Ni@^UhCy@hCi@XmGwAiN_FsFoCsFkFaDwAqLeEoA_AYw@?[~A}FPuAQw@S[oAgAiHqCuKcC}DwAoGqDcDqAaDq@aDwByEsB}DqAaDo@sFiBuF{F}IuH{@qByBiDaGkKqQmRkBwAyEuEu@[aDg@i@]Ks@CiDYw@gMaN{C}FyC{GyC_DqAa@oGi@wEgAwK}@aDkAm@e@]s@]uAEoB{@qB}BcCmBw@sFIkBYgCEqAUaDEoGq@kBE}Dq@qAEkMgCyEa@aDq@cDMoA]}DmBeCaDgAoBaC}NaC}FkGwGaDgCyEyCgCiCkBkCyEcFsAoB{CiDgIcMcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQ}@aFk@w@eCcCgC_A}DAu@HoGnBsF|BgCv@u@d@kBlB}EvHuE|EaDzBaDl@qA?iH}@oGgA_J{@sL?iHt@kBDqATgCDkBVaD[gC?gC[gCAaDc@iBw@QUCu@dA}FDuATsADmCz@yGb@uAbBkKb@sAvBcMr@qBj@iDb@eE?oBKu@i@_@eI}AcIsBeAgAWeDeAs@iHKgCmA}DCu@LgCrBkBTi@ZObCa@hDi@jC]dE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "ng02-town-koth-raod-vambay-colony|240986 243798 235037 1534913708330 223318 226202 8351 232186 240929 1477289406496 1676131975482": {
+  "cover": 0.949,
+  "from": "a trip's 29 fixes",
+  "line": "c}ukBkdy{NlAuHJqBj@kCh@qGh@[jBUfCwBpAa@nA?pAVjBdAbDK`Db@dAr@VdDdAfAbIrBdI|Ah@^Jt@?nBc@dEk@hDs@pBwBbMc@rAcBjKc@tA{@xGCpB]dEeA|FBt@bAt@v@V`Db@`D@lBXfC@jBXpA@jBWfCErFq@jBGjBWlM?lMvApLhBjB?bD{@jBmAjBmC~CgDpBiDzD}DbOaG|DoAvEIfCf@fC`Cl@v@Xv@z@`F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrP`ClCrApBdInIpLtI`DhD~CdEjApBt@nBbBfLr@lCp@tAhBdBfCpApA^nRbCtKhBjBr@fCDrFp@fCDlBXdC@pATfCDpATlGLhBp@`CdDZv@n@~FbAfA|D`A~OxAfCnAlGj@t@j@l@v@nG~MdE~Fhd@ze@lBvAdChCvKlRhHvHdI|GxEtErFnBhHdB`DrA`JtE|DrArFbDrFvBt@VnGjAnGbCdCh@fCtBhNpGxAzAfAj@`DdDtFvEvEpB~OvEpBx@EI",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "or92-old-gajuwaka-r-k-beach|10821 223321 229265 1641462628886 1641462090785 232148 237967 229185 235033 238050 234991 226117 226174 223271 240929 229132 12361": {
+  "cover": 0.874,
+  "from": "a trip's 25 fixes",
+  "line": "_e}jBivyzNAy@mAqI?}NXmCBeEVoB?s`@Iw@o@qBiBmBkBwA{@sAyFmZi@k@}DmAm@m@mAmCOiDiAsIEmCWoB@wHn@aFDoBh@mCJmCn@eE^eE@oBTuA@}FZmC@iDn@yGDqBTsADaFRuA`@uHn@_GDoBn@iDDqBVoBBqBn@}F`@wHn@}FDmCp@yG?a]YmC?sIWoBCeEq@wHEiDYoBAeEc@cEi@[yEAkBVoG^gC[wE?gC[}DCaDe@aJuDu@HWP[t@?v@r@tAt@j@pA`@`DbBxC~CpAdE^pBB|Fc@dE_A`FgAnJqArIu@lC}BhCgCpAqA\\}DBgN}AgC{@on@w^aDyBuQaKyC_DcCaFsAcFqAyGKiDWqB?{NKw@g@uAAyG[mCAmCs@}F?yGu@_GByGb@mCd@sADqBr@wH?aFZkCKy@y@sAUiDyAiDYoB@y@t@oBzBmCpA}@zJqCrFyBvEwAlBeAnA]t@EnGj@fC@x[bEv@Mh@k@`BwGKUo@[wEiAiN_FmGeDyEuEaDwAqLeEw@e@i@u@G[Dw@vBwHb@a@n@ITOpAaEPuAnAgDhAqAnAk@h@k@rEgLbBgBvEsBbDiAp@m@Zw@Iy@q@sAg]qh@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "or92-old-gajuwaka-r-k-beach|12361 229132 240929 223271 226174 226117 234991 238050 235033 229185 237967 232148 1641462090785 1641462628886 229265 223321 10821": {
+  "cover": 0.813,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBpAt@xPdO`D~AnRvF`@d@?VOlCqApDaBpG]t@s@Zu@?_PwBu@[aAmAeAl@u@LkBYaDEmBYwEBu@PmBdAq@NQEISEqAYk@uEg@cDd@wEjAs@\\[t@A`FKv@eFbFgAjCEZVlC~AhDJlCbAnBJx@[jC?`Fs@vHEpBe@rAc@lCCxGr@`F@vHr@|F@lCZlC@dEr@dE?vOVpBDlCvAtHdBvGGRo@JcD?gC[kB?s@Je@j@gC`FuGjKu@pBc@lCCdEZnBnCzGjD`F\\v@nAhDJrAd@tAJv@H`FIvHYlCC`FSrAElCWnB?~FWnBGhDWpB?`Fu@xG?`Nb@hDr@jCnBdEnE~EfC|AjB^t@ZnGrDdIzDvElCfCxB~Aj@Ja@GuA_AeEQoBc@uAm@aF}@eEm@eE_AeEQqByAuHGy@FkCt@qBjAoB`CmCdJaN~CgDjBmCbB}A`AcCvDaFrBiDzCiD`AqBhBkCFy@QkCmAeM?mCJq@PKr@NfCrAfCfB`DjAfN|A|DCfCy@pAu@pAqAj@w@Zy@jBgLfAoJ~@aF^iD?yG_@qBqAeEyC_DaDcBqAa@u@k@s@uAHsAh@k@t@I`JtD|Dh@`D?fCZvE?fCZpAChHs@xE@h@Zb@bE@dEXnB@lCr@vH@dEZjC?rIXlC?`]q@xGElCo@|Fa@vHo@|FCpBWnBEpBo@hDEnBWpBAnBq@bFEnBStAE`FUrAEpBo@xGAhD[lCA|FUtAAnB_@dEo@dEKlCi@lCEnBo@`FAvHVnBDlChArINhDlAlCl@l@|DlAh@j@xFlZz@rAjBvAhBlBn@pBHv@?r`@WnBCdEYlC?|Nt@|F]bBv@h@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.972
+ },
+ "or92-r-k-beach-vangali|231908 222985 228895 23384 231862 231861 243553 232301 243896 240995 1477290115268 232197 10821 223321 229265 1641462628886 1641462090785 232148 237967 229185 235033 238050 234991 226117 226174 1477289406496 240929 229132 12361": {
+  "cover": 0.972,
+  "from": "a trip's 15 fixes",
+  "line": "clukBokfzNfBj@TCd@g@f@y@h@oBdF_GLkCZy@hRiSbBiDLoBZy@~CiDjBkC~IsJbD}BfCaAjBMjBeA|DEpAi@t@KdI?t@Kh@k@H[DmC^sAl@y@jBwAxEuEt@[t@GvK?j@F~@p@nGpInAfAnGhBnGhClGtDbDtA|Dd@|D@nAXv@^lAnAXx@EnBcA`FDx@Xv@l@j@XHpADtEn@f@YdBiClAuA|DkClB]rF?jBXpA?~IyBnEiCbBqFj@e@pAi@t@ExEp@|DLt@ZjBxApAH|DiBrFCt@KlBaBt@[hHCt@KVQ\\u@`A}Fj@k@XI|DEjBk@pAIrFt@bDNt@j@reB|iB`D~Bt@LxE@lGbDzf@Bt@JpAz@t@Jde@?t@KjBeAfCAt@MfC}Bt@[vVElBcAdCaAnGGjBs@lB[j}B?jBYfCEXIh@k@Jw@?cMVqBBeEXmC?cMZmC?kKZmC?yGXmC?kKZkC?_GXkC?kKZmC?eEVqB@aFZmC?yGZmC?aFXmC?iD]eE{@aFaFuPu@gDIy@BeEtAqIl@qBjF_VXoBHy@?cMb@mCt@oB|BiClBoA|DgBjBeBj@y@x@oB`@qBCmC_@kCkDoJc@mC?yGXmC?}FZmC?gLs@wHEaFo@}FEeEo@aFCcFVoBDmCVqB?aFZkC?mCZmC?yGXmC?cd@VqBDoB`@mCtC_NBcFXkC?qYZkC?kSXkC?{GWoBKeEoAiDgCeEqAmCwAqB]sA{@}FAyOXmCBeEVoB?s`@Iw@o@qBiBmBkBwA{@sAyFmZi@k@}DmAm@m@mAmCOiDiAsIEmCWoB@wHn@aFDoBn@iDDqBn@eE^eE@oBTuA@}FZmC@iDTsA^wHTsADaFRuADoBp@cF@oBVqBDoBn@iDDqBVoBBqBn@}F`@wHn@}FDmCp@yG?a]YmC?sI[kC?iDq@wHEiDYoBAeEUuAEoBYk@WEmBTeC@kHt@oACmBWwE?gC[aD?}Di@eIkD[Iu@Hi@j@IZ?v@Zx@lAfAjBp@tElCzAbC`BxG?xGyFna@u@lCyC~CaDrAu@H}DCmMyAaDkAoG{DyEcCsFsDwVsNaDyBuQaKyC_DcCaFsAcFwAuHEmCWqB?{NKw@g@uAAyGWqBEiDs@}F?yGu@_GByGb@mCd@sA`@wHh@qBQaFVoB?y@aAoBUiDuAmCa@kC}AmCsAcEgD{BmCuFiByGc@iDCqQo@eEEuAiAoJCiDJk@PGpF?jMxA`JrBlAhAdBjCdAfD|AvA|BdEdBjCr@r@XFv@]pE_FHU]_@}DsAw@e@i@u@G[Dw@vBwHb@a@dCp@j@QpAgDl@kC|@mCTmCv@sAhFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAkSi[wIcM",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.427
+ },
+ "p031-mvp-rythu-bajar-oldbusstand-vsp|1436352090115 8351 232186 240929 1477289406496 223269": {
+  "cover": 1.0,
+  "from": "the timetable's points",
+  "line": "i}gkBurs{NcClC[v@EdEo@dEEtAwArIi@vAK`EeAhDAnBJt@h@ZjBLbDv@t@Zp@n@`G~MrDzGtBxAtOnPfCnBhHvHjBlCrKfLx@nBrFnJhHvH`JvH|DdE^v@EtHHtAOv@`@NXCt@g@l@w@`@uADoBXu@r@UjB?jB|@pATjBt@`JtEvEbBxErCrFvBt@VnGjAtKtDjA~@Jv@cCnJ@v@PXnAr@jMrEbDvArFjFnHvDEE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.609
+ },
+ "p031-vyachalam-waltair-depot|243551 232191 231856 235039 243766 226083 11701 243721 223272 243768 4501 9851 23396 243845 240931 223273 229246 223269 1477289406496 240929 229132 12361 235099 243892": {
+  "cover": 0.926,
+  "from": "a trip's 33 fixes",
+  "line": "qc|kBivjzNrFeEt@[|D_AhHkDrFyEdIqIlBwAj@u@t@qBHw@c@iD_AkCEqBzBaFPqBzE{Nz@uA|AaEr@_@jB[vEZfC[|DIlAq@dD_FbD{CfCaAvECt@KhD_D`AcE\\aFUoBBsIvAkKh@mC@oBKy@Q[kEaFqDsIUsAJmBPSr@KvEv@fCg@rFsCfCaBpAmArFyCjB}AlBeAzJoIxBiD`@sAb@w@hEeEJy@B}F^cAl@L`DbDt@Zv@Et@WjB{@r@o@Xw@r@aF~CaFbCcF?w@e@sAOmCwAmCS_D{@aA[w@IuANoBI[eBmC]uASkCq@uAe@oBK{Ga@kC}BoJeAqBc@mCKkCm@mC]w@sBmC?[Xy@Bw@cDuP}@iDm@eE_AeEKoB_@mCyEwWaD_N_AmCyAwHyA}FmByGyAeEBo@h@[nA[bOsClBEvEq@jBGpAUfCEdTsCvVmEdIkAnRsDnc@kHjBe@vEo@vKyB|OcCxEaAhd@mHxEaArFo@dTqDtK{A`JAjBYjBElBYjBApAUfCEjBYbO?dC[~aA?fC[|D?lBY|DA|D_@dCe@v@[jBJt@InGeBvEuBdCiChHoJlFmJxAiDbBwHpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaU|DyO~@mCnA}Ff@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPxCwH?w@[oB_BeEIy@Hw@tByGDiD{@eEsFgTCw@N[lAy@vV{H`DmBfEuEj@_@bDqA|O}EZ@j@h@rCnIVPt@HfCa@bOoEt@?jB|@r@?PQr@eDh@y@pAgAbImAnG}AfCa@pA?nATpAD|Dr@`DMbDPpAT`DDpLtAlMhBpAIh@k@~A}F@YKUo@[wEiAiN_F}DsBaD}CgCiBaDwAqLeEoA_AYw@Dw@hC_JPCdCz@VCRM\\u@r@qBx@iDb@s@p@[fCCf@KOk@eBqBQw@XuAjC}Fn@oBbBgBvEsBfCy@t@e@h@s@H[?]Ww@oTa]cK{NkAiDsAqBWw@}@uAgAkCkD{GyKkZaAiDqAmCu@mCkEgLaAiDqC}F{@iDyAkCkGyDyEcB}DcEkBmCsFqF_[sGwC{@Gk@l@oBE[wAmCIuA",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.887
+ },
+ "p031-vyachalam-waltair-depot|243892 235099 12361 229132 240929 1477289406496 223269 229246 223273 240931 243845 23396 9851 4501 243768 223272 243721 11701 226083 243766 235039 231856 232191 243551": {
+  "cover": 0.927,
+  "from": "a trip's 38 fixes, ends from other trips",
+  "line": "{|ekBuxt{NHpBvAlCDZm@nBFj@p`@xIjBzAdD`FhE`FHrA{@vH[v@uBlCYv@IdEHx@xAdEPnBfCfLxAbF~BpQ\\bBh@Jbe@?r@Jb@j@rAhDjDzGfAjC|@tAVv@rApBjAhDbKzNnT`]Vv@?\\IZi@r@u@d@gCx@wErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBpAt@`DfC`DdDtFvEvEpBvK~CvDtAJl@OlC_E~Mi@j@qAHmMiBqLuAgCAgC]iH?}Ds@}D_@u@BgC`@oG|AcIlAqAfAi@x@s@dDQPs@?kB}@u@?cOnEgC`@u@Ii@k@kAeEu@mBk@[w@?kB`@cO~EoAt@yEzEkBlAkBv@gCn@aJ~CwErAmAx@OZBv@rFfTz@dEEhDuBxGIv@Hx@~AdE\\jCGx@yB`FoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfLuBrIc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJaHnJ}DzDqAv@wEtBgCr@gCb@qADuKpAcD?gCZ}D?gCZ_bA?eCZcO?kBXgCDqATgCDiHt@aJ@uKzAeTpDsFn@yE`Aa|@rNwKxBwEn@kBd@oc@jHoRrDyEn@cZhFeTrCgCDqATkBFwEp@mBDcOrCmAp@Yt@Dv@|@lC|DzNbBrI~@lC`D~MxEvW^lCJnB~@dEl@dE|@hD|DfT~@lCfA`FJjCZpBlAlC|BnJ`@jCJzGd@nBp@tARjC\\tAdBlCHZOnBHtAZv@z@`AR~CvAlCNlCd@rA?v@cCbF_D`F{@|Fi@t@aJ|EoG`CwC~Cq@nByBhDsF~EaJrGsFxCkBbBcDpB}DlBgCt@u@j@i@v@MlCg@rAAx@hAjCvDdEPZJx@GjCc@pBgArIk@nB?x@VnBBlCPrA]`Fu@hD[n@yChCu@JwEBgC`AcDzCeD~EmAp@}DHgCZwE[kBZs@^}A`E{@tA{EzNQpB{B`FDpB~@jCFx@AdEa@rAk@t@mBvAeIpIsFxEiHjD}D~@u@ZsFdE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.74
+ },
+ "p041-ramayogi-agraharam-waltair-depot|243551 232191 231856 235039 243766 226083 11701 243721 223272 243768 4501 9851 23396 243845 240931 223273 229246 223269 1477289406496 240929 229132 12361 235099 243892": {
+  "cover": 0.98,
+  "from": "a trip's 22 fixes, ends from other trips",
+  "line": "qc|kBivjzNrFeEt@[|D_AhHkDrFyEdIqIlBwAj@u@`@sA@eEGy@_AkCEqBzBaFPqBzE{Nz@uA|AaEr@_@jB[vEZfC[|DIlAq@dD_FbD{CfCaAvECt@KxCiCZo@z@eEDoBPuAUoBBsIvAkKh@mC@oBKy@Q[wDeEiAkC@y@f@sALmCh@w@t@k@fCu@|DmBbDqBjBcBrFyC`JsGrF_FxBiDp@oBvC_DnGaC`J}Eh@u@z@}F~CaFbCcF?w@e@sAOmCwAmCS_D{@aA[w@IuANoBI[eBmC]uASkCq@uAe@oBK{Ga@kC}BoJmAmC[qBKkCgAaF_AmC}DgT}@iDm@eE_AeEKoB_@mCyEwWaD_N_AmCcBsI}D{N}@mCEw@Xu@lAq@bOsClBEtKoAfCEdTsCvVmEdIkAnRsDnc@kHjBe@vEo@vKyB|OcCxEaAhd@mHxEaArFo@dTqDtK{A`JAjBYjBElBYjBApAUfCEjBYbO?dC[~aA?fC[|D?fC[|DCzJmAfCMrFsA|DiBbDkCtIgLfH_NnBsIpByOrBq`@bAaFTmCxAmClAeEbEg[DqBVqBBkCRuADkCVqBBmCVoB?iDZmC?}FlAaN@eEb@aFxEaUlIe\\f@aFz@_G|Fc\\j@_GfC{Nt@iDpFuPxCwH?w@[oB_BeEIy@Hw@tByGDiD{@eEsFgTCw@N[lAy@vEsA`J_DfCo@jBw@jBmAxE{EnAu@bO_FjBa@v@?j@Zt@lBjAdEh@j@t@HfCa@bOoEt@?jBz@Z?h@i@dAgDhBeBbImAnG}AfCa@pA?nATpAD|Dr@dI?jBXfCDpLtAlMhBpAIh@k@~A}F@YKUo@[wEiAiN_FsFoCsFkFaDwAqLeEoA_AYw@Dw@vBwHb@a@n@Ib@g@bAiDPuAjBaFl@k@nAWh@k@rEgLl@y@t@m@|DmB|DoAp@m@Zw@?]Ww@oTa]cK{NkAiDsAqBWw@}@uAgAkCkD{GyKkZaAiDqAmCu@mCkEgLaAiDqC}F{@iDc@w@iBmBwE_DyEcBiBmBsAqBiHwHu@k@_[sGwC{@Gk@l@oBE[wAmCIqB",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.921
+ },
+ "p041-ramayogi-agraharam-waltair-depot|243892 1436352090115 1389618927416 234989 243843 243895 240931 1480057591984 9851 4501 243768 223272 243721 11701 226083 243766 235039 231856 232191 243551": {
+  "cover": 0.92,
+  "from": "a trip's 43 fixes, ends from other trips",
+  "line": "{|ekBuxt{NGJPdBvAlCDZYv@q@t@[Pu@JcOmBgCEkBWgCC}Da@kBw@kBkAmMwC{JqDqAYi@R]nAk@bFuBbMQpB_AdEkBbMC|A]n@yChSPl@r@\\nGhAnAZj@\\Jl@ClCeAhDKdDGPi@L}D?kHu@eCCw@LYPi@t@IZ?dEf@tAJv@?xGFx@bD~MvAhDv@lCPrAz@pBx@jCbBrIb@rAFx@?|FJv@RZp@j@bDTdCn@lB|@t@RfC@fC\\jB?fCZfC@nATfCLjBj@pFDPFJl@Gv@y@lCkIlRo@dEi@rAc@lCoBxG{BhDwElDiBlByAjCq@hD?hDZlC@jC`@hDt@hDfE`N?rALv@vFtPjApB|GnJnBhDbCpI`@lC\\dE@hDVlCc@dEyA|FwAvHAtH[lCAhSe@pBgBdEeKpQwIlRkBhDaFtHqG`NsKvf@QtA_AlCgA|FwG`U}@bFAvWWnBCtAVnBDlCvAjKjB`FbBpBlMdJhBz@PNJl@CpBcA`Fa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJqApBoE|FgClCgCdBwEtBgCr@mBZkBL{JlA}DBgCZ}D?gCZcaA?gCZ}O?kBXgCDqATgCDiHt@aJ@aD`@s@\\QTKr@?fLKx@iCdEs@dEgC|Fi@v@}InJaBhDWtAeAnBWtAEnBUtAEfDo@pBEnJ{@dE[v@sDzDeIrEiHnHgC~@gCdCsFdEkB~@qAbAaDpAcD`C}DhBoA^yP@w@LWPQXWrAw@rAWtA_FxGs@tAWrAcBhDcN|NmBjC}ChDkFjKaA`F?dMXjCAlCo@lCE`Fo@dEElCq@nBEtAWrA]v@eJvJgRGu@Lk@j@cBhDqCdEYv@o@`Fi@t@aJ|EoG`CwC~Cq@nByBhD{JnImBdAkB|AsFxCkBbBcDpB}DlBwEpA}CrCGPDTlCvGjE`FPZJx@AnBi@lCwAjKCrITnB]`FaAbEiD~Cu@JwEBgC`AcDzCeD~EmAp@}DHgCZwE[kBZs@^}A`E{@tA{EzNQpB{B`FDpB~@jCFx@AdEa@rAk@t@mBvAeIpIsFxEiHjD}D~@u@ZsFdE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.843
+ },
+ "pp18-old-head-post-office-shambuvanipalem|1688020732876 1688020484132 229193 243798 235037 1676128272864 223318 226202 8351 232186 240929 1477289406496 226175": {
+  "cover": 0.971,
+  "from": "a trip's 10 fixes",
+  "line": "{mukBq|r{NVw@LaF~AiD@{GJw@|KcMvEoJjC_GlAgDt@eEb@eEBi[^iDh@oB|@iLXk@r@KnA?lBXfC@jBXpA@jBWfCEjMqAlM?lMvApLhBjB?bD{@jBmAjBmC~CgDpBiDzD}DbOaG|DoAt@IvEHlBp@jBlBz@rAfA|F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrP`ClCrApBdInIpLtI`DhD~CdEjApBt@nBbBfLr@lCp@tAhBdBfCpApA^nRbCxP|CnADrFp@fCDlBXdC@pATfCDpATlGLpAp@xCdDZv@n@~FbAfAbDz@`D`@tQxA|D`At@j@fAtAfC`FrDrIl@v@dp@fr@zJtPhHvHdI|GxEtEbIlCpAPfCt@`DrA`JtE|DrArFbDrFvBt@VnGjAhHhCt@^lBzA`DhA`DdBbDhApAt@`DfC`DdDxE`EpAt@`DpAvVlHdItCdIbCzJbEjBlA",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.821
+ },
+ "pp18-pothinamallayyapalem-r-k-beach|12361 226175 229132 1477289406496 240929 232186 8351 226202 223318 1534913708330 235037 243798 229193": {
+  "cover": 0.993,
+  "from": "a trip's 20 fixes, ends from other trips",
+  "line": "{w~jB}}j{N]SaIyAyEG_JmAgCKoGqByPgGwEiAiN_FsFoCsFkFaDwAqLeEoA_AYw@Dw@pBwHQw@iBcBiHqCuKcC}DwAyEsCkBy@mBu@aDq@aDqCqAUeIuCaDo@sFiBuF{FeHgG}@gBoDaFqI{NyJkKsFiEyEuEu@[aDg@i@]Ks@CiDYw@gMaN{C}FyC{GyC_DqAa@oGi@aDgAgCEqAUkBEgC[aDkA{@}@{@_Gs@sA}BcCmBw@sFIkBYgCEqAUaDEqAUiHa@oGw@kMgC_PaBoA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCyEcFsAoB{CiDgIcMcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQ}@aFwCeDgCmAu@IwEHoGnBwKdE_D~CcEzGyDdE}DrCaDl@qA?aUaDkBGkBWsL?kBVgCFsFp@gCDkBVaD[cDAkBYiBJYj@}@hLi@jC_@hDClZc@dEYnBoA`FiC~FyAjC_AlC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
+ },
+ "pp18-pothinamallayyapalem-r-k-beach|12361 229132 240929 232186 8351 226202 223318 1534913708330 235037 243798 229193": {
+  "cover": 0.979,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCuKcC}DwAoGqDcDqAaDq@aDwBoGmC}Ds@iBZMOUgAqEaBuF{F}DiDsAoBqDeE}EwHsBeEqQmRgCqB}D{Du@[kEq@Kk@CiDYw@aCmCsAqBqF}FaAoBwAqB_@sA{BcFyC_DqAa@oGi@mGcBsFKoGaBm@e@Ys@g@cFYw@_D_DmBw@mGMqAUgCEaDq@gCEkBYcD?}D]kBk@gCSeI}AmG}@mBE}Dc@oA]}DmBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCsF_GsAoBaCmCgIcMcDgDqAq@eCe@kH?u@GgC{@gBcBkDwHg@qB}AqQ}@aFk@w@eCcCgC_A}DAu@HoGnBwKdE_D~CcEzGyDdE}DrCaDl@qA?aUaDkBGkBWsL?kBVgCFsFp@gCDkBVaD[cDAkBYiBJYj@}@hLi@jC_@hDClZc@dEYnBoA`FiC~FyAjC_AlC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.991
+ },
+ "pp18-pothinamallayyapalem-r-k-beach|229193 243798 235037 1534913708330 223318 226202 8351 232186 240929 229132 12361": {
+  "cover": 0.988,
+  "from": "a trip's 19 fixes, ends from other trips",
+  "line": "oytkB_gt{NTsAfBiD`EoJlA}Fb@eEBi[^iDh@oB|@iLXk@r@KnA?lBXfC@jBXpA@jBWfCEjMqAlM?lMvAfCj@hH|@jB?bD{@jBmAjBmC~CgDpBiDzD}DbOaG|DoAt@I|D@nAXv@^jBlBz@rAfA|F|AtPZtAlAhDhBhDlAhA`DtAt@FjH?dCd@pAp@fCjCxKrP`ClCrApBpL~LjB~@xEdD`DhD~CdEjApBt@nBbBfLr@lCp@tAhBdBfCpApA^nRbC|OtCfCRjBj@xE@jBXfCBjBVfCDjBXrFHpAp@xCdDZv@n@~FbAfA|D`AjHv@dCJlB~@nA\\fCL|Dd@lAfAjAnBtDrInAlCl@v@dp@fr@zJtPhHvH`JvH`DdDpAp@lGpBpAPfCt@`DrA`JtE|DrArFbDrFvBt@VnGjAdIvCnATfCnBV?b@g@bAiDPuAnAgDhAqAnAk@h@k@hFeMlAiAt@_@dI}Cp@m@Zw@Iy@q@sAkSi[cK{N_AmC",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.982
+ },
  "pp20-old-head-post-office-pothinamallayyapalem|226175 1477289406496 240929 232186 8351 226202 223318 1534913708330 235037 243798 229193": {
-  "from": "bus trip PP20_15_MADHURA WADA",
-  "line": "ad_kBkdk{Nr@|AbATAF@GcAUwCBcFc@qA[{BYcCKyVwI_G}AgNyEsGeD_FyEmAq@gT_IvCkLgAqB_@W_KuDkGiAoFkBqAk@cEkC}CkAuCw@URSCK_@kDyB}EyB_Cc@qH{BqAWaLmKsBkBeAs@aBaBaD}EyHmNeCuCyJ{J{HoHq@U{@Ak@UaBMSIAwEmHyHiEaFaCyE{EwKg@s@q@k@g@WiCo@mZyCwBi@m@[MWo@sGSeAUg@o@_As@k@qAq@s@KoGSyN}@}NqAgPwCmRwBqBg@}A{@mAeAcAyAg@kAe@uBiBsLs@uBk@cAiGaIaBuAeImFsCmC}NaQsL{QsAmAgAe@yA]{BG}E@{AQoAa@mAu@cAgAwCoGg@oB_CsU[kBqAeCeA_AwAs@q@QaBQ_B@wAVsTdImBdBwDbH{FlGgBpAeCv@kCJmEg@aOyBaGa@uIJwNrAgGXcEIuJq@oAlNi@pBQbCExJHfJItCUjCk@xDy@rDqJvSSBCWNCf@aA",
-  "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+  "cover": 0.951,
+  "from": "a trip's 29 fixes, ends from other trips",
+  "line": "qd_kBoak{NcDC_JmAmBEkBa@wV}IwEiAiN_FsFoCsFkFaDwAmMyEs@k@Yw@Dw@pBwHQw@iBcBiHqCuKcC}DwAoGqDsFqBqAq@qAYoA}@yEsBgCu@qAQaDeAqAq@oAOu@[uF{FeCoByEaFsD_GaGkKqQmRkBwAyEuEu@[kEq@Kk@CmCYw@_IsI{@oBaBqB_H}NyC_Du@[mBUkBeA}D]gCCkBWgCCgC[aDkAm@e@Ys@g@cFYw@_D_DmBw@sFIkBYgCEqAUaDEoGq@kBE}Dq@qAEqLaC{JcAaDs@qAEwEuBeCaDq@sAoAaFQqBu@eEaC}FkGwGaDgCyEyCgCiCkBkCyEcFkBkCcCmCgIcMcDgDqAq@eCe@kH?u@GgCy@gBeBkDwHg@qB}AqQ}@aFwCeDgCmAu@IwEHqAZeIxCqAp@}DlA_D~CcEzGyDdE}DrCaDl@qA?aUaDkBGkBWsL?kBVgCFsFp@gCDkBVaD[cDAkBYiBJYj@}@hLi@jC_@hDClZc@dEYnBoA`FiC~FyAjC_AlC",
+  "over_osm": true,
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 1.0
  },
  "pp20-old-head-post-office-pothinamallayyapalem|229193 243798 235037 1534913708330 223318 226202 8351 232186 240929 1477289406496 226175": {
   "from": "bus trip PP12_2_MADHURA WADA",
   "line": "mytkB_gt{Nk@pAW??SNCh@cAlH{Ol@sBhA_H\\cG?}VRcCd@qBJ{@`AwMtKt@xDFfEW`K_AtKSlB@fF\\lSvCzAJ~ACvAStAi@~AmAxFmGvD}Gd@k@rAaAtPsGrDcAdCK|ANx@R|At@t@p@p@~@l@nA`@xB|BnUj@nBtCnGb@h@x@l@tB~@zANbH@v@F~Bj@dAl@x@v@tL`RzN|PrCnClHxEvBfBvFbH|@zAr@rB|B`OnAvC|AdB~BrAxA`@|QzBhKlBtEr@pHt@fTpArGVv@JhAb@vAhA\\h@d@rAVtBN|BNp@Xn@b@ThBb@vXlCnCh@tAj@`Az@`@p@lE|J|BpEp@dAfN`OdArAP`@vC`CvM`NzGtGtDpF|E`J~CxEvLzKDGrF`Fh@P{Bnr@a@nHAbATlBjBrH@f@~HfZr@zBV^l@HfAU`RiFLMTBHPrChBdAaFr@oA`@[bAWfFs@fMmCt@?dDXfGhA~@_@f@E|FPnCRtEd@~WjDd@gAnD{LhFvAtClAhAnAz@rAf@]vKpEzAwCnE`BhBz@j@vApGrAJUtBYQlAaKqBq@@",
   "source": "collected GPS, map-matched to OpenStreetMap by Valhalla"
+ },
+ "sk31-r-k-beach-simhachalam-depot|12361 229132 240929 232186 8351 226202 229192 238054 235097 235043 226112 13801 229252 229249": {
+  "cover": 0.985,
+  "from": "the timetable's points",
+  "line": "awbkBc{p{NhFjKfAjC|@tAVv@rApBjAhDbKzNjSh[z@nBIx@cAhAcDhAwErBcBfBsEfLw@rAUlC}@lCeAdEy@lBk@Vw@OeCiAmBwAiHqCuKcC}DwAoGqDcDqAaDq@aDwBoGmC}Ds@iBZMOUgAqEaBuF{F}DiDsAoB{CiDsFsIy@oBqAqByPqQgCqBkBoBkBmC{JkKkBmCyEaFqD}F_@sA{BcFyC_DqAa@oGi@mGcBsFKoGaBm@e@Ys@g@cFYw@_D_DmBw@sFIkBYgCEaDq@gCEkBYyEHkBh@u@b@qApAoE~FmAnBWtAy@rAUpBaFpQQnBeEzVg@|F{@zGi@lCaAfLaFrXa@hDAfLYpBAfDWpBElCi@jCItAr@|F@dEZlC@hDhBzNApBa@hDsQjb@oNf[_@tA{B`FkAnB{BlCmD|FaClCwD|Fk@tA_ArAeG`N_ArAyC|FuBlCgAlCuChDsBhDmGpIwChDcApBy@hDs@nBmBdEyCfDsFnD_ChCoAhDI`FVnBDpB`@lCrAdEvAnBbApBbAhD^fDDlCh@pBJlCn@dEBjCJt@PTbCjAbDnBjB|AbOfJ`D~CpAnBf@pBdBdE\\v@~@`A|@fBz@lC~@nB~@rI^vHpAfL~ArIxBdTz@|FbCvHnBdEpExGbBjBz@xAzJnJ|D~CbDfBjB|A`DpBvK`GjBt@~OzDXP",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.915
+ },
+ "v027-gavaravaram-waltair-depot|243892 235099 12361 229132 240929 1477289406496 223269 229246 223273 240931 243845 23396 9851 4501 243768 223272 243721 11701 226083 243766 235039 231856 232191 243551": {
+  "cover": 0.952,
+  "from": "a trip's 38 fixes, ends from other trips",
+  "line": "{|ekBywt{NP^TlBx@tADZm@nBFj@v_@nIvEtEjBlCxE~ExEbBjGxDxAjCz@hDpC|F`AhDjEfLt@lCpAlC`AhDxKjZjDzGfAjC|@tAVv@rApBjAhDbKzNnT`]Vv@?\\IZi@r@u@d@gCx@wErBcBfBsEfLw@rAUlC}@lCm@jCaAlCKv@^n@xEhBpAt@lGlGbDvBfC~BvEpBvK~CvDtAJl@OlC_E~Mi@j@qAH}UcDoAEqAUgCAkBY}DQkBb@mBdAwEvAsFxB{JpCu@b@mBlBi@x@Wv@i@f@[?k@g@cB_Fm@g@kBaAu@?cOnEgC`@u@Ii@k@aCuHk@i@[A}O|EcDpAk@^gEtEaDlBwVzHmAx@OZBv@rFfTz@dEEhDuBxGIv@Hx@~AdE\\jCGx@yB`FoFtPkBpIgCxOm@`F}Fd\\aB~MyGzV}BfLuBrIc@`FAdEmA`N?|F[lC?hDWnBClCWpBAjCWpBClCWnBEpBgDvWoBtHsApBUhD}@dEa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIgBxG{EnJaHnJyEvEmGpCgCr@gCb@kBCcDt@}D`@}DBgCZ}D?gCZ_bA?eCZcO?kBXgCDqATgCDiHt@aJ@uKzAeTpDsFn@yE`Aa|@rNwKxBwEn@kBd@oc@jHoRrDyEn@cZhFeTrCgCDqATkBFwEp@mBDcOrCoAZi@ZCn@xAdElBxGjBvHfA|F~@lC`D~MxEvW^lCJnB~@dEl@dE|@hDbDtPCv@Yx@?ZrBlC\\v@l@lCJjCb@lCdApB|BnJ`@jCJzGd@nBp@tARjC\\tAdBlCHZOnBHtAZv@bAvABhCJn@rA|ANlCd@rA?v@cCbF_D`F{@|Fi@t@aJ|EoG`CwC~Cq@nByBhDsF~EaJrGsFxCkBbBcDpB}DlBgCt@u@j@i@v@MlCg@rAAx@hAjCvDdEPZJx@AnBi@lCwAjKCrITnBQtAEnB{@dE[n@yChCu@JwEBgC`AcDzCeD~EmAp@}DHgCZwE[kBZs@^}A`E{@tA{EzNQpB{B`FDpB~@jCb@hDIv@u@pBk@t@mBvAeIpIsFxEiHjD}D~@u@ZsFdE",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.873
+ },
+ "zh11-simhachalam-zp-by-coffice|232190 240929 232186 243843 240985 6541 1480057591984 9851 4501 229252 13801": {
+  "cover": 1.0,
+  "from": "a trip's 21 fixes, ends from other trips",
+  "line": "aabkBmtn{NpA`AfCtAl@l@nAhDTtAx@rADZwAdEcDvHw@rAUlCwDbMAZ^n@xEhBt@j@\\x@]v@_JtH}DfEw@\\YGm@s@iEuH}BsBi@kCeBkCs@o@}DsAsF_A_PoBaDCu@KsA{A}IwEyEoEkBw@}Da@yECeC[gC?oGu@aDAmBYgCEkBYgCAkBYgCAkBYcDCaDk@u@BWP]t@c@lCaCtHiBlCwElDqAnAm@x@oAjCa@pBCdEZlC@jC`@hDjBvHpCrI?rALv@|AdEzBvHrAlCdKzNnAhDpA`Fz@vHB~MIx@yA|FwAvHAtH[lC?lR[pBsB`FeKpQwIlRkBhDaFtHqG`NsKvf@QtA_AlCgA|FwG`U[pBKlCWnB?bU[lCVnBDlCvAjKjB`FbBpBlMdJzBjAJl@?tAgA|Fa@dEClCWnBAlCWnBClCWpBEnB{@vHqArIoA`Fu@nB}DvHaHnJcDdDaDlByElB}Dv@oAFyE_BwEqEqAu@gN}EiN_D}DuAeCsAqAaA}DgB}DuCoG}DwE{D_DiD_FyGaCmCeBmCgCeEgCuHqBeM}AuPyAuHwAgLEqBWqBAoBQuAVw@y@w@",
+  "source": "collected GPS (fit_route_lines.py)",
+  "support": 0.924
  }
 }

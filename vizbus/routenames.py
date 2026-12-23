@@ -28,6 +28,7 @@ buses were seen driving, map-matched to OpenStreetMap (route_lines.json, fit_rou
 else a line through the timetable's stops.
 """
 import json
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from . import config, shapes
@@ -140,9 +141,22 @@ def _osm_for(cands, outbound):
     return cands[0], True
 
 
+def _traced_for(traced, route_id, ids):
+    """The traced line of a direction: the one with the same stops, else (which stops are stored varies a
+    little from build to build) the one sharing at least 80% of them in the same order."""
+    if line_key(route_id, ids) in traced:
+        return traced[line_key(route_id, ids)]
+    best = (0.8, None)
+    for key, v in traced.items():
+        rid, _, other = key.partition("|")
+        if rid == route_id:
+            best = max(best, (SequenceMatcher(None, ids, other.split(), False).ratio(), v), key=lambda b: b[0])
+    return best[1]
+
+
 def apply_lines(conn, osm_path=None, traced_path=None):
     """Draw each route direction from OpenStreetMap where OSM has the route, else from the roads
-    its buses were seen driving, else keep the timetable line. Records each line's source in
+    its buses were seen driving (first, where OSM's line does not fit them), else keep the timetable line. Records each line's source in
     meta 'line_sources'. Returns {source: number of lines}."""
     osm = osm_lines(osm_path)
     tp = Path(traced_path or config.ROUTE_LINES_PATH)
@@ -153,16 +167,17 @@ def apply_lines(conn, osm_path=None, traced_path=None):
         ids = (stop_ids or "").split()
         code = PUBLIC.get(rid, (None,))[0]
         runs = src = None
-        if code in osm and ids:
+        mine = _traced_for(traced, rid, ids)
+        if code in osm and ids and not (mine and mine.get("over_osm")):   # over_osm: OSM's line misses its buses
             (rel, r, oruns, _), rev = _osm_for(osm[code], OHPO.lower() in (names.get(ids[0]) or "").lower())
             if rev:
                 oruns = [run[::-1] for run in oruns[::-1]]
             runs = oruns
             src = {"source": "osm", "relation": int(rel), "name": r.get("name"), "reversed": rev,
                    "pieces": len(oruns)}
-        elif line_key(rid, ids) in traced:
-            runs = [shapes.decode(traced[line_key(rid, ids)]["line"])]
-            src = {"source": "bus", "detail": traced[line_key(rid, ids)].get("from")}
+        elif mine:
+            runs = [shapes.decode(mine["line"])]
+            src = {"source": "bus", "detail": mine.get("from")}
         if runs:
             runs = [c for run in runs for c in shapes.clip(run, config.VIZAG_BBOX)]
             rows.append((" ".join(shapes.encode(r) for r in runs), sid))
