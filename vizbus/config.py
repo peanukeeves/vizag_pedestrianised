@@ -57,6 +57,18 @@ CORRIDOR_AXIS_NAMES = ("Poorna Market", "Old Post Office")  # direction is told 
 CORRIDOR_BUFFER_M = 45       # how far from the road centre line counts as "on it"
 TERMINUS_RADIUS_M = 150       # fixes this close to a trip's first/last stop are layovers
 
+# Parked buses (vizbus/parking.py): a bus that stays within PARKED_RADIUS_M of one spot for
+# PARKED_AFTER_S is parked, not in traffic, and its readings there are left out of the stress figures.
+PARKED_RADIUS_M = 60          # GPS drift of a standing bus stays inside this
+PARKED_AFTER_S = 600          # 60 m in 10 minutes is 0.4 km/h: slower than any jam creeps
+PARKED_MAX_GAP_S = 900        # a longer silence ends the stay (nobody knows where the bus was)
+# Bus yards where any reading counts as parked: (name, lat, lon, radius in metres). Chosen because at least
+# 80% of the readings inside are below 5 km/h: buses stand there and do not drive through. The bay is where buses
+# wait at Old Head Post Office, about 225 m from the stop, so beyond TERMINUS_RADIUS_M and off the corridor road.
+# (Simhachalam bus station fails the test, 44%: buses pass through it, so only the 10-minute rule applies there.)
+LAYOVER_PLACES = [("Old Head Post Office bus bay", 17.69369, 83.29216, 80),
+                  ("Waltair Depot", 17.73057, 83.34235, 80)]
+
 # Spatial heat grid cell size in degrees (~66 m north-south at this latitude).
 GRID_DEG = 0.0006
 

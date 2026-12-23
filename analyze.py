@@ -50,7 +50,7 @@ def main():
     print(f"{'':>3} {'stress':>6} {'speed':>7} {'crawl':>6} {'delay':>7} {'fixes':>6} {'trips':>5}  group")
     for i, r in enumerate(gh["rows"][:a.top], 1):
         s = r["total"]
-        flag = "" if s["enough"] else "  (few fixes)"
+        flag = "" if s["enough"] else "  (fewer than 3 readings)"
         print(f"{i:>3} {fmt(s['stress']):>6} {fmt(s['speed'], ' km/h'):>7} {fmt(s['crawl'], '%'):>6} "
               f"{fmt(s['delay'], ' min'):>7} {s['fixes']:>6} {s['buses']:>5}  {r['label']}{flag}")
 

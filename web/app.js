@@ -96,6 +96,10 @@ function badge(code, tag = 'b') {
   return b;
 }
 
+// Every figure resting on fewer than 3 readings says so in words; heat cells, too small for words, are hatched.
+const THIN = 'fewer than 3 readings';
+const thinNote = () => el('small', 'few', THIN);
+
 function legend(box, m, edges, opts = {}) {
   box.replaceChildren();
   const ramp = RAMP[opts.ramp || M[m].ramp][opts.mode || (isDark() ? 'dark' : 'light')];
@@ -107,7 +111,7 @@ function legend(box, m, edges, opts = {}) {
     const txt = i === 0 ? `under ${edges[0]}${u}` : i === n ? `${edges[n - 1]}${u} or more` : `${edges[i - 1]}–${edges[i]}${u}`;
     const sw = el('span', 'sw'); const sq = el('i', opts.dot ? 'dot' : null); sq.style.background = c; sw.append(sq, txt); box.append(sw);
   });
-  if (opts.hatch !== false) { const sw = el('span', 'sw'); sw.append(el('i', 'hatch'), 'fewer than 3 fixes'); box.append(sw); }
+  if (opts.hatch !== false) { const sw = el('span', 'sw'); sw.append(el('i', 'hatch'), THIN); box.append(sw); }
   if (opts.extra) opts.extra.forEach(([cls, style, t]) => { const sw = el('span', 'sw'); const i = el('i', cls); Object.assign(i.style, style); sw.append(i, t); box.append(sw); });
 }
 
@@ -151,7 +155,7 @@ function tipLines(m, s, title, sub) {
   out.push(el('div', null, title)); if (sub) out.push(el('div', 'm', sub));
   const rows = [['Stress', s.stress, ''], ['Median speed', s.speed, ' km/h'], ['Crawling', s.crawl, '%'], ['Median delay', s.delay, ' min'], ['Fixes', s.fixes, ''], ['Bus trips', s.buses, '']];
   for (const [k, val, u] of rows) { if (val === undefined) continue; const r = el('div', 'r'); r.append(el('span', 'm', k), el('span', null, val == null ? '–' : val + u)); out.push(r); }
-  if (s.enough === false) out.push(el('div', 'm', 'Too few fixes to rely on'));
+  if (s.enough === false) out.push(el('div', 'm', `Based on ${THIN}: do not rely on it`));
   return out;
 }
 
@@ -178,6 +182,7 @@ function renderMatrix(box, rows, opt) {
     }
     const t = el('div', 'tot', r.totText ?? fmt(m, r.total && (m === 'buses' ? r.total.buses : r.total[m])));
     if (r.totSub) t.append(el('small', null, r.totSub));
+    if (r.total?.enough === false) t.append(thinNote());
     box.append(t);
   });
   box.onpointermove = ev => {
@@ -207,6 +212,7 @@ function tableView(tbl, rows, firstHead) {
     const row = el('tr');
     [r.title + (r.sub ? ' · ' + r.sub : ''), s.stress, s.speed, s.crawl, s.delay, s.fixes, s.buses, worst ? `${pad(worst[0])}:00 (${worst[1].stress})` : '–']
       .forEach((v, i) => row.append(el('td', i ? 'num' : null, v == null ? '–' : String(v))));
+    if (s.enough === false) row.cells[1].append(thinNote());
     tb.append(row);
   }
   tbl.append(tb);
@@ -390,6 +396,7 @@ async function loadCoverage() {
   try {
     const c = await getJSON('/api/coverage');
     state.coverage = c;
+    if (c.parking) Object.assign(PARK, c.parking);
     $('#k-data').textContent = short(c.fixes || 0);
     const st = $('#status');
     if (!c.fixes) st.textContent = 'No data collected yet: start collector.py. The live map and the 7-day baseline work without it.';
@@ -454,7 +461,7 @@ function mapLegend() {
       const e = M.stress.edges, n = e.length;
       RAMP.heat.light.forEach((c, i) => { const sw = el('span', 'sw'), b = el('i', 'bar'); b.style.background = c;
         sw.append(b, i === 0 ? `under ${e[0]}` : i === n ? `${e[n - 1]} or more` : `${e[i - 1]}–${e[i]}`); row.append(sw); });
-      const thin = el('span', 'sw'), ti = el('i', 'bar'); Object.assign(ti.style, { background: RAMP.heat.light[2], opacity: .45 }); thin.append(ti, 'fewer than 3 readings');
+      const thin = el('span', 'sw'), ti = el('i', 'bar'); Object.assign(ti.style, { background: RAMP.heat.light[2], opacity: .45 }); thin.append(ti, THIN);
       const none = el('span', 'sw'), ni = el('i', 'bar'); ni.style.background = MAP_AXIS; none.append(ni, 'no live readings');
       row.append(thin, none);
     } else {
@@ -509,7 +516,27 @@ function stressOf(fixes, ff) {
     delay: dmed == null ? null : Math.round(dmed * 10) / 10, enough: sp.length >= MIN_N,
     stress: ws ? Math.round(100 * Object.entries(parts).reduce((a, [k, v]) => a + SW[k] * v, 0) / ws) : null };
 }
-const metres = (a, b) => { const k = Math.cos(a[0] * Math.PI / 180); return Math.hypot((a[1] - b[1]) * 111320 * k, (a[0] - b[0]) * 110540); };
+// --- parked buses: begin (the same rule as vizbus/parking.py; tests/test_parking.py runs both on the same tracks) ---
+// A reading is left out as parked when it is in a known bus yard, or when it touches a stay of 10 minutes or more
+// within 60 m of one spot. The settings come with the published data (coverage.parking); these are the defaults.
+const PARK = { radius_m: 60, after_s: 600, max_gap_s: 900, layovers: [['Old Head Post Office bus bay', 17.69369, 83.29216, 80], ['Waltair Depot', 17.73057, 83.34235, 80]], open_stays: [] };
+const metres = (a, b) => { const r = Math.PI / 180, s = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 2 * 6371008.8 * Math.asin(Math.min(1, Math.sqrt(s))); };
+// Give a bus's new fix its stay. prev is its last known fix, {t, at, stay}. A stay grows as fixes join it, so once it
+// reaches 10 minutes, the readings already taken from it stop counting too.
+function placeFix(f, prev, park = PARK) {
+  const joined = prev && f.t - prev.t <= park.max_gap_s;
+  if (joined && metres(prev.stay.at, f.at) <= park.radius_m) { f.stay = prev.stay; f.stay.last = f.t; }
+  else { f.stay = { at: f.at, since: f.t, last: f.t }; if (joined) f.left = prev.stay; }   // its speed spans time in the stay it left
+  return f;
+}
+// First sight of a bus in this tab: has the collector already seen a bus of this route standing here?
+function openStay(f, park = PARK) {
+  const s = (park.open_stays || []).find(o => o.route === f.code && f.t >= o.last && f.t - o.last <= park.max_gap_s && metres([o.lat, o.lon], f.at) <= park.radius_m);
+  return s ? { t: s.last, at: [s.lat, s.lon], stay: { at: [s.lat, s.lon], since: s.since, last: s.last } } : null;
+}
+const longStay = (s, park = PARK) => !!s && s.last - s.since >= park.after_s;
+const isParked = (f, park = PARK) => longStay(f.stay, park) || longStay(f.left, park) || (park.layovers || []).some(p => metres([p[1], p[2]], f.at) <= p[3]);
+// --- parked buses: end ---
 
 // Fixes seen in this tab for the last 15 minutes, kept per (anonymous) bus only so a reading is not counted twice.
 const hist = new Map();
@@ -518,7 +545,10 @@ function remember(buses) {
   for (const b of buses) {
     if (!b.fix) continue;
     const k = b.k, h = hist.get(k) || [];
-    if (!h.length || b.fix > h[h.length - 1].t) h.push({ t: b.fix, code: b.route || NO_ROUTE, speed: b.speed, delay: b.delay_min, inC: b.in_corridor, at: [b.lat, b.lon] });
+    if (!h.length || b.fix > h[h.length - 1].t) {
+      const f = { t: b.fix, code: b.route || NO_ROUTE, speed: b.speed, delay: b.delay_min, inC: b.in_corridor, at: [b.lat, b.lon] };
+      h.push(placeFix(f, h[h.length - 1] || openStay(f)));
+    }
     hist.set(k, h);
   }
   for (const [k, h] of hist) { while (h.length && h[0].t < newest - LIVE_WINDOW_S) h.shift(); if (!h.length) hist.delete(k); }
@@ -560,11 +590,13 @@ function buildLiveRoutes() {
     if (!b.fix || b.fix < newest - LIVE_WINDOW_S || !by.has(b.route)) continue;   // quiet for 15 minutes: not running now
     const g = by.get(b.route); g.buses.push(b); if (b.in_corridor) g.inC++;
   }
+  const nowParked = b => { const h = hist.get(b.k); return !!h?.length && isParked({ ...h[h.length - 1], left: null }); };
   const fixesBy = new Map();
   for (const h of hist.values()) for (const f of h) { if (!fixesBy.has(f.code)) fixesBy.set(f.code, []); fixesBy.get(f.code).push(f); }
   for (const g of by.values()) {
     const ends = routeEnds(g.code);
-    const fx = (fixesBy.get(g.code) || []).filter(f => !ends.some(e => metres(f.at, e) <= TERM_M));
+    const fx = (fixesBy.get(g.code) || []).filter(f => !isParked(f) && !ends.some(e => metres(f.at, e) <= TERM_M));
+    g.parked = g.buses.filter(nowParked).length;
     g.live = stressOf(fx, ff);
     g.liveCorr = stressOf(fx.filter(f => f.inC), ff);
     g.info = routeInfo(g.code, g.buses.find(b => b.route_name));
@@ -575,19 +607,20 @@ function buildLiveRoutes() {
   state.liveByCode = by;
   // Each section's live stress pools the readings of all its routes' buses.
   state.liveBySec = new Map(SECTIONS.map(sec => {
-    const fx = sec.codes.flatMap(c => { const ends = routeEnds(c); return (fixesBy.get(c) || []).filter(f => !ends.some(e => metres(f.at, e) <= TERM_M)); });
+    const fx = sec.codes.flatMap(c => { const ends = routeEnds(c); return (fixesBy.get(c) || []).filter(f => !isParked(f) && !ends.some(e => metres(f.at, e) <= TERM_M)); });
     const gs = sec.codes.map(c => by.get(c)).filter(Boolean);
     return [sec.id, { live: stressOf(fx, ff), running: gs.filter(g => g.buses.length).length, buses: gs.reduce((a, g) => a + g.buses.length, 0) }];
   }));
 }
 
-// A stress figure with its red swatch; hatched when it rests on fewer than 3 readings.
+// A stress figure with its red swatch; hatched and labelled when it rests on fewer than 3 readings.
 function stressChip(s, opts = {}) {
   const w = el('span', 'sx');
   if (!s || s.stress == null) { w.append(el('span', 'm', opts.none || 'no speed yet')); return w; }
   const i = el('i'); i.style.background = colorOf('stress', s.stress, M.stress.edges); if (!s.enough) i.classList.add('thin');
   w.append(i, el('b', null, String(s.stress)));
-  if (opts.parts) w.append(el('span', 'm', ` ${s.speed ?? '–'} km/h median · ${s.crawl ?? '–'}% crawling${s.delay != null ? ` · ${s.delay} min late` : ''} · ${s.n} reading${s.n === 1 ? '' : 's'}${s.enough ? '' : ', too few to rely on'}`));
+  if (opts.parts) w.append(el('span', 'm', ` ${s.speed ?? '–'} km/h median · ${s.crawl ?? '–'}% crawling${s.delay != null ? ` · ${s.delay} min late` : ''} · ${s.n} reading${s.n === 1 ? '' : 's'}`));
+  if (!s.enough) w.append(thinNote());
   w.title = `Live stress ${s.stress}: from ${s.n} speed reading(s) over the last 15 minutes`;
   return w;
 }
@@ -626,7 +659,8 @@ function renderLiveRoutes() {
     const c0 = el('td', 'rt'); c0.dataset.l = 'Route'; c0.append(badge(g.code, 'span'), routeLine(g));
     const c1 = el('td', 'num', String(g.buses.length)); c1.dataset.l = 'Buses';
     if (g.inC) c1.append(el('small', null, `${g.inC} in corridor`));
-    const c2 = el('td', 'num'); c2.dataset.l = 'Live stress'; c2.append(stressChip(g.live, { none: g.buses.length ? 'no speed yet' : 'not running' }));
+    if (g.parked) c1.append(el('small', null, `${g.parked} parked`));
+    const c2 = el('td', 'num'); c2.dataset.l = 'Live stress'; c2.append(stressChip(g.live, { none: g.buses.length ? (g.parked === g.buses.length ? 'parked' : 'no speed yet') : 'not running' }));
     tr.append(c0, c1, c2);
     const go = () => showRoute({ code: g.code }, { fit: true });
     tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
@@ -652,7 +686,7 @@ async function loadLive() {
     const stalled = !SNAP && d.buses.length && nowSec() - state.liveNewest > 600
       ? ` The newest GPS fix is ${ago(state.liveNewest)}: the bus feed itself has stalled, so these positions are old.` : '';
     $('#side-note').textContent = `${lr.filter(g => g.buses.length).length} of the ${lr.length} routes running now, ${nb} buses between them; feed ${ago(d.feed_ts)}.${stalled} ` +
-      'Live stress pools the last 15 minutes of readings from all of a route\'s buses (and, in each section heading, all of the section\'s); it firms up the longer this page is open. Most stressed first within each section. Click a route to show it.';
+      'Live stress pools the last 15 minutes of readings from all of a route\'s buses (and, in each section heading, all of the section\'s); parked buses are left out; it firms up the longer this page is open. Most stressed first within each section. Click a route to show it.';
   } catch (e) { $('#side-note').textContent = 'Live feed unavailable: ' + e.message; }
 }
 
@@ -665,7 +699,7 @@ async function loadRoads() {
       const p = f.properties;
       if (state.corridorSegs.has(p.id)) corr.push(p);
       L.geoJSON(f, { pane: 'roadPane', style: { color: mapColor('speed', p.speed_kmph_now, M.speed.edges), weight: 4, opacity: .9 } })
-        .bindTooltip(() => `${titleCase(p.from_stop)} → ${titleCase(p.to_stop)}: ${p.speed_kmph_now} km/h over the last hour (${p.buses_last_hour} buses); typical ${p.speed_kmph_typical ?? '–'} km/h`, { sticky: true })
+        .bindTooltip(() => `${titleCase(p.from_stop)} → ${titleCase(p.to_stop)}: ${p.speed_kmph_now} km/h over the last hour (${p.buses_last_hour} buses${p.buses_last_hour < 3 ? ', fewer than 3: do not rely on it' : ''}); typical ${p.speed_kmph_typical ?? '–'} km/h`, { sticky: true })
         .addTo(layers.roads);
     }
     if (corr.length) {
@@ -876,16 +910,16 @@ function routeCard() {
   row('Route', od);
   const sec = SECTION_OF.get(r.code);
   if (sec) { const sp = el('span', 'sect'); sp.style.setProperty('--sec', sec.color); sp.append(el('i', 'secsw'), sec.name); row('Section', sp); }
-  const nb = el('span'); nb.append(el('b', 'big', String(g.buses.length)), ` running now${g.inC ? `, ${g.inC} in the corridor` : ''}`);
+  const nb = el('span'); nb.append(el('b', 'big', String(g.buses.length)), ` running now${g.inC ? `, ${g.inC} in the corridor` : ''}${g.parked ? `, ${g.parked} parked (left out of the stress)` : ''}`);
   row('Buses', nb);
-  const sx = el('span', 'stk'); sx.append(stressChip(g.live, { parts: true, none: !state.live ? 'waiting for the live feed' : g.buses.length ? 'no speed readings from its buses yet' : 'no bus running on it now' }));
+  const sx = el('span', 'stk'); sx.append(stressChip(g.live, { parts: true, none: !state.live ? 'waiting for the live feed' : g.buses.length ? (g.parked === g.buses.length ? 'all its buses are parked' : 'no speed readings from its buses yet') : 'no bus running on it now' }));
   if (g.liveCorr?.n) { const c = el('span', 'm'); c.append('In the corridor: ', stressChip(g.liveCorr)); sx.append(c); }
   row('Live stress', sx);
   box.append(dl);
 
   const tot = state.routeTotals?.get(r.code);
   if (tot) {
-    const p = el('p', 'note'); p.append(`Collected so far in the corridor: stress ${tot.stress != null ? Math.round(tot.stress) : '–'} from ${tot.fixes.toLocaleString()} fixes, median ${tot.speed ?? '–'} km/h. `);
+    const p = el('p', 'note'); p.append(`Collected so far in the corridor: stress ${tot.stress != null ? Math.round(tot.stress) : '–'} from ${tot.fixes.toLocaleString()} fixes${tot.enough ? '' : ` (${THIN}: do not rely on it)`}, median ${tot.speed ?? '–'} km/h. `);
     const a = el('a', null, 'Day by day ↓'); a.href = '#days-sec'; p.append(a); box.append(p);
   }
   if (!list.length) { box.append(el('p', 'note', `No line is known for ${r.code}, so its route cannot be drawn.`)); return; }

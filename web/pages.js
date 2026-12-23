@@ -207,7 +207,10 @@
       const h = fixes.get(reg) || {};
       if (!h.last || t > h.last.t) { h.prev = h.last; h.last = { lat: v.pos.lat, lon: v.pos.lon, t }; fixes.set(reg, h); }
       const prev = h.prev && t - h.prev.t <= 900 ? h.prev : null;
-      const kmph = v.pos.spd != null ? Math.round(v.pos.spd * 36) / 10 : null;
+      // The feed gives 0 when it has no earlier fix to measure from. Count a 0 only if this tab has seen the bus here before.
+      const raw = v.pos.spd != null ? Math.round(v.pos.spd * 36) / 10 : null;
+      const still = prev && Math.hypot((prev.lat - v.pos.lat) * 110540, (prev.lon - v.pos.lon) * 111320 * Math.cos(v.pos.lat * Math.PI / 180)) <= 60;
+      const kmph = raw === 0 && !still ? null : raw;
       const inside = corridor.contains(v.pos.lat, v.pos.lon);
       const d = delays.map.get(id);
       // No registration, depot or trip id: the page works by route. 'k' only tells readings of different buses apart.
