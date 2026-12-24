@@ -441,10 +441,11 @@ function setTiles() {
     { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
 }
 setTiles();
-// Drawing order, bottom to top: heat grid, corridor, road speeds, route lines, the chosen route.
-for (const [name, z] of [['gridPane', 390], ['corPane', 391], ['roadPane', 392], ['haloPane', 394], ['routePane', 395], ['selHaloPane', 397], ['selPane', 398]]) map.createPane(name).style.zIndex = z;
+// Drawing order, bottom to top: boundaries, heat grid, corridor, road speeds, route lines, the chosen route.
+for (const [name, z] of [['seatPane', 386], ['wardPane', 387], ['limitPane', 388], ['pickPane', 389], ['gridPane', 390], ['corPane', 391], ['roadPane', 392], ['haloPane', 394], ['routePane', 395], ['selHaloPane', 397], ['selPane', 398]]) map.createPane(name).style.zIndex = z;
 const layers = { corridor: L.layerGroup().addTo(map), roads: L.layerGroup(), grid: L.layerGroup(), routes: L.layerGroup().addTo(map),
-  sel: L.layerGroup().addTo(map) };
+  sel: L.layerGroup().addTo(map),
+  limit: L.layerGroup(), wards: L.layerGroup(), seats: L.layerGroup(), picks: L.layerGroup().addTo(map) };
 
 const MAP_INK = '#131b26', MAP_BG = '#ffffff', MAP_AXIS = '#9aa1ab';
 
@@ -460,6 +461,100 @@ async function loadCorridor() {
       .bindTooltip(g.axis[k + '_name'], { permanent: true, direction: k === 'from' ? 'right' : 'left', offset: [k === 'from' ? 8 : -8, 0] }).addTo(layers.corridor);
   } catch (e) { /* corridor not set up yet */ }
 }
+
+// ---------- boundaries: the GVMC limit, its wards, the Assembly constituencies ----------
+// web/boundaries.json (built by make_boundaries.py) is fetched the first time any of it is asked for. Lines are in
+// the map's ink, told apart by weight, because the hues belong to the routes and the reds to stress.
+const BOUNDS_URL = window.PAGES || SNAP ? 'boundaries.json' : '/web/boundaries.json';
+const BOUND_STYLE = {
+  limit: { pane: 'limitPane', color: MAP_INK, weight: 4, opacity: .85, dashArray: '12 7', fill: false, interactive: false },
+  wards: { pane: 'wardPane', color: MAP_INK, weight: 1.2, opacity: .6, fillColor: MAP_INK, fillOpacity: 0 },
+  seats: { pane: 'seatPane', color: MAP_INK, weight: 2.8, opacity: .8, fillColor: MAP_INK, fillOpacity: 0 },
+};
+const PICK_STYLE = { pane: 'pickPane', color: MAP_INK, weight: 4, opacity: 1, fillColor: MAP_INK, fillOpacity: .13, interactive: false };
+const WARD_LABEL_ZOOM = 13;
+const picked = { wards: null, seats: null };      // the ward and the constituency picked, by number
+let boundsData = null, boundsWait = null;
+const seatName = no => boundsData.seats.features.find(f => f.properties.no === no).properties.name;
+// On the map "Visakhapatnam South" is just "South": the four city names would run into each other.
+const shortSeat = name => name.replace('Visakhapatnam ', '');
+const boundOf = (kind, no) => boundsData[kind].features.find(f => f.properties.no === no);
+const boundLabel = (f, cls, text) => { const s = el('span', null, text); return L.marker(f.properties.at, { interactive: false, keyboard: false, icon: L.divIcon({ className: cls, html: s, iconSize: [0, 0] }) }); };
+
+function loadBounds() {
+  return boundsWait ??= getJSON(BOUNDS_URL).then(d => {
+    boundsData = d;
+    L.geoJSON(d.limit, { style: BOUND_STYLE.limit, interactive: false }).addTo(layers.limit);
+    for (const [kind, tip] of [['wards', f => `Ward ${f.properties.no} · ${seatName(f.properties.seat)}`], ['seats', f => f.properties.name]]) {
+      L.geoJSON(d[kind], { style: BOUND_STYLE[kind], bubblingMouseEvents: false, onEachFeature: (f, l) => {
+        l.bindTooltip(tip(f), { sticky: true });
+        l.on('mouseover', () => l.setStyle({ fillOpacity: .07 })).on('mouseout', () => l.setStyle({ fillOpacity: 0 }));
+        l.on('click', () => pickBound(kind, picked[kind] === f.properties.no ? null : f.properties.no));
+      } }).addTo(layers[kind]);
+    }
+    for (const f of d.seats.features) boundLabel(f, 'seatname', shortSeat(f.properties.name)).addTo(layers.seats);
+    wardLabels();
+    fillBoundOptions();
+  }).catch(e => { boundsWait = null; throw e; });
+}
+function fillBoundOptions() {
+  const seats = boundsData.seats.features.map(f => f.properties);
+  $('#b-seat').replaceChildren(new Option('None picked', ''), ...seats.map(s => new Option(s.name, s.no)));
+  $('#b-ward').replaceChildren(new Option('None picked', ''), ...seats.map(s => {
+    const og = document.createElement('optgroup'); og.label = s.name; s.wards.forEach(n => og.append(new Option(`Ward ${n}`, n))); return og;
+  }));
+}
+// Ward numbers would run into each other when the whole city is in view, so they appear from zoom 13.
+const wardNos = L.layerGroup();
+function wardLabels() {
+  if (!boundsData) return;
+  if (!wardNos.getLayers().length) for (const f of boundsData.wards.features) boundLabel(f, 'wardno', f.properties.no).addTo(wardNos);
+  map.getZoom() >= WARD_LABEL_ZOOM ? layers.wards.addLayer(wardNos) : layers.wards.removeLayer(wardNos);
+}
+map.on('zoomend', wardLabels);
+
+function boundsFailed(e) {
+  const c = $('#area-card'); c.hidden = false; c.replaceChildren(el('p', 'note', `Could not load the boundaries (${e.message}). Tick the box again to retry.`));
+}
+// Show one ward or constituency (or none), whether or not its whole layer is ticked.
+async function pickBound(kind, no, opts = {}) {
+  try { await loadBounds(); } catch (e) { return boundsFailed(e); }
+  picked[kind] = no;
+  $('#b-ward').value = picked.wards ?? ''; $('#b-seat').value = picked.seats ?? '';
+  layers.picks.clearLayers();
+  for (const k of ['seats', 'wards']) if (picked[k] != null) {
+    const f = boundOf(k, picked[k]);
+    L.geoJSON(f, { style: PICK_STYLE, interactive: false }).addTo(layers.picks);
+    boundLabel(f, 'seatname', k === 'wards' ? `Ward ${f.properties.no}` : shortSeat(f.properties.name)).addTo(layers.picks);
+  }
+  if (opts.fit && no != null) map.fitBounds(L.geoJSON(boundOf(kind, no)).getBounds(), { padding: [30, 30] });
+  areaCard();
+}
+function areaCard() {
+  const box = $('#area-card'), rows = [];
+  for (const k of ['seats', 'wards']) if (picked[k] != null) {
+    const p = boundOf(k, picked[k]).properties, head = el('div', 'rc-head'), t = el('div', 'rc-title'), x = el('button', null, 'Clear');
+    t.append(el('b', null, k === 'wards' ? `Ward ${p.no}` : `${p.name} constituency`));
+    x.type = 'button'; x.setAttribute('aria-label', `Clear ${t.textContent}`); x.onclick = () => pickBound(k, null);
+    head.append(t, x);
+    rows.push(head, el('p', 'note', k === 'wards'
+      ? `One of the 98 wards used until 2026; today's 120 wards are numbered differently. In ${seatName(p.seat)} constituency, GVMC ${p.zone} zone. ${p.km2} km².`
+      : `${p.km2} km². GVMC wards (of the 98 used until 2026) in it: ${p.wards.join(', ')}.${{ 139: 1, 149: 1, 150: 1 }[p.no] ? ' It also reaches beyond the city limit.' : ''}`));
+  }
+  box.hidden = !rows.length; box.replaceChildren(...rows);
+}
+$('#b-ward').addEventListener('change', e => pickBound('wards', +e.target.value || null, { fit: true }));
+$('#b-seat').addEventListener('change', e => pickBound('seats', +e.target.value || null, { fit: true }));
+// The lists need the file; fetch it as soon as someone reaches for one.
+for (const id of ['#b-ward', '#b-seat']) for (const ev of ['pointerenter', 'focus']) $(id).addEventListener(ev, () => loadBounds().catch(() => {}), { once: true });
+for (const kind of ['limit', 'wards', 'seats']) $(`#l-${kind}`).addEventListener('change', async e => {
+  if (!e.target.checked) { layers[kind].remove(); mapLegend(); return; }
+  try { await loadBounds(); } catch (err) { e.target.checked = false; return boundsFailed(err); }
+  if (!e.target.checked) return;
+  layers[kind].addTo(map); areaCard(); mapLegend();
+  // At street level only a scrap of the city limit or of a constituency's edge is in view: show the city.
+  if (kind !== 'wards' && map.getZoom() > 12) map.fitBounds(L.geoJSON(boundsData.limit).getBounds(), { padding: [10, 10] });
+});
 
 // The map legend sits under the map: one row for the route lines, one for the roads, one for the heat grid when shown.
 function mapLegend() {
@@ -500,6 +595,15 @@ function mapLegend() {
     row.append(dash, st, el('span', null, 'Point at a line to see every route on that road; click a line or a route in the tables to show that route with all its stops.'));
     box.append(row);
     }
+  }
+  if (['limit', 'wards', 'seats'].some(k => map.hasLayer(layers[k]))) {
+    const row = el('div', 'legend'); row.append(el('span', null, 'Boundaries:'));
+    for (const [k, h, t] of [['limit', 4, 'city limit (GVMC)'], ['seats', 3, 'Assembly constituency'], ['wards', 1, 'ward, of the 98 used until 2026']]) if (map.hasLayer(layers[k])) {
+      const sw = el('span', 'sw'), b = el('i', 'bar'); b.style.height = h + 'px';
+      b.style.background = k === 'limit' ? 'repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px)' : 'currentColor'; sw.append(b, t); row.append(sw);
+    }
+    const a = el('a', null, 'Sources and limits'); a.href = '#about-bounds';
+    row.append(el('span', null, 'Click a ward or constituency to pick it, click again to clear.'), a); box.append(row);
   }
   if (map.hasLayer(layers.roads)) {
     const row = el('div', 'legend'); row.append(el('span', null, 'Road speed, last hour, darker = slower:')); speedSwatches(row, 'bar'); box.append(row);

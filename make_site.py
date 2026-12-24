@@ -39,7 +39,7 @@ def main():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     web = HERE / "web"
-    for f in ("style.css", "app.js", "pages.js"):
+    for f in ("style.css", "app.js", "pages.js", "boundaries.json"):
         shutil.copy(web / f, out / f)
     html = (web / "index.html").read_text(encoding="utf-8")
     html = html.replace('href="/web/style.css"', 'href="style.css"')

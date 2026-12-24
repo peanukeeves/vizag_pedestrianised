@@ -62,6 +62,7 @@ def main():
     web = HERE / "web"
     shutil.copy(web / "style.css", out / "style.css")
     shutil.copy(web / "app.js", out / "app.js")
+    shutil.copy(web / "boundaries.json", out / "boundaries.json")
     shutil.copy(HERE / "web" / "snapshot.js", out / "snapshot.js")
     cov = files["coverage"]
     html = (web / "index.html").read_text()
