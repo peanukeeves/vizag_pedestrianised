@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vizag route stress: the Old Post Office and Jagadamba routes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="title">
+      <h1>Route stress on the Old Post Office and Jagadamba bus routes</h1>
+      <p id="status" class="status">Loading…</p>
+      <p id="upstream" class="alert" role="status" hidden></p>
+      <p id="stalls" class="status gaps" hidden></p>
+    </div>
+    <div class="kpis" id="kpis">
+      <div class="kpi" title="Of the Old Head Post Office and Jagadamba routes, how many have a bus running right now"><span class="k-lab">Routes running now</span><span class="k-val" id="k-routes">–</span></div>
+      <div class="kpi" title="Buses running on these routes right now, anywhere in Visakhapatnam"><span class="k-lab">Buses on these routes now</span><span class="k-val" id="k-now">–</span></div>
+      <div class="kpi" title="Average bus speed on the corridor roads over the last hour, weighted by buses"><span class="k-lab">Average corridor speed</span><span class="k-val" id="k-speed">–</span></div>
+      <div class="kpi" title="GPS fixes stored in the database"><span class="k-lab">GPS fixes collected</span><span class="k-val" id="k-data">–</span></div>
+    </div>
+  </div>
+</header>
+
+<form class="filters" id="filters" onsubmit="return false">
+  <label>Route <select id="f-route"><option value="all">All routes</option></select></label>
+  <label>Area <select id="f-area"><option value="corridor">Poorna Market – Old Post Office</option><option value="jagadamba">Jagadamba (500 m around the stop)</option></select></label>
+  <label>Dates <select id="f-dates"><option value="all">All collected</option></select></label>
+  <label>Days <select id="f-days"><option value="all">Every day</option><option value="weekdays">Weekdays</option><option value="weekend">Weekend</option></select></label>
+  <label>Hours <span class="pair"><select id="f-h1"></select><span>to</span><select id="f-h2"></select></span></label>
+  <label>Direction <select id="f-dir"><option value="all">Both ways</option><option>Old Post Office</option><option>Poorna Market</option></select></label>
+  <label>Colour by <select id="f-metric">
+    <option value="stress">Stress index</option><option value="speed">Median speed</option>
+    <option value="crawl">Crawling share</option><option value="delay">Median delay</option>
+    <option value="buses">Bus trips seen</option></select></label>
+</form>
+
+<main>
+<section class="band" id="live">
+  <div class="head">
+    <h2>Live: route stress now</h2>
+    <div class="controls">
+      <div class="toggles" role="group" aria-label="Map layers">
+        <label><input type="checkbox" id="l-routes" checked> Route lines</label>
+        <label><input type="checkbox" id="l-roads"> Road speeds, last hour</label>
+        <label><input type="checkbox" id="l-grid"> Heat grid (collected)</label>
+        <label><input type="checkbox" id="l-wards" checked> Ward outlines</label>
+        <label><input type="checkbox" id="l-limit"> City limit</label>
+        <label><input type="checkbox" id="l-seats"> Assembly constituencies</label>
+      </div>
+      <div class="seg"><span id="rc-lab">Colour routes by</span>
+        <div class="tabs" role="group" aria-labelledby="rc-lab" id="route-colour">
+          <button type="button" data-c="route" aria-pressed="true">Route</button>
+          <button type="button" data-c="stress" aria-pressed="false">Live stress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="livegrid">
+    <div class="mapwrap"><div id="map" aria-label="Map of the Old Head Post Office and Jagadamba bus routes"></div>
+      <div class="routecard" id="route-card" hidden aria-live="polite"></div>
+      <div class="maplegend" id="map-legend"></div></div>
+    <aside class="side">
+      <div class="side-head"><h3>The routes, in sections</h3></div>
+      <p class="note" id="side-note">Loading the live feed…</p>
+      <table class="mini stack" id="side-table"><thead><tr><th>Route</th><th class="num">Buses</th><th class="num">Live stress</th></tr></thead><tbody></tbody></table>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="board-sec">
+  <div class="head">
+    <h2 id="board-title">Which routes are most stressed in the corridor, by hour</h2>
+    <div class="tabs" role="tablist" id="group-tabs">
+      <button type="button" data-g="route" aria-pressed="true">Route</button>
+      <button type="button" data-g="direction">Direction</button>
+    </div>
+  </div>
+  <p class="note" id="board-note"></p>
+  <div class="scroll"><div class="matrix" id="board"></div></div>
+  <div class="foot"><div class="legend" id="board-legend"></div><a id="csv-groups" href="#">Download CSV</a></div>
+  <details><summary>Table view</summary><div class="scroll"><table class="tbl" id="board-table"></table></div></details>
+</section>
+
+<section class="band" id="days-sec">
+  <div class="head"><h2 id="days-title">Day by day, hour by hour</h2><button type="button" class="clear" id="clear-sel" hidden>Show the whole corridor</button></div>
+  <p class="note" id="days-note"></p>
+  <div class="scroll"><div class="matrix" id="days"></div></div>
+  <div class="foot"><div class="legend" id="days-legend"></div><a id="csv-days" href="#">Download CSV</a></div>
+</section>
+
+<section class="band" id="base-sec">
+  <div class="head"><h2>Typical bus speed on each corridor road, last 7 days</h2></div>
+  <p class="note">From the traffic API's own measurement of all APSRTC buses: the median speed at each hour (IST) over the last 7 days, before any collection of yours. The last column is the last hour.</p>
+  <div class="scroll"><div class="matrix" id="base"></div></div>
+  <div class="foot"><div class="legend" id="base-legend"></div></div>
+</section>
+
+<section class="band" id="routes-sec">
+  <div class="head"><h2>The routes from Old Head Post Office and Jagadamba</h2></div>
+  <p class="note" id="routes-note">From the APSRTC timetable. Each route keeps the same colour on the map and in every table.</p>
+  <div class="scroll"><table class="tbl routes-tbl" id="routes">
+    <thead><tr><th>Route</th><th>From – to</th><th>Service</th><th class="num">Buses now</th><th class="num">Live stress</th><th class="num" id="col-stress">Stress in the corridor, collected</th><th class="num">Trips a day</th><th>Line on the map</th><th class="num" id="col-n">Readings in the corridor</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+</main>
+
+<footer class="band foot-band">
+  <h2>How the stress index is worked out</h2>
+  <p>Everything here is by route, not by bus: readings from all of a route's buses are pooled. For each route (or direction) and hour, from GPS fixes inside the area chosen at the top (the Poorna Market – Old Post Office corridor, or 500 m around the Jagadamba stop), measured against that area's own free-flow speed:
+  <b>stress = 100 × (0.5 × slowdown + 0.3 × crawling share + 0.2 × lateness)</b>.
+  Slowdown is 1 − median speed ÷ the area's free-flow speed (<span id="ff">–</span>).
+  Crawling share is the share of fixes slower than 5 km/h. Lateness is the median delay against the timetable ÷ 30 minutes, capped at 1.
+  If no delay is known, the other two weights are scaled to sum to 1. Fixes within 150 m of a trip's first or last stop are left out, so layovers at Old Post Office do not count as congestion. Any figure based on fewer than 3 readings is marked: heat cells are hatched, and other figures say so beside the number. Do not rely on those.</p>
+  <p><b>Live stress</b> for a route uses the same formula over the last 15 minutes of speed readings from all of that route's buses running now, anywhere in Visakhapatnam (the route card also gives the corridor part alone), against the same free-flow speed. Readings within 150 m of the route's end stops are left out. It is worked out in your browser from the live feed, so it firms up the longer the page is open; a figure from fewer than 3 readings is labelled. A bus counts as running on a route when the live feed puts it on one of that route's trips and it has reported in the last 15 minutes.</p>
+  <p><b>Parked buses are left out</b> of the live and the collected stress alike. A bus counts as parked, not stuck in traffic, once it has stayed within 60 m of one spot for 10 minutes (even a very bad jam creeps further than that), or whenever it is in the bus bay beside Old Head Post Office or in Waltair Depot. All its readings from that stay are dropped, with the one on arrival and the first after it leaves, because those speeds include time spent standing. Stops shorter than 10 minutes still count as slow running, so a bus that has only just parked can raise the live figure for up to 10 minutes.</p>
+  <p><b>Which routes.</b> Two groups are kept. First, every other timetabled route that calls at Jagadamba in either direction, collected from 24 December 2026. Where published route lists give a number for the same way between the same ends (or ends one stop apart) it is used (99, 28, 28A, 28A/D, 28H, 28P, 28Z/H, 68K, 10K, 25M, 25D/V, 1T, 63C, 66V); the others show APSRTC's own timetable code. Second, the 14 routes Google Maps lists at the Old Head Post Office stop: 5, 5S, 5V, 6D, 25E, 25P, 48A, 52D, 52V/G, 60, 60C, 60H, APSRTC (timetable GC21) and Apsrtc (CH01). Readings from buses on any other route are not collected, and are deleted from the stored data. Individual buses are not shown or listed. A bus that has not reported for 12 hours has its registration and trip erased from every stored reading (the readings stay, as route data), by <code>prune_data.py</code>, which the collector also runs every hour.</p>
+  <p><b>Route lines.</b> Nearly every line is traced from the GPS of the route's own buses: each direction's trips are laid along the roads on which buses have been seen across the city, and the line that passes closest to all of that direction's recorded positions is kept. A few directions use the OpenStreetMap route relation, where OSM has one and it fits the buses at least as well. GH04, JN08 and 66V have few recorded trips, so their lines lean on the timetable's own points. The route card says which.</p>
+  <p id="about-bounds"><b>Boundaries.</b> <b>Wards:</b> GVMC's 120 wards, taken from the lines of its <a href="https://www.gvmc.gov.in/wss/image_uploads/prop120wrds.pdf">map of the proposed wards</a> of 17 May 2026. GVMC publishes no map data for them, so the drawing was placed on this map by matching its roads to the tracks of the buses, typically to within about 10 m. The final list of September 2026 may differ from the proposal in places. <b>City limit:</b> the outer edge of those wards. <b>Assembly constituencies:</b> the seats of the 2008 delimitation. Published outlines of them are wrong inside the city, so there each is drawn from GVMC's previous 98 wards (<a href="https://data.opencity.in/dataset/visakhapatnam-wards-map-2024">OpenCity</a>, public domain), grouped by the <a href="https://www.yovizag.com/visakhapatnam-gvmc-reorganised-zones-go-live-from-january-1/">zones of January 2026</a>, which were <a href="https://www.deccanchronicle.com/southern-states/andhra-pradesh/gvmc-to-reorganise-zones-for-better-administration-1905990">planned to match one constituency each</a>. Outside the city they follow the Local Government Directory outline, <a href="https://github.com/ramSeraph/indian_admin_boundaries">compiled by ramSeraph</a> (CC0). All of this is for reference, not a legal record: a constituency line can be out by part of a ward.</p>
+  <p>Sources: APSRTC live bus positions, GTFS-Realtime feeds, traffic API and APSRTC timetable (India_GTFS), all from reclaim.city (<a href="https://api.reclaim.city/docs/">api.reclaim.city/docs</a>). Map tiles and route lines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Times are IST.</p>
+</footer>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>window.PAGES = { data: "https://raw.githubusercontent.com/peanukeeves/vizag_pedestrianised/site-data/" };</script>
+<script src="pages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
