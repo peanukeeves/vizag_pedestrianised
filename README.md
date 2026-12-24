@@ -43,7 +43,7 @@ Options: `--offline` (skip the download), `--no-browser`, `--port N`.
 | | |
 |---|---|
 | **Live map, by route** | The routes as lines along the roads (OpenStreetMap route relations where OSM has them), with their stops, coloured by route or by live stress. The routes are grouped into colour sections: five by the way they leave Old Head Post Office (west to Pendurthi; north-west to Simhachalam, Dabbanda and Madhavadhara; north via RTC Complex; far north via Zoo Park; east via Jagadamba), and three for the other Jagadamba routes by where they go: one hue per section, its routes in shades of it, and each section can be hidden on the map. Only lines that start or end at Old Head Post Office, or call at Jagadamba, are drawn. Click a line or a route anywhere on the page (or pick one in the **Route** filter) for the route card: the route number with its origin and terminal stops, how many buses are running on it now, its live stress, what has been collected for it, where its line comes from, and its stops. Beside the map, all routes section by section, most stressed first within each, with buses running and live stress for each route and each section. Road speeds over the last hour (off by default) and a red heat-grid layer from your collected data. |
-| **Boundaries** | Three map layers, off until ticked: the GVMC city limit, its wards, and the Assembly constituencies. Pick one ward or constituency from the two lists, or click it on the map, to highlight it and zoom to it. See [Boundaries](#things-to-know-about-the-data) for sources and limits. |
+| **Boundaries** | Outlines for reference: GVMC's 120 wards (shown from the start; point at one for its number), and, when ticked, the city limit and the Assembly constituencies. See [Things to know about the data](#things-to-know-about-the-data). |
 | **Which routes are most stressed** | Routes (or direction) down the side, the 24 hours across. Coloured by stress index, speed, crawling share, delay or bus trips seen. Choosing a route anywhere on the page highlights it here and shows it day by day below; locally the heat grid also narrows to it. |
 | **Routes** | The routes, with buses running now, live stress, stress over everything collected, trips a day, where the map line comes from and readings collected. Each route keeps one colour on the map and in every table; click one to show it. |
 | **Area** | The collected tables look at the Poorna Market – Old Post Office corridor, or at Jagadamba: readings within 500 m of its stop, judged against that area's own free-flow speed. Most of the Jagadamba routes never enter the corridor. Directions there are towards or away from the stop, by the bus's movement since its previous fix; under 25 m counts as neither. |
@@ -282,15 +282,15 @@ commits of the `data` branch's history are not rewritten.
 
   The route card on the dashboard says which. OSM lines and map tiles © OpenStreetMap
   contributors, under the [Open Database License](https://www.openstreetmap.org/copyright).
-- **Boundaries.** `make_boundaries.py` builds `web/boundaries.json`. The wards are the 98 of 2021-2026
-  ([OpenCity, Visakhapatnam Wards Map 2024](https://data.opencity.in/dataset/visakhapatnam-wards-map-2024),
-  public domain). GVMC was redrawn into 120 wards in 2026, and the council elected in November 2026 sits
-  on those, but they are published only as [a map picture](https://www.gvmc.gov.in/wss/image_uploads/prop120wrds.pdf)
-  and [in words](https://www.gvmc.gov.in/WhatsNew/Whats_New_DocMay_909.pdf); replace the layer when map data
-  exists. The constituencies are the 2008 ones, still in force. Published outlines (Local Government
-  Directory, DataMeet) are wrong inside the city: they put MVP Colony, Maddilapalem and Kancharapalem in
-  Bhimili. So inside the limit each is the wards of its GVMC zone, by the
-  [ten zones of January 2026](https://www.yovizag.com/visakhapatnam-gvmc-reorganised-zones-go-live-from-january-1/),
+- **Boundaries.** `make_boundaries.py` builds `web/boundaries.json`. The 120 wards are the lines of GVMC's
+  own [map of the proposed wards](https://www.gvmc.gov.in/wss/image_uploads/prop120wrds.pdf) (17 May 2026), a
+  vector PDF without coordinates; there is no published map data. It was placed by matching its roads to the
+  buses' tracks: half the track points lie within 10 m of a road, 90% within 20 m. The final gazette of
+  September 2026 may differ from the proposal in places. The constituencies are the 2008 ones. Published
+  outlines (Local Government Directory, DataMeet) are wrong inside the city: they put MVP Colony, Maddilapalem
+  and Kancharapalem in Bhimili. So inside the limit each is the previous 98 wards
+  ([OpenCity](https://data.opencity.in/dataset/visakhapatnam-wards-map-2024), public domain) of its GVMC zone, by the
+  [zones of January 2026](https://www.yovizag.com/visakhapatnam-gvmc-reorganised-zones-go-live-from-january-1/),
   [planned to match one constituency each](https://www.deccanchronicle.com/southern-states/andhra-pradesh/gvmc-to-reorganise-zones-for-better-administration-1905990);
   outside it, the Local Government Directory outline (CC0). A line can be out by part of a ward.
 - **Stop position fix.** The timetable puts Old Head Post Office about 2.4 km south of where
