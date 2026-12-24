@@ -63,6 +63,16 @@ main{max-width:1240px;margin:auto}
 .seg span{font-weight:600}
 .seg .tabs button{min-height:36px;font-size:14px}
 
+/* boundaries: the row of controls above the map, and the labels on it */
+.bounds{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-bottom:10px}
+.bounds .b-lab{font-weight:700}
+.bounds>label{display:flex;align-items:center;gap:7px;min-height:44px}
+.bounds select{max-width:min(230px,58vw)}
+.wardno,.seatname{pointer-events:none;color:#131b26;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+.wardno span,.seatname span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.wardno{font:700 12px/1 Overpass,system-ui,sans-serif}
+.seatname{font:800 14px/1 Overpass,system-ui,sans-serif}
+
 /* live */
 .routecard{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--plane);font-size:14px}
 .routecard .rc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}

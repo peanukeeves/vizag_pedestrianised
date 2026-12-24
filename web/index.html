@@ -59,9 +59,20 @@
       </div>
     </div>
   </div>
+  <div class="bounds" role="group" aria-label="Boundaries on the map">
+    <span class="b-lab">Boundaries</span>
+    <div class="toggles">
+      <label><input type="checkbox" id="l-limit"> City limit (GVMC)</label>
+      <label><input type="checkbox" id="l-wards"> Wards</label>
+      <label><input type="checkbox" id="l-seats"> Assembly constituencies</label>
+    </div>
+    <label>Constituency <select id="b-seat"><option value="">None picked</option></select></label>
+    <label>Ward <select id="b-ward"><option value="">None picked</option></select></label>
+  </div>
   <div class="livegrid">
     <div class="mapwrap"><div id="map" aria-label="Map of the Old Head Post Office and Jagadamba bus routes"></div>
       <div class="routecard" id="route-card" hidden aria-live="polite"></div>
+      <div class="routecard" id="area-card" hidden aria-live="polite"></div>
       <div class="maplegend" id="map-legend"></div></div>
     <aside class="side">
       <div class="side-head"><h3>The routes, in sections</h3></div>
@@ -120,6 +131,7 @@
   <p><b>Parked buses are left out</b> of the live and the collected stress alike. A bus counts as parked, not stuck in traffic, once it has stayed within 60 m of one spot for 10 minutes (even a very bad jam creeps further than that), or whenever it is in the bus bay beside Old Head Post Office or in Waltair Depot. All its readings from that stay are dropped, with the one on arrival and the first after it leaves, because those speeds include time spent standing. Stops shorter than 10 minutes still count as slow running, so a bus that has only just parked can raise the live figure for up to 10 minutes.</p>
   <p><b>Which routes.</b> Two groups are kept. First, every other timetabled route that calls at Jagadamba in either direction, collected from 24 December 2026. Where published route lists give a number for the same way between the same ends (or ends one stop apart) it is used (99, 28, 28A, 28A/D, 28H, 28P, 28Z/H, 68K, 10K, 25M, 25D/V, 1T, 63C, 66V); the others show APSRTC's own timetable code. Second, the 14 routes Google Maps lists at the Old Head Post Office stop: 5, 5S, 5V, 6D, 25E, 25P, 48A, 52D, 52V/G, 60, 60C, 60H, APSRTC (timetable GC21) and Apsrtc (CH01). Readings from buses on any other route are not collected, and are deleted from the stored data. Individual buses are not shown or listed. A bus that has not reported for 12 hours has its registration and trip erased from every stored reading (the readings stay, as route data), by <code>prune_data.py</code>, which the collector also runs every hour.</p>
   <p><b>Route lines.</b> Nearly every line is traced from the GPS of the route's own buses: each direction's trips are laid along the roads on which buses have been seen across the city, and the line that passes closest to all of that direction's recorded positions is kept. A few directions use the OpenStreetMap route relation, where OSM has one and it fits the buses at least as well. GH04, JN08 and 66V have few recorded trips, so their lines lean on the timetable's own points. The route card says which.</p>
+  <p id="about-bounds"><b>Boundaries.</b> <b>Wards:</b> the 98 GVMC wards in use from the 2021 election until 2026, from OpenCity's <a href="https://data.opencity.in/dataset/visakhapatnam-wards-map-2024">Visakhapatnam Wards Map 2024</a> (public domain). GVMC was redrawn into 120 wards in 2026 and the council elected in November 2026 sits on those, so the ward numbers here are not today's; the 120 are published only as a picture and in words, not yet as map data. <b>City limit:</b> the outer edge of those wards. <b>Assembly constituencies:</b> the seats of the 2008 delimitation, which are still in force. Published outlines of them are wrong inside the city, so there each one is drawn from the wards of its own GVMC zone, by the <a href="https://www.yovizag.com/visakhapatnam-gvmc-reorganised-zones-go-live-from-january-1/">ten zones of January 2026</a>, which were <a href="https://www.deccanchronicle.com/southern-states/andhra-pradesh/gvmc-to-reorganise-zones-for-better-administration-1905990">planned to match one constituency each</a>. Outside the city, Bhimili, Pendurthi and Anakapalle follow the Local Government Directory outline, <a href="https://github.com/ramSeraph/indian_admin_boundaries">compiled by ramSeraph</a> (CC0). All of this is for finding your way, not a legal record: a constituency line can be out by part of a ward.</p>
   <p>Sources: APSRTC live bus positions, GTFS-Realtime feeds, traffic API and APSRTC timetable (India_GTFS), all from reclaim.city (<a href="https://api.reclaim.city/docs/">api.reclaim.city/docs</a>). Map tiles and route lines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Times are IST.</p>
 </footer>
 <div class="tip" id="tip" role="tooltip" hidden></div>
