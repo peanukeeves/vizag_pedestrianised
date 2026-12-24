@@ -25,12 +25,20 @@ def at(kind, lat, lon):
     return [f["properties"] for f in D[kind]["features"] if inside(f, lat, lon)]
 
 
-def test_every_ward_is_in_one_constituency():
-    wards = [f["properties"] for f in D["wards"]["features"]]
-    assert [w["no"] for w in wards] == list(range(1, 99))
-    seats = {f["properties"]["no"]: f["properties"]["wards"] for f in D["seats"]["features"]}
-    assert len(seats) == 8 and sorted(n for ns in seats.values() for n in ns) == list(range(1, 99))
-    assert all(w["no"] in seats[w["seat"]] for w in wards)
+def test_all_120_wards_once_and_no_overlap():
+    assert [f["properties"]["no"] for f in D["wards"]["features"]] == list(range(1, 121))
+    for f in D["wards"]["features"]:
+        lat, lon = f["properties"]["at"]
+        assert [w["no"] for w in at("wards", lat, lon)] == [f["properties"]["no"]]
+
+
+# From GVMC's map itself: these landmarks are drawn inside these wards.
+@pytest.mark.parametrize("place, lat, lon, ward", [
+    ("Jagadamba stop", 17.71086, 83.30208, 31), ("MVP Colony", 17.7420, 83.3360, 22),
+    ("Simhachalam temple", 17.7665, 83.2505, 120), ("Gajuwaka", 17.6866, 83.2115, 83),
+])
+def test_landmarks_fall_in_their_ward(place, lat, lon, ward):
+    assert [w["no"] for w in at("wards", lat, lon)] == [ward], place
 
 
 def test_labels_sit_inside_their_areas():
