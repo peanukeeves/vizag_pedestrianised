@@ -94,14 +94,14 @@ def build(conn, out_dir):
         for r in groups[g]["rows"]:
             if r["key"] is not None:
                 days[f"{g}:{r['key']}"] = stress.day_by_hour(conn, {g: str(r["key"])})
-    # the same tables for the Jagadamba area
-    jag = {"area": "jagadamba"}
-    days["jagadamba|all"] = stress.day_by_hour(conn, jag)
-    for g in GROUPS:
-        d = groups[f"jagadamba|{g}"] = stress.group_by_hour(conn, {**jag, "group": g})
-        for r in d["rows"]:
-            if r["key"] is not None:
-                days[f"jagadamba|{g}:{r['key']}"] = stress.day_by_hour(conn, {**jag, g: str(r["key"])})
+    for name in config.AREAS:       # the same tables for the areas around a stop
+        area = {"area": name}
+        days[f"{name}|all"] = stress.day_by_hour(conn, area)
+        for g in GROUPS:
+            d = groups[f"{name}|{g}"] = stress.group_by_hour(conn, {**area, "group": g})
+            for r in d["rows"]:
+                if r["key"] is not None:
+                    days[f"{name}|{g}:{r['key']}"] = stress.day_by_hour(conn, {**area, g: str(r["key"])})
     files["groups"], files["days"] = groups, days
     cor = Corridor.load(config.CORRIDOR_PATH, config.CORRIDOR_BUFFER_M)
     if cor.bbox:

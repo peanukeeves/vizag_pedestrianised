@@ -65,10 +65,10 @@ const colorOf = (m, v, edges, mode) => RAMP[M[m].ramp][mode || (isDark() ? 'dark
 const mapColor = (m, v, edges) => colorOf(m, v, edges, 'light');
 
 // ---------- the routes covered, in colour sections ----------
-// Only the routes Google Maps lists at the Old Head Post Office stop, and the others that call at Jagadamba, are shown, by their timetable route ids
+// Only the routes Google Maps lists at the Old Head Post Office stop, and the others that call at Jagadamba or R.K. Beach, are shown, by their timetable route ids
 // (kept in step with vizbus/routenames.py by tests/test_site.py). Anything else the data holds is ignored, and so is
-// any line that neither starts nor ends at Old Head Post Office nor calls at Jagadamba.
-const ROUTE_IDS = {"ao12-old-head-post-office-pendurthi": "5", "ao11-old-head-post-office-srama-shakti-nagar": "5S", "ao41-old-head-post-office-vuda-colony": "5V", "ao31-dabbanda-old-head-post-office": "6D", "km02-amaravathi-colony-old-head-post-office": "25E", "pp20-old-head-post-office-pothinamallayyapalem": "25P", "pp04-old-head-post-office-pothinamallayyapalem": "25P", "ch03-madhavadhara-vuda-colony-old-head-post-office": "48A", "a011-old-head-post-office-ravindranagar": "52D", "a024-old-head-post-office-sagarnagar": "52V/G", "h012-gollala-endada-old-head-post-office": "52V/G", "ao21-old-head-post-office-simhachalam": "60", "ds41-old-head-post-office-simhachalam-depot": "60", "a232-arilova-colony-old-head-post-office": "60C", "a221-arilova-colony-old-head-post-office": "60C", "ao22-old-head-post-office-simhachalam-hill": "60H", "gc21-old-head-post-office-venkojipalem": "APSRTC", "gc21-old-head-post-office-rtc-complex-vsp": "APSRTC", "ch01-old-head-post-office-waltair-depot": "Apsrtc", "or92-old-gajuwaka-r-k-beach": "99", "f017-r-k-beach-simhachalam-hill": "28H", "f091-r-k-beach-simhachalam": "28", "g035-kottavalasa-r-k-beach": "68K", "kg01-kailasagiri-railway-station-vsp": "10K", "mk05-boravanipalem-r-k-beach": "25M", "a024-gollala-endada-town-kotharoad": "A024", "pp18-pothinamallayyapalem-r-k-beach": "PP18", "gh04-r-k-beach-vudacol-ph2": "GH04", "kv03-pendurthi-r-k-beach": "28A", "ng02-town-koth-raod-vambay-colony": "25D/V", "bk03-amaravathi-colony-town-koth-raod": "BK03", "mk03-anandapuram-r-k-beach": "MK03", "jn02-r-k-beach-tungalam": "1T", "f016-r-k-beach-sabbavaram": "28P", "a091-collector-office-devarapalle": "A091", "f017-gulivindada-r-k-beach": "28A/D", "k092-devarapalle-r-k-beach": "K092", "a022-hill-no-2-r-k-beach": "A022", "a091-k-kotapadu-vsp-waltair-depot": "A091", "jn08-gangavaram-colony-r-k-beach": "JN08", "ng01-town-koth-raod-ysr-nagar": "NG01", "sk31-devarapalle-r-k-beach": "SK31", "a091-collector-office-k-kotapadu-vsp": "A091", "a091-devarapalle-waltair-depot": "A091", "gh13-appikonda-part-r-k-beach": "63C", "p031-vyachalam-waltair-depot": "P031", "jn15-old-gajuwaka-r-k-beach": "99", "a022-maddilapalem-r-k-beach": "A022", "gv99-kailasagiri-rtc-complex-vsp": "10K", "mk03-boravanipalem-collector-office": "25M", "mk03-anandapuram-collector-office": "MK03", "mk04-r-k-beach-vambay-colony": "MK04", "or92-r-k-beach-vangali": "66V", "p031-mvp-rythu-bajar-oldbusstand-vsp": "P031", "p041-ramayogi-agraharam-waltair-depot": "P041", "pp18-old-head-post-office-shambuvanipalem": "PP18", "sk31-r-k-beach-simhachalam-depot": "SK31", "zh11-simhachalam-zp-by-coffice": "28Z/H", "v027-gavaravaram-waltair-depot": "V027"};
+// any line that neither starts nor ends at Old Head Post Office nor calls at Jagadamba or R.K. Beach.
+const ROUTE_IDS = {"ao12-old-head-post-office-pendurthi": "5", "ao11-old-head-post-office-srama-shakti-nagar": "5S", "ao41-old-head-post-office-vuda-colony": "5V", "ao31-dabbanda-old-head-post-office": "6D", "km02-amaravathi-colony-old-head-post-office": "25E", "pp20-old-head-post-office-pothinamallayyapalem": "25P", "pp04-old-head-post-office-pothinamallayyapalem": "25P", "ch03-madhavadhara-vuda-colony-old-head-post-office": "48A", "a011-old-head-post-office-ravindranagar": "52D", "a024-old-head-post-office-sagarnagar": "52V/G", "h012-gollala-endada-old-head-post-office": "52V/G", "ao21-old-head-post-office-simhachalam": "60", "ds41-old-head-post-office-simhachalam-depot": "60", "a232-arilova-colony-old-head-post-office": "60C", "a221-arilova-colony-old-head-post-office": "60C", "ao22-old-head-post-office-simhachalam-hill": "60H", "gc21-old-head-post-office-venkojipalem": "APSRTC", "gc21-old-head-post-office-rtc-complex-vsp": "APSRTC", "ch01-old-head-post-office-waltair-depot": "Apsrtc", "or92-old-gajuwaka-r-k-beach": "99", "f017-r-k-beach-simhachalam-hill": "28H", "f091-r-k-beach-simhachalam": "28", "g035-kottavalasa-r-k-beach": "68K", "kg01-kailasagiri-railway-station-vsp": "10K", "mk05-boravanipalem-r-k-beach": "25M", "a024-gollala-endada-town-kotharoad": "A024", "pp18-pothinamallayyapalem-r-k-beach": "PP18", "gh04-r-k-beach-vudacol-ph2": "GH04", "kv03-pendurthi-r-k-beach": "28A", "ng02-town-koth-raod-vambay-colony": "25D/V", "bk03-amaravathi-colony-town-koth-raod": "BK03", "mk03-anandapuram-r-k-beach": "MK03", "jn02-r-k-beach-tungalam": "1T", "f016-r-k-beach-sabbavaram": "28P", "a091-collector-office-devarapalle": "A091", "f017-gulivindada-r-k-beach": "28A/D", "k092-devarapalle-r-k-beach": "K092", "a022-hill-no-2-r-k-beach": "A022", "a091-k-kotapadu-vsp-waltair-depot": "A091", "jn08-gangavaram-colony-r-k-beach": "JN08", "ng01-town-koth-raod-ysr-nagar": "NG01", "sk31-devarapalle-r-k-beach": "SK31", "a091-collector-office-k-kotapadu-vsp": "A091", "a091-devarapalle-waltair-depot": "A091", "gh13-appikonda-part-r-k-beach": "63C", "p031-vyachalam-waltair-depot": "P031", "jn15-old-gajuwaka-r-k-beach": "99", "a022-maddilapalem-r-k-beach": "A022", "gv99-kailasagiri-rtc-complex-vsp": "10K", "mk03-boravanipalem-collector-office": "25M", "mk03-anandapuram-collector-office": "MK03", "mk04-r-k-beach-vambay-colony": "MK04", "or92-r-k-beach-vangali": "66V", "p031-mvp-rythu-bajar-oldbusstand-vsp": "P031", "p041-ramayogi-agraharam-waltair-depot": "P041", "pp18-old-head-post-office-shambuvanipalem": "PP18", "sk31-r-k-beach-simhachalam-depot": "SK31", "zh11-simhachalam-zp-by-coffice": "28Z/H", "v027-gavaravaram-waltair-depot": "V027", "g035-r-k-beach-waltair-depot": "G035"};
 // The first five sections: the way each route leaves Old Head Post Office. One hue per section (validated for colour-blind and normal
 // vision, every pair, against the light map; reds are kept for stress); its routes are shades of that hue.
 const SECTIONS = [
@@ -77,22 +77,29 @@ const SECTIONS = [
   { id: 'n', name: 'North, via RTC Complex', color: '#98277d', routes: [['52D', '#70045a'], ['60C', '#98277d'], ['APSRTC', '#b64598']] },
   { id: 'fn', name: 'Far north, via Zoo Park to Madhurawada', color: '#776402', routes: [['25E', '#5d4e00'], ['25P', '#897621']] },
   { id: 'e', name: 'East, via Jagadamba and Maddilapalem', color: '#9d73bc', routes: [['52V/G', '#855ba2'], ['Apsrtc', '#b085d0']] },
-  // the routes that call at Jagadamba but not at Old Head Post Office, by where they go from there
+  // the routes that call at Jagadamba or R.K. Beach but not at Old Head Post Office, by where they go from there
   { id: 'jw', name: 'Via Jagadamba, west to Simhachalam, Pendurthi and beyond', color: '#0d7f8c', routes: [['28', '#09565f'], ['28H', '#0a5d67'], ['68K', '#0a646e'], ['28A', '#0b6b76'], ['28P', '#0c717d'], ['28A/D', '#0c7885'], ['28Z/H', '#0d7f8c'], ['A091', '#0e8693'], ['K092', '#0e8d9b'], ['SK31', '#0f93a2'], ['P031', '#109aaa'], ['P041', '#10a1b1'], ['V027', '#11a8b9']] },
   { id: 'js', name: 'Via Jagadamba, south-west to Gajuwaka', color: '#8a5a2f', routes: [['99', '#5e3d20'], ['1T', '#704926'], ['GH04', '#81542c'], ['JN08', '#936032'], ['63C', '#a46b38'], ['66V', '#b6773e']] },
-  { id: 'jn', name: 'Via Jagadamba, north and Kailasagiri', color: '#5b6676', routes: [['10K', '#3e4550'], ['25M', '#444d59'], ['25D/V', '#4b5461'], ['A024', '#515b69'], ['PP18', '#586272'], ['BK03', '#5e6a7a'], ['MK03', '#657183'], ['MK04', '#6b788b'], ['NG01', '#728093'], ['A022', '#7b8799']] },
+  { id: 'jn', name: 'Via Jagadamba or RK Beach, north and Kailasagiri', color: '#5b6676', routes: [['10K', '#3e4550'], ['25M', '#444d59'], ['25D/V', '#4b5461'], ['A024', '#515b69'], ['PP18', '#586272'], ['BK03', '#5e6a7a'], ['MK03', '#657183'], ['MK04', '#6b788b'], ['NG01', '#728093'], ['A022', '#7b8799'], ['G035', '#8490a2']] },
 ];
 for (const sec of SECTIONS) sec.codes = sec.routes.map(r => r[0]);
 const ROUTES = SECTIONS.flatMap(sec => sec.codes);
 const SECTION_OF = new Map(SECTIONS.flatMap(sec => sec.codes.map(c => [c, sec])));
 const ROUTE_COLOUR = new Map(SECTIONS.flatMap(sec => sec.routes));
 const routeIndex = new Map(ROUTES.map((c, i) => [c, i]));
-const OHPO_RE = /old head post office/i, JAGADAMBA = '240929', JAG_AT = [17.71086, 83.30208], JAG_M = 500;
+const OHPO_RE = /old head post office/i, OUR_STOPS = ['240929', '12361'];     // Jagadamba, R.K. Beach
+// The areas around a stop (kept in step with config.AREAS in vizbus/config.py by tests/test_site.py).
+const AREAS = {
+  jagadamba: { name: 'Jagadamba', at: [17.71086, 83.30208], m: 500 },
+  rkbeach: { name: 'R.K. Beach', at: [17.71128, 83.31771], m: 650 },
+};
+// Pandurangaswamy Temple Road, from Beach Road inland to its other end. No bus runs along it.
+const TEMPLE_ROAD = [[17.71397, 83.32245], [17.71425, 83.32231], [17.71482, 83.32201], [17.71553, 83.32166], [17.71572, 83.32157], [17.71622, 83.32129], [17.71658, 83.32106], [17.71681, 83.32093], [17.71695, 83.32079], [17.71709, 83.32061], [17.71713, 83.32047], [17.71727, 83.32006], [17.71745, 83.31965], [17.71754, 83.31937], [17.71773, 83.3191], [17.71782, 83.31882], [17.718, 83.31846], [17.71807, 83.31841]];
 // The stops a line must have to be shown.
-const servesUs = (ids, stops) => ids.includes(JAGADAMBA) || [ids[0], ids[ids.length - 1]].some(id => OHPO_RE.test(stops[id]?.[0] || ''));
-// Where the collected tables look: the corridor, or 500 m around the Jagadamba stop.
-const areaIsJag = () => $('#f-area')?.value === 'jagadamba';
-const areaName = () => areaIsJag() ? 'within 500 m of Jagadamba' : 'in the corridor';
+const servesUs = (ids, stops) => OUR_STOPS.some(s => ids.includes(s)) || [ids[0], ids[ids.length - 1]].some(id => OHPO_RE.test(stops[id]?.[0] || ''));
+// Where the collected tables look: the corridor (null), or the circle around a stop.
+const area = () => AREAS[$('#f-area')?.value] || null;
+const areaName = () => area() ? `within ${area().m} m of the ${area().name} stop` : 'in the corridor';
 // The public number of a route row the data gives (older published data still uses CH01 and GC21), or null.
 const publicCode = (routeId, code) => ROUTE_IDS[routeId] || null;
 const routeColor = code => ROUTE_COLOUR.get(code) || null;
@@ -138,7 +145,7 @@ function params(extra = {}) {
     p.set('from', last.toISOString().slice(0, 10));
   } else if (d !== 'all' && d !== 'last7') { p.set('from', d); p.set('to', d); }
   if ($('#f-days').value !== 'all') p.set('days', $('#f-days').value);
-  if (areaIsJag()) p.set('area', 'jagadamba');
+  if (area()) p.set('area', $('#f-area').value);
   if (+$('#f-h1').value > 0) p.set('hour_from', $('#f-h1').value);
   if (+$('#f-h2').value < 23) p.set('hour_to', $('#f-h2').value);
   if ($('#f-dir').value !== 'all') p.set('direction', $('#f-dir').value);
@@ -272,7 +279,7 @@ async function loadBoard() {
 async function loadDays() {
   const box = $('#days'); box.style.opacity = .5;
   const extra = state.sel ? { [SEL_PARAM[state.sel.group]]: state.sel.key } : {};
-  $('#days-title').textContent = state.sel ? `Day by day: ${state.sel.group === 'route' ? 'route ' : ''}${state.sel.label}` : `Day by day, hour by hour: ${areaIsJag() ? 'Jagadamba' : 'the whole corridor'}`;
+  $('#days-title').textContent = state.sel ? `Day by day: ${state.sel.group === 'route' ? 'route ' : ''}${state.sel.label}` : `Day by day, hour by hour: ${area() ? area().name : 'the whole corridor'}`;
   $('#clear-sel').hidden = !state.sel;
   try {
     const d = await getJSON('/api/heat/days?' + params(extra));
@@ -283,7 +290,7 @@ async function loadDays() {
     });
     const edges = edgesFor(m, rows.flatMap(r => Object.values(r.cells).map(c => m === 'buses' ? c.buses : c[m])));
     renderMatrix(box, rows, { metric: m, edges, rowHead: 'Date (IST)', labelW: 180,
-      empty: state.sel?.group === 'route' ? `No fixes from route ${state.sel.key} ${areaName()} collected yet.${areaIsJag() ? '' : ' Try Area: Jagadamba.'}` : 'No days collected yet for these filters.' });
+      empty: state.sel?.group === 'route' ? `No fixes from route ${state.sel.key} ${areaName()} collected yet.${area() ? '' : ' Try another Area at the top.'}` : 'No days collected yet for these filters.' });
     legend($('#days-legend'), m, edges);
     $('#days-note').textContent = rows.length ? `${rows.length} day(s). Each row is one date; read across for the hours, down for the same hour on other days.` : '';
     $('#csv-days').href = '/api/export/days.csv?' + params(extra);
@@ -321,13 +328,13 @@ async function loadBaseline() {
 // ---------- routes table ----------
 async function loadRouteFixes() {
   try {
-    const d = await getJSON('/api/heat/groups?group=route' + (areaIsJag() ? '&area=jagadamba' : ''));
+    const d = await getJSON('/api/heat/groups?group=route' + (area() ? '&area=' + $('#f-area').value : ''));
     state.routeFixes = new Map(d.rows.map(r => [r.key, r.total.fixes]));
     state.routeTotals = new Map(d.rows.map(r => [r.key, r.total]));
-    if (d.free_flow && !areaIsJag()) { state.freeFlow = d.free_flow; buildLiveRoutes(); renderLiveRoutes(); }   // live stress keeps the corridor's yardstick
+    if (d.free_flow && !area()) { state.freeFlow = d.free_flow; buildLiveRoutes(); renderLiveRoutes(); }   // live stress keeps the corridor's yardstick
     routeCard();
-    $('#col-stress').textContent = areaIsJag() ? 'Stress at Jagadamba, collected' : 'Stress in the corridor, collected';
-    $('#col-n').textContent = areaIsJag() ? 'Readings at Jagadamba' : 'Readings in the corridor';
+    $('#col-stress').textContent = area() ? `Stress at ${area().name}, collected` : 'Stress in the corridor, collected';
+    $('#col-n').textContent = area() ? `Readings at ${area().name}` : 'Readings in the corridor';
     renderRoutes();
   } catch (e) { /* no collected data yet */ }
 }
@@ -362,7 +369,7 @@ function renderRoutes() {
     tb.append(tr);
   }
   if (!rows.length) { const tr = el('tr'), td = el('td', 'empty', 'Run setup_static.py to load the timetable.'); td.colSpan = 9; tr.append(td); tb.append(tr); }
-  $('#routes-note').textContent = `${rows.length} routes: the 14 listed at the Old Head Post Office stop, and every other route that calls at Jagadamba, in colour sections by where they go, busiest first within each, with their APSRTC timetable end points; a route with more than one pair of end points lists each. ` +
+  $('#routes-note').textContent = `${rows.length} routes: the 14 listed at the Old Head Post Office stop, and every other route that calls at Jagadamba or R.K. Beach, in colour sections by where they go, busiest first within each, with their APSRTC timetable end points; a route with more than one pair of end points lists each. ` +
     'Live stress is from the last 15 minutes of each route\'s buses across the city; the collected stress is from every fix ' + areaName() + ' so far (change it with Area at the top). ' +
     'Each route keeps the same colour on the map and in every table; click a route to show it on the map with all its stops.';
 }
@@ -453,8 +460,13 @@ async function loadCorridor() {
   try {
     const g = await getJSON('/api/corridor');
     layers.corridor.clearLayers();
-    L.circle(JAG_AT, { pane: 'corPane', radius: JAG_M, color: MAP_INK, weight: 1.5, opacity: .7, dashArray: '4 4', fillColor: MAP_INK, fillOpacity: .06, interactive: false }).addTo(layers.corridor);
-    L.marker(JAG_AT, { opacity: 0, interactive: false }).bindTooltip('Jagadamba', { permanent: true, direction: 'right', offset: [8, 0] }).addTo(layers.corridor);
+    for (const a of Object.values(AREAS)) {
+      L.circle(a.at, { pane: 'corPane', radius: a.m, color: MAP_INK, weight: 1.5, opacity: .7, dashArray: '4 4', fillColor: MAP_INK, fillOpacity: .06, interactive: false }).addTo(layers.corridor);
+      L.marker(a.at, { opacity: 0, interactive: false }).bindTooltip(a.name, { permanent: true, direction: 'right', offset: [8, 0] }).addTo(layers.corridor);
+    }
+    L.polyline(TEMPLE_ROAD, { pane: 'corPane', color: MAP_INK, weight: 7, interactive: false }).addTo(layers.corridor);
+    L.polyline(TEMPLE_ROAD, { pane: 'corPane', color: MAP_BG, weight: 2.5, interactive: false }).addTo(layers.corridor);
+    L.marker(TEMPLE_ROAD[7], { icon: L.divIcon({ className: '', html: '', iconSize: [0, 0] }), interactive: false }).bindTooltip('Pandurangaswamy Temple Road', { permanent: true, direction: 'right', offset: [8, 0] }).addTo(layers.corridor);
     L.geoJSON(g, { pane: 'corPane', style: { color: MAP_INK, weight: 22, opacity: .10, lineCap: 'round' }, interactive: false }).addTo(layers.corridor);
     L.geoJSON(g, { pane: 'corPane', style: { color: MAP_INK, weight: 1.5, opacity: .7, dashArray: '4 4' }, interactive: false }).addTo(layers.corridor);
     if (g.axis) for (const k of ['from', 'to']) L.marker([g.axis[k][1], g.axis[k][0]], { icon: L.divIcon({ className: '', html: '', iconSize: [0, 0] }) })
@@ -533,7 +545,7 @@ function mapLegend() {
       const none = el('span', 'sw'), ni = el('i', 'bar'); ni.style.background = MAP_AXIS; none.append(ni, 'no live readings');
       row.append(thin, none);
     } else {
-      row.append(el('span', null, 'The routes in sections, by where they go from Old Head Post Office or Jagadamba; untick a section to hide it:'));
+      row.append(el('span', null, 'The routes in sections, by where they go from Old Head Post Office, Jagadamba or R.K. Beach; untick a section to hide it:'));
     }
     box.append(row);
     const secs = el('div', 'secs');
@@ -1082,12 +1094,12 @@ $('#route-colour').addEventListener('click', e => {
 function reloadData() { loadBoard(); loadDays(); loadGrid(); }
 for (const id of ['#f-dates', '#f-days', '#f-h1', '#f-h2', '#f-dir']) $(id).addEventListener('change', reloadData);
 // The area changes every collected table; its directions differ too.
-const DIRS = { corridor: ['Old Post Office', 'Poorna Market'], jagadamba: ['Towards Jagadamba', 'Away from Jagadamba'] };
+const dirs = () => area() ? [`Towards ${area().name}`, `Away from ${area().name}`] : ['Old Post Office', 'Poorna Market'];
 $('#f-area').addEventListener('change', () => {
-  $('#f-dir').replaceChildren(new Option('Both ways', 'all'), ...DIRS[areaIsJag() ? 'jagadamba' : 'corridor'].map(d => new Option(d, d)));
+  $('#f-dir').replaceChildren(new Option('Both ways', 'all'), ...dirs().map(d => new Option(d, d)));
   if (state.sel?.group === 'direction') state.sel = null;
   boardTitle(); reloadData(); loadRouteFixes();
-  map.setView(areaIsJag() ? JAG_AT : [17.7012, 83.2955], 15);
+  map.setView(area()?.at || [17.7012, 83.2955], 15);
 });
 const boardTitle = () => {
   $('#board-title').textContent = `Which ${{ route: 'routes', direction: 'directions' }[state.group]} are most stressed ${areaName()}, by hour`;

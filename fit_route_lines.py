@@ -22,6 +22,9 @@ OSM relation does not fit gets "over_osm", which makes routenames.apply_lines dr
     pip install numpy scipy scikit-image
     python fit_route_lines.py data/shards            # one or more checkouts of the data branch
 
+`--ends STOP_ID` traces nothing: it makes the lines already in the file that start or end at that stop do so
+(run for 12361, R.K. Beach, on 27 Dec 2026). Look at the lines after either.
+
 Fixes older than 12 hours have no trip id any more, and only a trip id says which direction a bus
 was going, so give it a checkout from a day whose trips are wanted (git history keeps them).
 """
@@ -309,17 +312,66 @@ def fit(job):
     return sid, score(now, fixes), rank(tops, stops)[0]
 
 
+def end_at(line, stop, refs, reach=40):
+    """A line whose first point should be `stop`: cut back to it where it runs past, or led to it along the
+    first of refs ([(name, line)], lines the same way) that passes both the stop and where this line starts.
+    Returns (line, what was done or None). An end 100 m or less from the stop is left alone."""
+    near = lambda pts, p: min(range(len(pts)), key=lambda i: metres(pts[i], p))
+    pts = every(line, 10)
+    if metres(pts[0], stop) <= 100:
+        return line, None
+    i = near(pts, stop)
+    if metres(pts[i], stop) <= 100:
+        return pts[i:], "end cut back to the stop"
+    for name, ref in refs:
+        r = every(ref, 10)
+        i, j = near(r, stop), near(r, pts[0])
+        if metres(r[i], stop) <= 100 and metres(r[j], pts[0]) <= reach and i < j:
+            return r[i:j] + pts, f"end from {name}'s line"
+    return line, None
+
+
+def fix_ends(out, stop_id, at):
+    """Make every traced line that starts or ends at stop_id do so where the buses stop."""
+    ways = {}
+    for key, v in out.items():
+        rid, _, ids = key.partition("|")
+        line = shapes.decode(v["line"])
+        ways[key] = rid, ids.split(), line
+    for key, (rid, ids, line) in ways.items():
+        if stop_id not in (ids[0], ids[-1]):
+            continue
+        out_way = ids[0] == stop_id
+        refs = []
+        for k, (r, i, ln) in ways.items():
+            if k != key and stop_id in i and i.index(stop_id) < len(i) - 1 if out_way else k != key and stop_id in i[1:]:
+                refs.append((r != rid, routenames.PUBLIC[r][0], ln if out_way else ln[::-1]))
+        refs = [(n, ln) for _, n, ln in sorted(refs, key=lambda x: x[0])]
+        new, how = end_at(line if out_way else line[::-1], at, refs)
+        d = metres((line if out_way else line[::-1])[0], at)
+        print(f"{routenames.PUBLIC[rid][0]:7}{'from' if out_way else 'to':5}{stop_id}: ended {d:.0f} m off; {how or 'left'}")
+        if how:
+            out[key]["line"] = shapes.encode(shapes.simplify(new if out_way else new[::-1], 4))
+            out[key]["from"] += f", {how}"
+
+
 _COST = []
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("shards", nargs="+", help="checkouts of the data branch")
+    ap.add_argument("shards", nargs="*", help="checkouts of the data branch")
     ap.add_argument("--db", default=str(config.DB_PATH))
     ap.add_argument("--route", action="append", help="only these public route numbers")
     ap.add_argument("--out", default=str(config.ROUTE_LINES_PATH))
+    ap.add_argument("--ends", metavar="STOP_ID", help="trace nothing: make the lines that start or end at this stop do so")
     a = ap.parse_args()
     conn = db.connect(a.db, readonly=True)
+    if a.ends:
+        out = json.loads(Path(a.out).read_text(encoding="utf-8"))
+        fix_ends(out, a.ends, tuple(conn.execute("SELECT lat, lon FROM stops WHERE stop_id=?", (a.ends,)).fetchone()))
+        Path(a.out).write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
+        return
     stops = {r[0]: (r[1], r[2]) for r in conn.execute("SELECT stop_id, lat, lon FROM stops")}
     sources = json.loads(db.get_meta(conn, "line_sources", "{}"))
     out_path = Path(a.out)

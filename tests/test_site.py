@@ -31,12 +31,12 @@ def test_build_writes_every_file(tmp_path):
     geo = json.loads((tmp_path / "routes_geo.json").read_text())
     assert geo["shapes"]["sh1"] == {"route_id": RID, "line": ["_p~iF~ps|U_ulLnnqC"], "stops": ["s1", "s2"],
                                     "trips_per_day": 80, "corridor": 1, "source": None}
-    assert len(geo["codes"]) == 43
+    assert len(geo["codes"]) == 44
     assert geo["stops"] == {"s1": ["Old Head Post Office", 17.6955, 83.293], "s2": ["Jagadamba", 17.7109, 83.3021]}
     groups = json.loads((tmp_path / "groups.json").read_text())
-    assert set(groups) == {a + g for a in ("", "jagadamba|") for g in sitedata.GROUPS} and groups["route"]["rows"][0]["key"] == "Apsrtc"
+    assert set(groups) == {a + g for a in ("", "jagadamba|", "rkbeach|") for g in sitedata.GROUPS} and groups["route"]["rows"][0]["key"] == "Apsrtc"
     days = json.loads((tmp_path / "days.json").read_text())
-    assert {"all", "route:Apsrtc", "jagadamba|all"} <= set(days)
+    assert {"all", "route:Apsrtc", "jagadamba|all", "rkbeach|all"} <= set(days)
 
 
 def test_push_branch_replaces_the_whole_branch(tmp_path):
@@ -58,6 +58,18 @@ def test_push_branch_replaces_the_whole_branch(tmp_path):
     listing = run("ls-tree", "--name-only", "site-data", cwd=tmp_path / "remote.git").stdout.split()
     assert listing == ["b.json"]                      # the old file is gone: each push is the whole branch
     assert run("rev-list", "--count", "site-data", cwd=tmp_path / "remote.git").stdout.strip() == "1"   # no history
+
+
+def test_page_draws_the_areas_the_tables_use():
+    import re
+    from vizbus import config
+    web = Path(__file__).resolve().parent.parent / "web"
+    js = re.search(r"const AREAS = \{(.*?)\n\};", (web / "app.js").read_text(encoding="utf-8"), re.S).group(1)
+    got = {k: {"name": n, "at": (float(la), float(lo)), "radius_m": int(m)} for k, n, la, lo, m in
+           re.findall(r"(\w+): \{ name: '([^']+)', at: \[([\d.]+), ([\d.]+)\], m: (\d+) \}", js)}
+    assert got == config.AREAS
+    options = re.search(r'id="f-area">(.*?)</select>', (web / "index.html").read_text(encoding="utf-8")).group(1)
+    assert re.findall(r'value="(\w+)"', options) == ["corridor", *config.AREAS]
 
 
 def test_page_shows_exactly_the_routes_covered():

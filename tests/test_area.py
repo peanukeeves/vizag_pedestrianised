@@ -1,4 +1,4 @@
-"""The Jagadamba study area (area=jagadamba in vizbus/stress.py)."""
+"""The study areas around a stop (config.AREAS, used by vizbus/stress.py)."""
 import sys
 from pathlib import Path
 
@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from vizbus import config, db, stress  # noqa: E402
 
-LAT, LON = config.JAGADAMBA
+LAT, LON = config.AREAS["jagadamba"]["at"]
 M = 1 / 111195                   # a metre, in degrees of latitude
 JAG = {"area": "jagadamba"}
 
@@ -38,3 +38,13 @@ def test_direction(conn):
     assert ways == {"v0": "Towards Jagadamba", "v1": "Away from Jagadamba", "v2": "Away from Jagadamba", "v3": None, "v5": None}
     only = stress.corridor_rows(conn, {**JAG, "direction": "Towards Jagadamba"})
     assert [r["vehicle_id"] for r in only] == ["v0"]
+
+
+def test_temple_road_area_takes_in_the_junction_and_not_jagadamba(tmp_path):
+    c = db.connect(tmp_path / "b.sqlite")
+    places = {"stop": (17.7113, 83.3177), "junction": (17.71397, 83.32245), "past it": (17.7160, 83.3265), "jagadamba": (LAT, LON)}
+    for i, (name, (la, lo)) in enumerate(places.items()):
+        c.execute("INSERT INTO bus_obs(vehicle_id, fix_ts, route_code, lat, lon, prev_lat, prev_lon, speed_kmph, in_corridor, "
+                  "at_terminus, cell, seen_ts) VALUES(?,?,'10K',?,?,?,?,12,0,0,'1_1',0)", (name, 1_797_000_000 + i, la, lo, la - 0.001, lo - 0.002))
+    rows = {r["vehicle_id"]: r["corridor_dir"] for r in stress.corridor_rows(c, {"area": "rkbeach"})}
+    assert set(rows) == {"stop", "junction"} and rows["junction"] == "Away from R.K. Beach"
