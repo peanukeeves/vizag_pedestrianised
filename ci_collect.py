@@ -120,6 +120,23 @@ def write_status(out, writer, conn, started, deadline, last_push_ok):
     (Path(out) / "status.json").write_text(json.dumps(status, indent=1) + "\n", encoding="utf-8")
 
 
+def set_up(build, deadline, log, sleep=time.sleep, now=lambda: datetime.now(UTC)):
+    """Load the timetable and roads; nothing can be collected without them. When a source is down, keep
+    trying for as long as this run lasts (on 26 Dec 2026 three runs gave up after 4 minutes, and with the next
+    run hours away most of the day was lost)."""
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            return build()
+        except (Exception, SystemExit) as e:  # SystemExit from a failed download
+            wait = 20 if attempt < 3 else 300
+            log(f"setup failed (try {attempt}): {e}")
+            if now() + timedelta(seconds=wait) >= deadline:
+                sys.exit(1)
+            sleep(wait)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--minutes", type=float, default=325, help="how long to collect")
@@ -152,15 +169,7 @@ def main():
     if db_path.exists():
         db_path.unlink()
     conn = db.connect(db_path)
-    for attempt in range(3):  # the timetable download can hiccup; the rest cannot work without it
-        try:
-            static.build(conn, None, False, log, roads_path=out / ROADS_FILE)
-            break
-        except BaseException as e:  # SystemExit from a failed download too
-            log(f"setup failed (try {attempt + 1}): {e}")
-            if attempt == 2:
-                sys.exit(1)
-            time.sleep(20)
+    set_up(lambda: static.build(conn, None, False, log, roads_path=out / ROADS_FILE), deadline, log)
     corridor = Corridor.load(config.CORRIDOR_PATH, config.CORRIDOR_BUFFER_M)
     collector = Collector(conn, corridor, log=log)
     writer = ShardWriter(conn, out)

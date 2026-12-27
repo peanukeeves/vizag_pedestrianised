@@ -114,3 +114,24 @@ def test_unknown_columns_in_a_newer_shard_are_skipped(tmp_path):
     dst = fresh()
     load_shards(dst, tmp_path, log=lambda m: None)
     assert dst.execute("SELECT source_ts, median_now FROM city_speed").fetchall() == [(1796901300, 29.0)]
+
+
+def test_setup_waits_out_an_outage_until_the_run_ends():
+    import datetime as dt
+    import pytest
+    import ci_collect
+    clock = [dt.datetime(2026, 12, 26, tzinfo=dt.timezone.utc)]
+    sleep = lambda s: clock.__setitem__(0, clock[0] + dt.timedelta(seconds=s))
+    tries = []
+
+    def build(recovers_at):
+        tries.append(clock[0])
+        if len(tries) < recovers_at:
+            raise SystemExit("HTTP 522")
+        return "ready"
+    end = clock[0] + dt.timedelta(hours=5)
+    assert ci_collect.set_up(lambda: build(12), end, lambda m: None, sleep, lambda: clock[0]) == "ready"
+    assert clock[0] < end
+    with pytest.raises(SystemExit):
+        ci_collect.set_up(lambda: build(10_000), end, lambda m: None, sleep, lambda: clock[0])
+    assert clock[0] < end
