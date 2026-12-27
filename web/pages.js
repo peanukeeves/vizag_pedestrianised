@@ -240,7 +240,7 @@
 
   // ---------- answer the page's /api/ calls ----------
   const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
-  const SEL = ['route', 'direction'], AREA = q => q.get('area') === 'jagadamba' ? 'jagadamba|' : '';
+  const SEL = ['route', 'direction'], AREA = q => q.get('area') ? q.get('area') + '|' : '';
   window.fetch = async (url, opts) => {
     const s = String(url);
     if (!s.startsWith('/api/')) return real(url, opts);
@@ -251,7 +251,7 @@
       if (p === '/api/routes/geo') return reply(await data('routes_geo'));
       if (p === '/api/heat/groups') {
         const d = (await data('groups'))[AREA(q) + (q.get('group') || 'route')];
-        return reply(d || { columns: [...Array(24).keys()], rows: [], fixes: 0 });     // data published before the Jagadamba tables
+        return reply(d || { columns: [...Array(24).keys()], rows: [], fixes: 0 });     // data published before this area's tables
       }
       if (p === '/api/heat/days') {
         const days = await data('days'), k = SEL.find(x => q.get(x));

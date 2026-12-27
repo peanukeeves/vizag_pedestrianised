@@ -95,7 +95,7 @@ def _where(f):
         w.append(f"{SQL_HOUR} <= ?"); a.append(int(f["hour_to"]))
     if f.get("route"):
         w.append("route_code = ?"); a.append(f["route"])
-    if f.get("direction") and f.get("area") != "jagadamba":
+    if f.get("direction") and f.get("area") not in config.AREAS:
         w.append("corridor_dir = ?"); a.append(f["direction"])
     return w, a
 
@@ -103,10 +103,10 @@ def _where(f):
 def corridor_rows(conn, f=None, include_terminus=False):
     f = f or {}
     w, a = _where(f)
-    jag = f.get("area") == "jagadamba"
-    if jag:                      # a box first (cheap in SQL), the exact circle below
-        la, lo = config.JAGADAMBA
-        d = config.JAGADAMBA_RADIUS_M / 105000
+    area = config.AREAS.get(f.get("area"))
+    if area:                     # a box first (cheap in SQL), the exact circle below
+        la, lo = area["at"]
+        d = area["radius_m"] / 105000
         w.append("lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?")
         a += [la - d, la + d, lo - d, lo + d]
     else:
@@ -117,33 +117,34 @@ def corridor_rows(conn, f=None, include_terminus=False):
            f"lat, lon, prev_lat, prev_lon, {SQL_DATE} AS d, {SQL_HOUR} AS h FROM bus_obs WHERE {' AND '.join(w)}")
     parked = parking.parked_keys(conn)
     rows = [dict(r) for r in conn.execute(sql, a) if (r["vehicle_id"], r["fix_ts"]) not in parked]
-    if jag:
-        rows = [r for r in rows if haversine_m(r["lat"], r["lon"], *config.JAGADAMBA) <= config.JAGADAMBA_RADIUS_M]
+    if area:
+        rows = [r for r in rows if haversine_m(r["lat"], r["lon"], *area["at"]) <= area["radius_m"]]
         for r in rows:
-            r["corridor_dir"] = _jagadamba_dir(r)
+            r["corridor_dir"] = _stop_dir(r, area)
         if f.get("direction"):
             rows = [r for r in rows if r["corridor_dir"] == f["direction"]]
     return rows
 
 
-def _jagadamba_dir(r):
-    """Whether a bus was heading to or from the Jagadamba stop: its movement since the previous fix,
+def _stop_dir(r, area):
+    """Whether a bus was heading to or from the area's stop: its movement since the previous fix,
     projected on the line from the stop to where it is now. (Comparing distances would call a bus that
     passed the stop in between "towards".) None when it barely moved along that line."""
     if r["prev_lat"] is None:
         return None
-    k = math.cos(math.radians(config.JAGADAMBA[0]))
-    x, y = (r["lon"] - config.JAGADAMBA[1]) * k, r["lat"] - config.JAGADAMBA[0]
+    la, lo = area["at"]
+    k = math.cos(math.radians(la))
+    x, y = (r["lon"] - lo) * k, r["lat"] - la
     dx, dy = (r["lon"] - r["prev_lon"]) * k, r["lat"] - r["prev_lat"]
     out = (x * dx + y * dy) / (math.hypot(x, y) or 1) * 111195      # metres outward
-    return None if abs(out) < 25 else "Away from Jagadamba" if out > 0 else "Towards Jagadamba"
+    return None if abs(out) < 25 else f"{'Away from' if out > 0 else 'Towards'} {area['name']}"
 
 
 _ff_memo = {}   # area -> (key, result): every table on a page is measured against the same free flow
 
 
 def _area_free_flow(conn, f):
-    area = "jagadamba" if f.get("area") == "jagadamba" else "corridor"
+    area = f["area"] if f.get("area") in config.AREAS else "corridor"
     key = parking.data_key(conn)
     hit = _ff_memo.get(area)
     if hit is None or hit[0] != key or not key[0]:

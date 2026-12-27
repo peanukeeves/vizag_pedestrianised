@@ -13,6 +13,7 @@ from vizbus.export import _write_gz_csv  # noqa: E402
 RID = "a232-arilova-colony-old-head-post-office"       # public 60C, mapped in OSM
 CH01 = "ch01-old-head-post-office-waltair-depot"        # public Apsrtc, not in OSM
 CODES = {"5", "5S", "5V", "6D", "25E", "25P", "48A", "52D", "52V/G", "60", "60C", "60H", "APSRTC", "Apsrtc"}
+GROUPS = (routenames.OHPO_ROUTES, routenames.JAGADAMBA_ROUTES, routenames.RK_BEACH_ROUTES)
 PTS = [(17.6955, 83.2930), (17.7000, 83.2990), (17.7100, 83.3050)]
 
 
@@ -48,9 +49,9 @@ def _osm(tmp_path, **extra):
 
 def test_the_routes_covered():
     assert {c for c, _ in routenames.OHPO_ROUTES.values()} == CODES and set(routenames.CODES[:14]) == CODES
-    assert len(routenames.PUBLIC) == len(routenames.OHPO_ROUTES) + len(routenames.JAGADAMBA_ROUTES)   # no route twice
-    assert len(routenames.JAGADAMBA_ROUTES) == 40 and len(routenames.CODES) == 43
-    assert not CODES & {c for c, _ in routenames.JAGADAMBA_ROUTES.values()}   # a new route never joins an old one's figures
+    assert len(routenames.PUBLIC) == sum(map(len, GROUPS))   # no route twice
+    assert len(routenames.JAGADAMBA_ROUTES) == 40 and len(routenames.CODES) == 44
+    assert not CODES & {c for g in GROUPS[1:] for c, _ in g.values()}   # a new route never joins an old one's figures
     assert routenames.KEEP == frozenset(routenames.PUBLIC)
     assert routenames.PUBLIC[CH01][0] == "Apsrtc"
 

@@ -1,5 +1,6 @@
 """The routes this dashboard covers, by their public names: the buses that serve Old Head Post
-Office, and (added 24 Dec 2026) every other route that calls at Jagadamba, in either direction.
+Office, and every other route that calls at Jagadamba (added 24 Dec 2026) or R.K. Beach (27 Dec 2026),
+in either direction.
 
 Google Maps' "Old Head Post Office" bus stop lists fourteen: 5, 5S, 5V, 6D, 25E, 25P, 48A, 52D,
 52V/G, 60, 60C, 60H, APSRTC and Apsrtc. The last two are buses Google shows with no number:
@@ -22,6 +23,9 @@ the published route runs the same way between the same ends, or ends one stop aw
 fits, so they keep APSRTC's own timetable code (A024, PP18, MK03 ...). Unlike the first fourteen,
 none of these was checked against Google Maps' departure times.
 
+The R.K. Beach stop (RK_BEACH_STOP) was added for Pandurangaswamy Temple Road. All but one of the 30
+timetable routes that call there also call at Jagadamba; RK_BEACH_ROUTES is the one that does not.
+
 Lines on the map, best first: the route's OpenStreetMap relation (osm_lines.json, from
 fetch_osm_lines.py; reversed when OSM maps only the other direction), else the roads its own
 buses were seen driving, map-matched to OpenStreetMap (route_lines.json, fit_route_lines.py),
@@ -37,6 +41,7 @@ from .db import set_meta
 OHPO = "Old Head Post Office"
 
 JAGADAMBA_STOP = "240929"
+RK_BEACH_STOP = "12361"
 
 # timetable route_id -> (public route number, name as Google Maps and APSRTC give it)
 OHPO_ROUTES = {
@@ -103,9 +108,13 @@ JAGADAMBA_ROUTES = {
     "zh11-simhachalam-zp-by-coffice": ("28Z/H", "Zilla Parishad – Simhachalam"),
     "v027-gavaravaram-waltair-depot": ("V027", "Waltair Depot – Gavaravaram"),
 }
-PUBLIC = {**OHPO_ROUTES, **JAGADAMBA_ROUTES}
+# the routes that call at R.K. Beach but not at Jagadamba or Old Head Post Office
+RK_BEACH_ROUTES = {
+    "g035-r-k-beach-waltair-depot": ("G035", "RK Beach – Waltair Depot"),
+}
+PUBLIC = {**OHPO_ROUTES, **JAGADAMBA_ROUTES, **RK_BEACH_ROUTES}
 KEEP = frozenset(PUBLIC)            # every other route is left out
-CODES = list(dict.fromkeys(code for code, _ in PUBLIC.values()))   # the 14 in Google's order, then Jagadamba's
+CODES = list(dict.fromkeys(code for code, _ in PUBLIC.values()))   # the 14 in Google's order, then Jagadamba's and R.K. Beach's
 
 
 def line_key(route_id, stop_ids):

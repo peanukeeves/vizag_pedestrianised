@@ -57,10 +57,15 @@ CORRIDOR_AXIS_NAMES = ("Poorna Market", "Old Post Office")  # direction is told 
 CORRIDOR_BUFFER_M = 45       # how far from the road centre line counts as "on it"
 TERMINUS_RADIUS_M = 150       # fixes this close to a trip's first/last stop are layovers
 
-# Second study area: readings within JAGADAMBA_RADIUS_M of the Jagadamba bus stop. Direction there is
-# towards or away from the stop.
-JAGADAMBA = (17.71086, 83.30208)
-JAGADAMBA_RADIUS_M = 500
+# Study areas beside the corridor: readings within radius_m of a bus stop. Direction there is towards or
+# away from the stop. Positions are where the buses stop (the traffic API's), not always the timetable's.
+# "rkbeach" is for Pandurangaswamy Temple Road, which no bus uses: R.K. Beach is the stop for its Beach Road
+# end. The timetable puts that stop 45 m from the road, but buses stop about 580 m south-west of it, so the
+# circle is 650 m, to take in the junction as well.
+AREAS = {
+    "jagadamba": {"name": "Jagadamba", "at": (17.71086, 83.30208), "radius_m": 500},
+    "rkbeach": {"name": "R.K. Beach", "at": (17.71128, 83.31771), "radius_m": 650},
+}
 
 # Parked buses (vizbus/parking.py): a bus that stays within PARKED_RADIUS_M of one spot for
 # PARKED_AFTER_S is parked, not in traffic, and its readings there are left out of the stress figures.
