@@ -132,7 +132,7 @@ function legend(box, m, edges, opts = {}) {
 }
 
 // ---------- state & filters ----------
-const state = { metric: 'stress', group: 'route', sel: null, coverage: null, corridorSegs: new Set(), showAll: false, freeFlow: null, routeColour: 'route', hiddenSecs: new Set() };
+const state = { metric: 'stress', group: 'route', sel: null, coverage: null, showAll: false, freeFlow: null, routeColour: 'route', hiddenSecs: new Set() };
 for (const id of ['#f-h1', '#f-h2']) for (let h = 0; h < 24; h++) $(id).append(new Option(`${pad(h)}:00`, h));
 $('#f-h2').value = 23;
 
@@ -321,7 +321,6 @@ async function loadBaseline() {
     state.routes = d.routes.map(r => ({ ...r, code: alias[r.code] || r.code }))
       .filter(r => ROUTES.includes(r.code));
     renderRoutes(); syncRouteOptions();
-    state.corridorSegs = new Set(d.segments.map(s => s.id));
   } catch (e) { $('#base').replaceChildren(el('div', 'empty', 'Could not load: ' + e.message)); }
 }
 
@@ -393,6 +392,18 @@ async function checkUpstream() {
       box.hidden = false;
     } else box.hidden = true;
   } catch (e) { /* health page unreachable: say nothing rather than raise a false alarm */ }
+}
+// The speed box: the Jagadamba area's median speed on the latest day with 3 or more readings there, always dated.
+async function loadJagSpeed() {
+  try {
+    const d = await getJSON('/api/heat/days?area=jagadamba');
+    const row = d.rows.filter(r => r.total.enough && r.total.speed != null).sort((a, b) => a.key < b.key ? -1 : 1).at(-1);
+    if (!row) return;
+    const t = new Date(row.key + 'T00:00:00Z'), today = new Date(nowSec() * 1000 + 19800000).toISOString().slice(0, 10) === row.key;
+    $('#k-speed').replaceChildren(row.total.speed.toFixed(0), el('small', null, 'km/h'));
+    $('#k-speed-lab').textContent = `Average speed around Jagadamba, ${today ? 'today so far' : `${WD[t.getUTCDay()]} ${t.getUTCDate()} ${MON[t.getUTCMonth()]} (latest)`}`;
+    $('#k-speed').closest('.kpi').title = `Median of ${row.total.fixes} bus speed readings within ${AREAS.jagadamba.m} m of the Jagadamba stop that day, parked buses left out`;
+  } catch (e) { /* no collected data yet */ }
 }
 // The source can go on reporting buses elsewhere but none in one of our areas (the whole city centre, from 28 Dec 2026):
 // say which area has gone quiet and since when. It clears itself on the first day with readings there.
@@ -801,20 +812,12 @@ async function loadRoads() {
   try {
     const d = await getJSON('/api/live/roads');
     layers.roads.clearLayers();
-    const corr = [];
     for (const f of d.features) {
       const p = f.properties;
-      if (state.corridorSegs.has(p.id)) corr.push(p);
       L.geoJSON(f, { pane: 'roadPane', style: { color: mapColor('speed', p.speed_kmph_now, M.speed.edges), weight: 4, opacity: .9 } })
         .bindTooltip(() => `${titleCase(p.from_stop)} → ${titleCase(p.to_stop)}: ${p.speed_kmph_now} km/h over the last hour (${p.buses_last_hour} buses${p.buses_last_hour < 3 ? ', fewer than 3: do not rely on it' : ''}); typical ${p.speed_kmph_typical ?? '–'} km/h`, { sticky: true })
         .addTo(layers.roads);
     }
-    // The corridor's average; when no bus was seen there in the last hour, the average over every road these routes use, and say so.
-    const from = corr.length ? corr : d.features.map(f => f.properties);
-    const tot = from.reduce((a, p) => a + (p.buses_last_hour || 0), 0), k = $('#k-speed');
-    $('#k-speed-lab').textContent = corr.length || !tot ? 'Average corridor speed' : 'Average speed, all routes, outside the corridor';
-    if (tot) k.replaceChildren((from.reduce((a, p) => a + p.speed_kmph_now * (p.buses_last_hour || 0), 0) / tot).toFixed(0), el('small', null, 'km/h'));
-    else k.replaceChildren('–');
   } catch (e) { /* roads layer is optional */ }
 }
 
@@ -1136,10 +1139,10 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { se
 (async () => {
   mapLegend(); loadCorridor(); for (const k of ['limit', 'wards', 'seats']) showBound(k);
   await Promise.all([loadCoverage(), loadBaseline()]);
-  loadGeo().then(loadLive); loadRoads(); reloadData(); loadRouteFixes(); checkUpstream(); checkQuietAreas();
+  loadGeo().then(loadLive); loadRoads(); reloadData(); loadRouteFixes(); checkUpstream(); checkQuietAreas(); loadJagSpeed();
   setInterval(loadLive, 30000);
   setInterval(checkUpstream, 30000);
   setInterval(loadRoads, 60000);
-  setInterval(() => { loadCoverage(); reloadData(); loadBaseline(); loadRouteFixes(); checkQuietAreas(); }, 300000);
+  setInterval(() => { loadCoverage(); reloadData(); loadBaseline(); loadRouteFixes(); checkQuietAreas(); loadJagSpeed(); }, 300000);
 })();
 }
