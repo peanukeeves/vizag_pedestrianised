@@ -394,6 +394,24 @@ async function checkUpstream() {
     } else box.hidden = true;
   } catch (e) { /* health page unreachable: say nothing rather than raise a false alarm */ }
 }
+// The source can go on reporting buses elsewhere but none in one of our areas (the whole city centre, from 28 Dec 2026):
+// say which area has gone quiet and since when. It clears itself on the first day with readings there.
+async function checkQuietAreas() {
+  const box = $('#quiet'), now = state.coverage?.dates?.at(-1);
+  if (!box || !now) return;
+  try {
+    const last = await Promise.all([null, ...Object.keys(AREAS)].map(async a => {
+      const d = await getJSON('/api/heat/days' + (a ? `?area=${a}` : ''));
+      return [a ? AREAS[a].name : 'the Poorna Market – Old Post Office corridor', d.rows.map(r => r.key).sort().at(-1)];
+    }));
+    const quiet = last.filter(([, day]) => day && Date.parse(now) - Date.parse(day) >= 2 * 86400000);
+    box.hidden = !quiet.length;
+    if (!quiet.length) return;
+    const say = day => { const t = new Date(day + 'T00:00:00Z'); return `${WD[t.getUTCDay()]} ${t.getUTCDate()} ${MON[t.getUTCMonth()]}`; };
+    box.textContent = `The source feed has shown no buses on these routes ${[...new Set(quiet.map(q => q[1]))].map(day => `since ${say(day)} in: ${quiet.filter(q => q[1] === day).map(q => q[0]).join('; ')}`).join('. And ')}. ` +
+      'Buses elsewhere are still reported. The figures for these places stop there, and their live figures are blank.';
+  } catch (e) { /* no collected data yet */ }
+}
 // Past stalls, recorded by the collector, so a hole in the heat maps is explained.
 function renderStalls(list) {
   const p = $('#stalls');
@@ -791,11 +809,12 @@ async function loadRoads() {
         .bindTooltip(() => `${titleCase(p.from_stop)} → ${titleCase(p.to_stop)}: ${p.speed_kmph_now} km/h over the last hour (${p.buses_last_hour} buses${p.buses_last_hour < 3 ? ', fewer than 3: do not rely on it' : ''}); typical ${p.speed_kmph_typical ?? '–'} km/h`, { sticky: true })
         .addTo(layers.roads);
     }
-    if (corr.length) {
-      const tot = corr.reduce((a, p) => a + p.buses_last_hour, 0);
-      const w = corr.reduce((a, p) => a + p.speed_kmph_now * p.buses_last_hour, 0) / (tot || 1);
-      const k = $('#k-speed'); k.replaceChildren(w.toFixed(0), el('small', null, 'km/h'));
-    }
+    // The corridor's average; when no bus was seen there in the last hour, the average over every road these routes use, and say so.
+    const from = corr.length ? corr : d.features.map(f => f.properties);
+    const tot = from.reduce((a, p) => a + (p.buses_last_hour || 0), 0), k = $('#k-speed');
+    $('#k-speed-lab').textContent = corr.length || !tot ? 'Average corridor speed' : 'Average speed, all routes, outside the corridor';
+    if (tot) k.replaceChildren((from.reduce((a, p) => a + p.speed_kmph_now * (p.buses_last_hour || 0), 0) / tot).toFixed(0), el('small', null, 'km/h'));
+    else k.replaceChildren('–');
   } catch (e) { /* roads layer is optional */ }
 }
 
@@ -1117,10 +1136,10 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { se
 (async () => {
   mapLegend(); loadCorridor(); for (const k of ['limit', 'wards', 'seats']) showBound(k);
   await Promise.all([loadCoverage(), loadBaseline()]);
-  loadGeo().then(loadLive); loadRoads(); reloadData(); loadRouteFixes(); checkUpstream();
+  loadGeo().then(loadLive); loadRoads(); reloadData(); loadRouteFixes(); checkUpstream(); checkQuietAreas();
   setInterval(loadLive, 30000);
   setInterval(checkUpstream, 30000);
   setInterval(loadRoads, 60000);
-  setInterval(() => { loadCoverage(); reloadData(); loadBaseline(); loadRouteFixes(); }, 300000);
+  setInterval(() => { loadCoverage(); reloadData(); loadBaseline(); loadRouteFixes(); checkQuietAreas(); }, 300000);
 })();
 }
