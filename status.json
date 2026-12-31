@@ -1,6 +1,6 @@
 {
- "updated_utc": "2026-12-31T18:42:47Z",
- "updated_ist": "2027-01-01 00:12:47",
+ "updated_utc": "2026-12-31T18:53:44Z",
+ "updated_ist": "2027-01-01 00:23:44",
  "run": {
   "url": "https://github.com/peanukeeves/vizag_pedestrianised/actions/runs/52952481574",
   "started_utc": "2026-12-31T15:39:01Z",
@@ -10,28 +10,28 @@
   "bus_obs": 1613,
   "segment_obs": 2079,
   "city_speed": 17,
-  "polls": 493
+  "polls": 521
  },
  "polls_this_run": {
   "traffic.speeds": {
-   "ok": 37,
-   "tries": 37
+   "ok": 39,
+   "tries": 39
   },
   "trip_updates.pb": {
-   "ok": 61,
-   "tries": 61
+   "ok": 65,
+   "tries": 65
   },
   "upstream.status": {
-   "ok": 179,
-   "tries": 179
+   "ok": 189,
+   "tries": 189
   },
   "vehicle_positions.pb": {
-   "ok": 37,
-   "tries": 37
+   "ok": 39,
+   "tries": 39
   },
   "vehicles.json": {
-   "ok": 179,
-   "tries": 179
+   "ok": 189,
+   "tries": 189
   }
  },
  "previous_push_ok": true
