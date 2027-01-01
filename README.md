@@ -221,6 +221,25 @@ python analyze.py --direction "Old Post Office"
 python analyze.py --csv out/                        # CSVs for Excel / QGIS
 ```
 
+## Time lost beside the Jagadamba lane
+
+Buses report about 400 m apart, so the speed between two readings blurs a short delay. `lane_delay.py`
+counts seconds instead: each reading stands for half the gap before it and half the gap after it, and the
+seconds inside a stretch are divided by the buses that drove through it. It measures 200 m of Town Kotha
+Road, from 50 m before the lane's mouth to 150 m after it, against the 200 m either side, for each
+direction on its own. The 95% ranges come from redrawing whole days.
+
+```bash
+python lane_delay.py                     # early morning against the evening
+python lane_delay.py --profile --hours   # every 50 m, and hour by hour
+python lane_delay.py --check             # the same method on simulated buses whose times are known
+```
+
+On the data to 1 January 2027, southbound buses (the side of the road the lane is on) took 53 seconds
+over those 200 m at 6-9 AM and 108 seconds at 5-9 PM. About 31 of the 55 extra seconds (17 to 42) are
+over and above what the road either side shows. Limits: it is an average over 14 routes, with bus stop
+time included; on simulated buses it reads about 7% high; it shows where time is lost, not why.
+
 ## Keeping the data to the routes covered
 
 `prune_data.py` applies two rules, to the database and (with `--shards`) to a checkout of the
